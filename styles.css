@@ -721,3 +721,15 @@ a.gp-con { text-decoration: none; color: inherit; }
 .es-banda-hero { aspect-ratio: 16 / 9; box-shadow: none; }
 .es-banda-hero::after { display: none; }
 @media (min-width: 700px) { .es-banda-tit { font-size: 28px; } .es-banda-txt { right: 45%; } }
+/* Guiones y ejemplos desplegables en las guías */
+.gp-desplegable { border: 1.5px solid var(--cl); border-radius: 14px; overflow: hidden; }
+.gp-desplegable summary { cursor: pointer; list-style: none; padding: 11px 14px; font-weight: 800; font-size: 14.5px; color: var(--c); display: flex; justify-content: space-between; align-items: center; }
+.gp-desplegable summary::-webkit-details-marker { display: none; }
+.gp-desplegable summary::after { content: '+'; font-size: 20px; font-weight: 600; line-height: 1; }
+.gp-desplegable[open] summary::after { content: '–'; }
+.gp-desplegable > div { padding: 2px 14px 12px; }
+.gp-guion p { font-size: 15px; line-height: 1.6; margin: 0 0 10px; font-style: italic; }
+.gp-guion i { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--c); letter-spacing: .03em; }
+.gp-metafora .gp-entrada { font-style: normal; }
+.gp-metafora .gp-entrada .es-lista { margin: 0; }
+.gp-metafora .gp-entrada .es-lista li { font-size: 14.5px; }

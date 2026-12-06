@@ -84,6 +84,7 @@ export const FICHAS = [
           '<b>Notar.</b> Debajo de «quitarme la ansiedad» suele aparecer algo como «hacer amigos» o «estar con los míos».',
           '<b>Cerrar.</b> «Lo que haces ahora, ¿te acerca a eso?». Después se cambian los papeles.',
         ],
+        ejemplo: [["C", "Cuando estoy agobiada me pongo a mirar el móvil."], ["T", "¿Qué buscas cuando lo miras?"], ["C", "Desconectar, no pensar en lo que tengo pendiente."], ["T", "Y si consiguieras no pensar en eso, ¿qué harías entonces?"], ["C", "Supongo que estaría tranquila para ponerme con el TFM."], ["T", "¿Y para qué es importante para ti el TFM?"], ["C", "Porque quiero trabajar en esto. Ayudar a gente."], ["T", "Entonces, el rato de móvil, ¿te acerca o te aleja de eso?"], ["C", "… Me alivia un poco, pero me aleja."]],
         despues: ['¿Qué apareció debajo de la primera respuesta?', '¿Cómo te sentiste preguntando sin dar consejos?'],
         consejos: ['La pregunta es curiosa, nunca un reproche.', 'El objetivo no es convencer de nada, sino ver la función.'],
         dificultades: [['Se responde con razones y más razones', 'Volver a lo concreto: «¿Y qué consigues en la práctica?».']],
@@ -91,6 +92,8 @@ export const FICHAS = [
     ],
     metafora: {
       nombre: 'El canto de las sirenas', cuando: 'Para explicar la fusión y la evitación sin tecnicismos, o para abrir una sesión de grupo.',
+      contar: ["Contarla como una historia, no como una explicación: despacio, con imágenes (el mar, las rocas, la cera en los oídos).", "Detenerse un momento en Odiseo suplicando que lo suelten: es la parte en la que todo el mundo se reconoce.", "Dejar la última frase y callar. No explicar la moraleja."],
+      llevar: ["¿Qué te promete tu canción cuando la escuchas?", "¿Qué has hecho alguna vez para alcanzar lo que prometía?", "¿Cuál sería tu mástil, eso que te mantiene en rumbo?"],
       texto: [
         'Odiseo vuelve a casa tras la guerra de Troya y su barco tiene que pasar junto a la isla de las sirenas. Su canto es irresistible porque promete justo lo que cada marinero quiere saber: su futuro. Quien lo escucha se lanza al mar y se estrella contra las rocas.',
         'Odiseo, avisado, manda a sus hombres taparse los oídos con cera y pide que lo aten al mástil, porque quiere oírlo. Al pasar, suplica que lo suelten. Ellos no lo hacen, y el barco sigue su rumbo.',
@@ -137,6 +140,7 @@ export const FICHAS = [
           '<b>Quedarse ahí.</b> No rescatar con una solución. Un silencio y validar: «Tiene sentido que estés agotado».',
           '<b>Abrir.</b> «¿Y si el problema no fuera que no lo has intentado lo bastante bien, sino que esta forma de intentarlo no lleva a donde quieres?»',
         ],
+        ejemplo: [["T", "¿Qué has hecho hasta ahora con la ansiedad?"], ["C", "De todo. No ir a sitios con mucha gente, respirar hondo, decirme que no pasa nada, tomarme algo antes de salir…"], ["T", "Tiene todo el sentido. Cuando lo hacías, ¿te aliviaba?"], ["C", "Sí, en el momento sí."], ["T", "¿Y con los años? ¿La ansiedad se ha hecho más pequeña?"], ["C", "No… Ahora me pasa en más sitios que antes."], ["T", "¿Y qué te ha costado todo eso?"], ["C", "Dejé de ir a cenas con mis amigas. Y el viaje del año pasado."], ["T", "Entonces, según tu experiencia, no según lo que te dice la cabeza: ¿ha funcionado?"], ["C", "(silencio) … No."], ["T", "(pausa) Tiene sentido que estés cansada. Has puesto muchísimo esfuerzo."]],
         despues: ['¿Qué notas al ver la lista entera?', '¿Qué te sorprende?', '¿Qué te dice tu experiencia?'],
         consejos: ['Nunca culpar: «eres una persona lista y has hecho lo que haría cualquiera».', 'Manda la experiencia, no el argumento. Si hay que convencer, no está funcionando.', 'No ofrecer todavía la alternativa: el vacío también es parte del ejercicio.'],
         dificultades: [
@@ -154,7 +158,7 @@ export const FICHAS = [
           '<b>Meter</b> los dos índices, uno por cada extremo.',
           '<b>Intentar salir.</b> Al tirar, el tubo se estrecha y aprieta más.',
           '<b>Descubrir.</b> Dejar que prueben. Si nadie lo encuentra, sugerir empujar los dedos hacia dentro: el tubo se ensancha y deja espacio para moverse.',
-          '<b>Comentar.</b>',
+          '<b>Llevarlo a lo que sentimos.</b> «Con lo que sentimos pasa algo parecido: cuanto más tiramos para salir, más aprieta. Y lo que funciona va en contra de lo que pide el instinto: acercarse para tener espacio.»',
         ],
         despues: ['¿Qué pasaba cuanto más tirabais?', '¿Dónde hacéis eso con lo que sentís?'],
         consejos: ['Dejar que lo descubran: la gracia está en notarlo, no en que se lo expliques.'],
@@ -163,6 +167,8 @@ export const FICHAS = [
     ],
     metafora: {
       nombre: 'La persona en el hoyo', cuando: 'Cuando la persona lleva tiempo esforzándose sin resultado y pide una forma mejor de hacer lo mismo.',
+      contar: ["En segunda persona («imagina que tú…») y despacio. Que la persona se vea dentro del hoyo.", "Usar lo que ha contado en el inventario: «evitar las cenas fue una palada», «tomarte algo antes de salir, otra».", "Versión física: dale un bolígrafo y di «esta es tu pala». Al final, pregúntale si está dispuesta a dejarla en la mesa."],
+      llevar: ["¿Cuáles han sido tus palas?", "¿Qué estás pidiendo cuando vienes aquí: otra pala?", "Si dejaras de cavar un momento, ¿qué notarías?"],
       texto: [
         'Imagina que te dejan en un campo con los ojos vendados y una bolsa de herramientas, y te dicen que tu tarea es recorrerlo. Nadie te avisa de que está lleno de hoyos. Al poco, caes en uno.',
         'Abres la bolsa y la única herramienta es una pala. Así que haces lo que haría cualquiera: cavar para salir. Pero cavar hace el hoyo más grande. Pruebas a cavar más deprisa, con otra técnica, con más ganas. El hoyo sigue creciendo.',
@@ -215,6 +221,7 @@ export const FICHAS = [
           '<b>Un puente a los valores.</b> «¿Qué cambiaría si llevaras un poco de esta calma a eso que te agobia?»',
           '<b>Volver</b> a la conversación manteniendo este ritmo.',
         ],
+        guion: ["Vamos a ir más despacio… <i>(pausa)</i> Si te parece, cierra los ojos, o deja la mirada en un punto del suelo. <i>(pausa)</i>", "Nota tu respiración, sin cambiarla. Cómo entra el aire… y cómo sale. <i>(pausa)</i> Deja que el abdomen se expanda al inspirar. Y que los hombros caigan un poco al soltar el aire. <i>(pausa)</i>", "Hace un momento decías: «son muchas cosas»… <i>(pausa)</i> Son… muchas… cosas. <i>(pausa)</i> Cuando lo escuchas, ¿dónde lo notas en el cuerpo? <i>(pausa)</i> No hace falta que lo cambies. Solo localízalo.", "Si quieres, pon una mano en esa zona. Nota el contacto de la mano. Su peso. Su temperatura. <i>(pausa)</i> Y debajo de la mano, la respiración… quizá el latido. <i>(pausa)</i>", "Si la atención se va a otra cosa, está bien. Vuelve a mi voz y a la mano. <i>(pausa)</i>", "Mira si puedes aflojar un poco la resistencia ahí, solo durante un momento. Como si respiraras suavidad en esa zona. <i>(pausa)</i>", "Y desde aquí, pregúntate: si llevaras un poco de esta calma a eso que te agobia, ¿qué cambiaría? <i>(pausa)</i> Cuando quieras, abre los ojos y seguimos hablando a este ritmo."],
         despues: ['¿Qué has notado?', '¿Qué es distinto entre antes y ahora?'],
         consejos: ['No buscar que se relaje: buscar que note.', 'En grupo, se puede usar una frase común, como «no me da la vida».', 'Tú también te centras: el ritmo lo marca tu voz.'],
         dificultades: [
@@ -236,6 +243,7 @@ export const FICHAS = [
           '<b>Sumar la mente.</b> Cuando aparezca un pensamiento, notarlo y volver con suavidad a los sonidos y los pies.',
           '<b>Volver</b> a la sala.',
         ],
+        guion: ["Siéntate de forma que puedas estar despierto y cómodo. Cierra los ojos o deja la mirada en un punto del suelo. Tres respiraciones algo más lentas. <i>(pausa)</i>", "Ahora, solo escucha. Los sonidos de esta sala… <i>(pausa)</i> los de fuera… <i>(pausa)</i> los más lejanos. No hace falta ponerles nombre. Solo sonidos que aparecen y desaparecen. <i>(pausa)</i>", "Elige uno de esos sonidos y quédate con él. Solo ese. Si se va, espera a que vuelva o elige otro. <i>(pausa)</i>", "Ahora abre la atención otra vez. Todos los sonidos a la vez, como si escucharas una orquesta entera. <i>(pausa)</i>", "Sin dejar los sonidos, suma las plantas de los pies. El contacto con el suelo, el peso, la temperatura. Sonidos y pies a la vez. <i>(pausa)</i>", "En algún momento aparecerá un pensamiento. Cuando lo notes, puedes decirte por dentro «pensamiento», y volver con suavidad a los sonidos y a los pies. Cada vez que vuelves, eso es el entrenamiento. <i>(pausa)</i>", "Poco a poco, nota la silla, la sala… y cuando quieras, abre los ojos."],
         despues: ['¿Qué te resultó más fácil, estrechar o ampliar?', '¿Cuántas veces se fue tu atención y cómo volviste?'],
         consejos: ['Con música funciona muy bien: seguir solo el bajo, luego solo otro instrumento, luego todo.', 'Llevar la atención a las plantas de los pies sirve incluso a personas a las que les cuesta mucho centrarse.', 'Si «mindfulness» genera rechazo, llámalo «entrenar la atención».'],
         dificultades: [
@@ -247,6 +255,8 @@ export const FICHAS = [
     ],
     metafora: {
       nombre: 'Modo «resolver problemas» y modo «atardecer»', cuando: 'Para presentar el trabajo con el presente y explicar por qué vamos a parar de vez en cuando.',
+      contar: ["Pedir primero que recuerden un atardecer o una canción que les encanta, y luego contar la metáfora: así ya la han vivido.", "Con humor en la parte de «dos más dos»: que noten que la respuesta les sale sola, sin querer."],
+      llevar: ["¿En qué momentos de tu día estás en modo resolver cuando no hace falta?", "¿Cuándo fue la última vez que estuviste en modo atardecer?"],
       texto: [
         'Tenemos dos maneras de usar la mente. Una resuelve problemas: es rápida y automática, compara, evalúa y predice. Si te digo «dos más dos», la respuesta sale sola. Es estupenda para cruzar una calle con tráfico o hacer la declaración de la renta. Su pega es que no sabe cuándo parar y se pone a resolver también lo que no es un problema.',
         'La otra es la que usamos ante un atardecer, un cuadro o una canción: no lo resolvemos, lo miramos y lo apreciamos. Quien vive todo el día en el primer modo se pierde muchos atardeceres.',
@@ -296,6 +306,7 @@ export const FICHAS = [
           '<b>Lo que cambia y lo que no.</b> Recorrer cuatro ámbitos. El cuerpo: ha crecido, enfermado y sanado. Los roles: hijo, amigo, profesional. Las emociones: van y vienen. Los pensamientos: cambian sin parar y a veces nos arrastran. Tras cada uno: «Tienes un cuerpo, roles, emociones y pensamientos… y tú has estado ahí a través de todo.»',
           '<b>Volver.</b> Imaginar la sala, notar los sonidos y abrir los ojos cuando cada uno quiera.',
         ],
+        guion: ["Cierra los ojos, o deja la mirada en un punto del suelo. Durante un minuto, solo nota tu respiración. <i>(pausa)</i>", "Nota tu postura en la silla. Los puntos donde tu cuerpo toca el asiento. <i>(pausa)</i> Nota si hay alguna emoción ahora mismo… y los pensamientos que pasan. <i>(pausa)</i> Y date cuenta de una cosa: hay alguien que está notando todo esto. A esa parte de ti la vamos a llamar el «tú que observa». <i>(pausa)</i>", "Ahora trae un recuerdo cualquiera del verano pasado. Levanta un dedo cuando lo tengas. <i>(pausa)</i> Mira alrededor: qué veías… qué oías… qué sentías. <i>(pausa)</i> Y nota que había alguien detrás de tus ojos viendo todo eso. Tú estabas allí entonces. Y estás aquí ahora. <i>(pausa)</i>", "Ahora un recuerdo de cuando eras adolescente. Levanta un dedo cuando lo tengas. <i>(pausa)</i> Mira la escena… y nota a quien la miraba. <i>(pausa)</i> No te pido que lo creas. Solo comprueba si, de algún modo, eres el mismo que miraba entonces. <i>(pausa)</i>", "Y ahora, un recuerdo de cuando tenías seis o siete años. <i>(pausa)</i> La escena… y quien miraba. <i>(pausa)</i>", "Tu cuerpo ha cambiado mucho desde entonces: ha crecido, ha enfermado, se ha curado. Tienes un cuerpo… y tú has estado ahí a través de todo. <i>(pausa)</i>", "Has tenido muchos papeles: hijo, amigo, estudiante, profesional. Tienes papeles… y tú has estado ahí a través de todos. <i>(pausa)</i>", "Tus emociones van y vienen; las de hoy no son las de ayer. Tienes emociones… y tú has estado ahí. <i>(pausa)</i> Tus pensamientos cambian sin parar. Tienes pensamientos… y tú has estado ahí. <i>(pausa)</i>", "Poco a poco, imagina esta sala. Nota los sonidos. Y cuando quieras, abre los ojos."],
         despues: ['¿Qué has notado?', '¿Hubo algún momento en que sintieras a ese que observa?', '¿Qué fue más fácil y qué más difícil?'],
         consejos: ['Preguntar por la experiencia, no interpretarla ni sacar la moraleja.', 'En grupo, pedir recuerdos neutros o agradables: no es momento de abrir heridas.'],
         dificultades: [
@@ -321,6 +332,8 @@ export const FICHAS = [
     ],
     metafora: {
       nombre: 'El tablero de ajedrez', cuando: 'Cuando la persona vive su malestar como una guerra contra sí misma: pensamientos «buenos» contra «malos», confianza contra ansiedad.',
+      contar: ["Despacio y con las manos: dibujar el tablero en el aire o en un papel mientras lo cuentas. La metáfora entra por los ojos.", "Usar sus propias piezas: «aquí está tu ‹no valgo›; aquí, tu ‹tienes que demostrarlo›».", "Hacer las preguntas del diálogo y esperar su respuesta. Que llegue al tablero por sí misma."],
+      llevar: ["¿Cuáles son tus piezas negras más grandes?", "¿Con qué piezas blancas has intentado ganarles?", "¿Cuánto tiempo lleva tu partida?"],
       texto: [
         'Imagina un tablero que se extiende sin fin en todas direcciones, lleno de piezas blancas y negras. Las piezas son tus pensamientos, emociones y recuerdos, y forman bandos: la ansiedad, la tristeza y los recuerdos duros por un lado; la confianza y los pensamientos animosos por otro.',
         'Lo que hacemos casi siempre es subirnos al caballo blanco y salir a ganar la guerra. Pero hay un problema: si tienes que ganar esta batalla, una parte de ti es tu enemigo. Y como estás al mismo nivel que las piezas, pueden parecer tan grandes como tú o más. Cuanto más luchas, más espacio ocupan en tu vida. Y la guerra no termina nunca.',
@@ -371,6 +384,7 @@ export const FICHAS = [
           '<b>Los dos mandos.</b> Uno se llama «tu historia» y no se puede tocar. El otro se llama «disposición» y sí: cuanto más alto, menos dolor sucio.',
           '<b>Para casa.</b> Puntuar cada día de 0 a 10 la disposición, el sufrimiento y la vitalidad, y anotar qué hizo que subiera la disposición.',
         ],
+        ejemplo: [["T", "Después de la ruptura, ¿qué apareció?"], ["C", "Tristeza, mucha. Y no paro de recordar cosas."], ["T", "Eso le pasaría a cualquiera que haya querido a alguien. Llamémoslo dolor limpio. ¿Y qué haces cuando aparece?"], ["C", "Me digo que debería haberlo superado ya. Me encierro en casa. No quiero ver a nadie que me pregunte."], ["T", "Si dibujamos todo lo que sufres en este círculo, ¿qué parte sería la tristeza en sí, y qué parte todo lo demás?"], ["C", "(dibuja) La tristeza es esto… y lo demás es casi todo lo otro."], ["T", "Esa otra parte es la que quizá sí podemos mover."]],
         despues: ['¿Qué parte crees que puedes mover?', '¿Qué notas al imaginar que dejas de pelear con eso?'],
         consejos: ['El dolor sucio no es «culpa suya»: es lo que hace cualquier mente.', 'No prometer que el dolor limpio bajará.'],
         dificultades: [
@@ -391,6 +405,7 @@ export const FICHAS = [
           '<b>Mirar de nuevo la primera.</b> A menudo se ha vuelto más ligera o menos amenazante.',
           '<b>Recibirla de vuelta</b>, sin tener que hacer nada con ella.',
         ],
+        guion: ["Cierra los ojos un momento. Trae esa emoción que has notado [ansiedad, tristeza…]. Deja que esté aquí. <i>(pausa)</i>", "Ahora imagina que la sacas fuera de ti y la pones en el suelo, a un metro. Solo un momento; luego volverá contigo. <i>(pausa)</i>", "Si tuviera tamaño, ¿cómo de grande sería? <i>(pausa)</i> Si tuviera color, ¿de qué color sería? <i>(pausa)</i> ¿Y qué forma tendría? <i>(pausa)</i> Si se moviera, ¿a qué velocidad? <i>(pausa)</i> ¿Cuánto pesaría? <i>(pausa)</i> ¿Qué textura tendría si la tocaras? <i>(pausa)</i> ¿Qué temperatura? <i>(pausa)</i>", "Mírala otra vez. ¿Ha cambiado algo en su tamaño o en su color? <i>(pausa)</i>", "Ahora fíjate: ¿qué te provoca ese objeto? ¿Rechazo, miedo, ganas de que se vaya? <i>(pausa)</i> Pon esa reacción también en el suelo, al lado. ¿Qué tamaño tiene? ¿Qué color? ¿Qué forma? <i>(pausa)</i>", "Vuelve a mirar la primera. ¿Cómo está ahora? <i>(pausa)</i>", "Ahora, si estás dispuesto, deja que vuelva a su sitio, dentro de ti. No tienes que hacer nada con ella. Solo dejar que esté. <i>(pausa)</i> Cuando quieras, abre los ojos."],
         despues: ['¿Qué cambió al mirarla así?', '¿Cómo es tenerla de vuelta?'],
         consejos: ['No sugerir que debería cambiar: con mirarla sin pelear ya cambia la relación.'],
         dificultades: [
@@ -401,6 +416,8 @@ export const FICHAS = [
     ],
     metafora: {
       nombre: 'Tirar de la cuerda con un monstruo', cuando: 'Cuando la persona lleva tiempo luchando contra su ansiedad, su tristeza o sus recuerdos, y la lucha la está agotando.',
+      contar: ["Versión física, la más potente: una toalla o una cuerda. Tú haces de monstruo y tiras; que la persona note el esfuerzo. Luego, que pruebe a soltar.", "Usar el nombre que la persona da a su monstruo: «el pánico», «la tristeza», «la voz».", "Contar el final de la clienta sin prisa: lo importante es lo que hizo con las manos libres."],
+      llevar: ["¿Cómo se llama tu monstruo?", "¿Cuánto tiempo llevas tirando?", "¿Qué harías con las manos libres?"],
       texto: [
         'Esta metáfora la inventó una clienta que llevaba veinte años luchando contra el pánico. Se imaginaba tirando de una cuerda con un monstruo enorme, feo y muy fuerte. Entre los dos había un foso que parecía no tener fondo, y estaba convencida de que si perdía caería dentro.',
         'Así que tiraba y tiraba. Pero cuanto más fuerte tiraba ella, más fuerte tiraba el monstruo, y cada vez estaba más cerca del borde.',
@@ -453,6 +470,7 @@ export const FICHAS = [
           '<b>El trabajo.</b> Compañeros o personas a las que ayudas.',
           '<b>Volver</b> a la sala con calma.',
         ],
+        guion: ["Cierra los ojos. Durante un par de minutos, deja que se vayan asentando los temas del día. Nota la respiración. <i>(pausa)</i>", "Imagina que es tu ochenta cumpleaños. Hay una fiesta, y están las personas que han sido importantes en tu vida. En un momento, algunas se levantan para decir unas palabras sobre ti. <i>(pausa)</i>", "Se levanta tu pareja, o la persona más cercana a ti. ¿Qué te gustaría que dijera? No lo que crees que diría: lo que te gustaría de verdad. Sé valiente. Que diga exactamente lo que querrías oír. <i>(pausa)</i>", "Ahora se levanta alguien de tu familia: un hijo, un padre, un hermano. ¿Qué te gustaría que dijera de ti? <i>(pausa)</i>", "Ahora, un amigo. ¿Qué te gustaría que recordara de ti como amigo? <i>(pausa)</i>", "Y por último, alguien de tu trabajo o de tus estudios, o alguien a quien hayas ayudado. ¿Qué te gustaría que dijera? <i>(pausa)</i>", "Quédate un momento con todo lo que has escuchado. <i>(pausa)</i> Poco a poco, vuelve a la sala. Y cuando quieras, abre los ojos."],
         despues: ['¿Qué se te ha venido?', 'Con humor: ¿alguien dijo «se pasó la vida evitando la ansiedad» o «ganó mucho dinero»?', '¿Lo que haces hoy va en esa dirección?'],
         consejos: ['Muchas de las cosas por las que la persona se castiga no tienen nada que ver con lo que quiere que se recuerde de ella. Basta con hacerlo notar.', 'Variante corta: escribir el propio epitafio en una frase y preguntar si lo que se hace hoy lo está escribiendo.'],
         dificultades: [
@@ -483,6 +501,8 @@ export const FICHAS = [
     ],
     metafora: {
       nombre: 'Los calcetines de rombos', cuando: 'Cuando la persona cree que necesita sentir algo para poder actuar: motivación, ganas, seguridad.',
+      contar: ["Hacerlo como un juego, con humor y un punto absurdo. Si se ríe, va bien.", "Insistir de verdad en «siéntelo con todas tus fuerzas»: el ejercicio funciona cuando la persona comprueba que no puede.", "Al final, bajar el tono y pasar a algo suyo que importe de verdad."],
+      llevar: ["¿Qué estás esperando sentir antes de hacer algo que te importa?", "Si no tuvieras que sentirlo primero, ¿qué harías esta semana?"],
       texto: ['Un ejercicio en forma de diálogo, empezando por algo trivial para que se vea que valorar no es sentir.'],
       dialogo: [
         ['T', '¿Te importa mucho que la gente lleve calcetines de rombos?'], ['C', 'No. ¿Debería?'],
@@ -568,6 +588,8 @@ export const FICHAS = [
     ],
     metafora: {
       nombre: 'El sendero de la montaña', cuando: 'Cuando la persona comprueba a cada paso si avanza y se desanima en cuanto el camino se tuerce.',
+      contar: ["Dibujar el zigzag en un papel mientras la cuentas, y marcar con una cruz «aquí estás tú ahora».", "Usarla justo después de un tropiezo, no cuando todo va bien."],
+      llevar: ["¿En qué tramo del camino sientes que estás?", "Si te miraras con prismáticos desde el valle, ¿qué verías?", "¿Cuál es el siguiente paso, aunque sea pequeño?"],
       texto: [
         'Imagina que subes una montaña. Los senderos de montaña zigzaguean: a veces giras en sentido contrario, y en algunos tramos incluso bajas por debajo de donde estabas hace un momento.',
         'Si en ese tramo te preguntara qué tal vas, me dirías que fatal, que nunca llegarás. Si estuvieras en un claro desde el que se ve la cima, me dirías que genial.',
@@ -655,6 +677,8 @@ function vGuia(f) {
       <div class="gp-entrada"><span>Cómo presentarlo</span>${esc(x.entrada)}</div>
       <span class="es-etq">Paso a paso</span>
       <ol class="gp-pasos">${x.pasos.map((t) => `<li>${t}</li>`).join('')}</ol>
+      ${x.guion ? `<details class="gp-desplegable"><summary>Guion para leer en voz alta</summary><div class="gp-guion">${x.guion.map((t) => `<p>${t}</p>`).join('')}</div></details>` : ''}
+      ${x.ejemplo ? `<details class="gp-desplegable"><summary>Así puede sonar en sesión</summary><div class="gp-dialogo">${x.ejemplo.map(([q, t]) => `<p class="${q === 'T' ? 'gp-t' : 'gp-c'}"><b>${q === 'T' ? 'Terapeuta' : 'Cliente'}</b>${esc(t)}</p>`).join('')}</div></details>` : ''}
       <span class="es-etq">Después, para comentar</span>
       <ul class="es-lista">${x.despues.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       ${x.consejos?.length ? `<span class="es-etq">Detalles que marcan la diferencia</span><ul class="es-lista">${x.consejos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
@@ -674,8 +698,10 @@ function vGuia(f) {
       <h2 class="etiqueta-grupo" id="gp-metafora">Una metáfora, contada entera</h2>
       <section class="tarjeta gp-metafora">
         <h3>${esc(m.nombre)}</h3><p class="gp-para"><b>Cuándo:</b> ${esc(m.cuando)}</p>
+        ${m.contar ? `<div class="gp-entrada"><span>Cómo contarla</span><ul class="es-lista">${m.contar.map((t) => `<li>${t}</li>`).join('')}</ul></div>` : ''}
         <div class="gp-relato">${m.texto.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
         ${m.dialogo ? `<div class="gp-dialogo">${m.dialogo.map(([q, t]) => `<p class="${q === 'T' ? 'gp-t' : 'gp-c'}"><b>${q === 'T' ? 'Terapeuta' : 'Cliente'}</b>${esc(t)}</p>`).join('')}</div>` : ''}
+        ${m.llevar ? `<span class="es-etq">Llevarla a su caso</span><ul class="es-lista">${m.llevar.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
         <ul class="es-lista gp-cierre">${m.cierre.map((t) => `<li>${t}</li>`).join('')}</ul>
       </section>
       <blockquote class="es-cita">«${esc(f.cita[0])}»<span>p. ${f.cita[1]}${f.cita[2] ? ` · ${esc(f.cita[2])}` : ''}</span></blockquote>
