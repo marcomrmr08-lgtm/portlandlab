@@ -4,6 +4,7 @@
 // La primera vez que abres un PDF se guarda en el dispositivo para que vuelva a abrir rápido y sin conexión.
 import * as S from './store.js';
 import * as G from './google.js';
+import { htmlEstudio } from './estudio.js';
 import { CONFIG } from './config.js';
 import { PROCESOS } from './procesos.js';
 import { esc, hoyISO, fmtCorta, toast, abrirModal, cerrarModal, conCarga, idbGet, idbSet, icon } from './ui.js';
@@ -18,8 +19,8 @@ export const TEMAS = [...PROCESOS.map((p) => p.nombre), 'Desesperanza creativa',
 const EMOJIS = ['🧠', '💬', '📋', '🔍', '🧩', '💡', '🎯', '🌱', '🌊', '🧘', '❤️', '⚖️', '🔄', '📚'];
 
 // Cabecera común: Apuntes | Lecturas
-const cabecera = (activo) => `<div class="item-texto"><h1 class="titulo">Biblioteca</h1><span class="suave pequeno">Tus apuntes en PDF y tus lecturas, siempre a mano</span></div>
-  <div class="segmentado" role="tablist"><a href="#/biblioteca" class="seg-btn ${activo === 'apuntes' ? 'activo' : ''}" role="tab" aria-selected="${activo === 'apuntes'}">Apuntes</a><a href="#/biblioteca/lecturas" class="seg-btn ${activo === 'lecturas' ? 'activo' : ''}" role="tab" aria-selected="${activo === 'lecturas'}">Lecturas</a></div>`;
+const cabecera = (activo) => `<div class="item-texto"><h1 class="titulo">Biblioteca</h1><span class="suave pequeno">Fichas de estudio, tus apuntes y tus lecturas, siempre a mano</span></div>
+  <div class="segmentado" role="tablist"><a href="#/biblioteca" class="seg-btn ${activo === 'estudio' ? 'activo' : ''}" role="tab" aria-selected="${activo === 'estudio'}">Estudio</a><a href="#/biblioteca/apuntes" class="seg-btn ${activo === 'apuntes' ? 'activo' : ''}" role="tab" aria-selected="${activo === 'apuntes'}">Apuntes</a><a href="#/biblioteca/lecturas" class="seg-btn ${activo === 'lecturas' ? 'activo' : ''}" role="tab" aria-selected="${activo === 'lecturas'}">Lecturas</a></div>`;
 
 let tema = ''; let q = '';
 export function vApuntes() {
@@ -46,6 +47,10 @@ export function vApuntes() {
     },
   };
 }
+export function vEstudio() {
+  return { html: `<div class="pantalla">${cabecera('estudio')}${htmlEstudio()}</div>${nav('biblioteca')}` };
+}
+
 export function vLecturasBiblio() {
   return {
     html: `<div class="pantalla">${cabecera('lecturas')}${htmlLecturas()}</div><button class="fab" data-act="lec-nueva">${icon('mas', 22)}Nueva lectura</button>${nav('biblioteca')}`,
@@ -123,7 +128,7 @@ export function vApunte(id) {
   const e = A().find((x) => x.id === id); if (!e) return vNoEncontrado();
   const enDrive = !String(e.archivoId).startsWith('local-');
   return {
-    html: `<div class="pantalla sin-nav ancha-pdf">${volver('#/biblioteca', 'Biblioteca')}
+    html: `<div class="pantalla sin-nav ancha-pdf">${volver('#/biblioteca/apuntes', 'Apuntes')}
     <article class="guia-entrada">
       <div class="guia-cabecera"><button type="button" class="guia-emoji ${e.emoji ? '' : 'vacio'}" data-act="ap-editar" data-id="${esc(e.id)}" aria-label="${e.emoji ? 'Cambiar el icono' : 'Añadir un icono'}">${e.emoji ? esc(e.emoji) : icon('mas', 18)}</button>
         <h1 class="titulo" style="font-size:24px">${esc(e.titulo)}</h1>
@@ -212,11 +217,11 @@ function pantallaCompleta(doc, titulo) {
 
 export const accionesBiblioteca = {
   'ap-subir': (b) => modalSubir({ temas: (b.dataset.temas || '').split('|').filter(Boolean), fichaId: b.dataset.ficha || '' }),
-  'ap-tema': (b) => { tema = tema === b.dataset.v && !b.dataset.ir ? '' : b.dataset.v; if (b.dataset.ir) irA('#/biblioteca'); else ctx.render(); },
+  'ap-tema': (b) => { tema = tema === b.dataset.v && !b.dataset.ir ? '' : b.dataset.v; if (b.dataset.ir) irA('#/biblioteca/apuntes'); else ctx.render(); },
   'ap-editar': (b) => modalEditar(A().find((x) => x.id === b.dataset.id)),
   'ap-borrar': (b) => confirmar('¿Quitar de la Biblioteca?', G.configurado() ? 'Desaparece de la app. El PDF sigue en tu Drive, en la carpeta «Flexeo/Apuntes».' : 'Desaparece de la app y del dispositivo.', 'Quitar', () => {
     const e = A().find((x) => x.id === b.dataset.id);
     S.actualizar((s) => { s.apuntes = s.apuntes.filter((x) => x.id !== e.id); s.borrados = [...new Set([...(s.borrados || []), e.id])]; });
-    irA('#/biblioteca');
+    irA('#/biblioteca/apuntes');
   }),
 };

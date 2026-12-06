@@ -12,7 +12,7 @@ export const NAV = [['hexaflex', 'Hexaflex', 'hexa'], ['biblioteca', 'Biblioteca
 export const nav = (activo) => `<nav class="nav" aria-label="Secciones"><div class="nav-in">${NAV.map(([r, t, i]) =>
   `<a href="#/${r}" class="${r === activo ? 'activo' : ''}" ${r === activo ? 'aria-current="page"' : ''}>${icon(i, 24)}${t}</a>`).join('')}</div></nav>`;
 
-const RAICES = ['#/hexaflex', '#/biblioteca', '#/biblioteca/lecturas', '#/diario', '#/roleplay', '#/ajustes'];
+const RAICES = ['#/hexaflex', '#/biblioteca', '#/biblioteca/apuntes', '#/biblioteca/lecturas', '#/diario', '#/roleplay', '#/ajustes'];
 export const volver = (href, texto, derecha = '') => `<header class="cabecera" ${RAICES.includes(href) ? 'data-raiz' : ''}><div class="cabecera-izq"><a href="${href}" class="volver" aria-label="Volver">${icon('atras', 24)}</a><span class="titulo-m">${esc(texto)}</span></div>${derecha}</header>`;
 
 export const seg = (nombre, opciones, valor) => `<div class="segmentado" role="radiogroup">${opciones.map(([v, t]) => {
