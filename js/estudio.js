@@ -692,7 +692,10 @@ function vGuia(f) {
       <nav class="gp-indice" aria-label="En esta guía">${[["gp-que", "Qué es"], ["gp-practicas", "Ejercicios"], ["gp-metafora", "Metáfora"], ["gp-errores", "Errores"]].map(([d, t]) => `<button type="button" data-act="gp-ir" data-v="${d}">${t}</button>`).join("")}</nav>
       ${f.bloques ? `<div id="gp-que" class="gp-bloques">${bloques(f.bloques)}${f.tabla ? `<section class="tarjeta"><span class="es-etq">De la rigidez a la flexibilidad</span><div class="es-tabla">${f.tabla.map(([a, b]) => `<span class="es-r">${esc(a)}</span><span class="es-flecha" aria-hidden="true">→</span><span class="es-f">${esc(b)}</span>`).join('')}</div></section>` : ''}${bloques(f.bloquesFinal || [])}</div>`
         : `<section class="tarjeta gp-texto" id="gp-que"><span class="es-etq">Qué es y por qué importa</span>${f.intro.map((t) => `<p>${t}</p>`).join('')}</section>`}
-      ${f.enSesion ? `<section class="tarjeta">${f.enSesion.map(([a, b]) => `<div class="es-par"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</section>` : ''}
+      ${f.enSesion ? (PILAR[f.k]
+        ? `<section class="tarjeta">${f.enSesion.filter(([a]) => a !== 'Cuándo trabajarlo').map(([a, b]) => `<div class="es-par"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}
+            <a class="es-par gp-con" href="#/hexaflex/p/${f.k}"><b class="pilar-txt-${PILAR[f.k]}">Cuándo trabajarlo →</b><span>Señales para detectarlo en sesión y pregunta de evaluación, en el Hexaflex.</span></a></section>`
+        : `<section class="tarjeta">${f.enSesion.map(([a, b]) => `<div class="es-par"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</section>`) : ''}
       <h2 class="etiqueta-grupo" id="gp-practicas">Dos ejercicios para llevar a la sesión</h2>
       ${f.practicas.map((x, i) => practica(x, i + 1)).join('')}
       <h2 class="etiqueta-grupo" id="gp-metafora">Una metáfora, contada entera</h2>
@@ -707,6 +710,7 @@ function vGuia(f) {
       <blockquote class="es-cita">«${esc(f.cita[0])}»<span>p. ${f.cita[1]}${f.cita[2] ? ` · ${esc(f.cita[2])}` : ''}</span></blockquote>
       <h2 class="etiqueta-grupo" id="gp-errores">Errores frecuentes</h2>
       <section class="tarjeta">${f.errores.map(([a, b]) => `<div class="es-par"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</section>
+      ${PILAR[f.k] ? `<a class="btn gp-practicar" href="#/hexaflex/p/${f.k}">Practicar este proceso en el Hexaflex →</a>` : ''}
       <h2 class="etiqueta-grupo">Cómo conecta con el resto</h2>
       <section class="tarjeta">${f.conecta.map(([k, n, t]) => `<a class="es-par gp-con" href="#/biblioteca/estudio/${k}"><b class="pilar-txt-${PILAR[k]}">${esc(n)}</b><span>${esc(t)}</span></a>`).join('')}</section>
       <p class="mini suave es-ref">${REF} ${esc(f.cap)}${f.pags ? `, pp. ${esc(f.pags)}` : ''}.<br>Guía redactada por Flexeo School a partir del capítulo: las ideas son de los autores y el texto es propio, salvo la cita, que es literal. Para profundizar, ve al libro.</p>

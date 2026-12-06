@@ -9,6 +9,8 @@ import { ILUSTRACION } from './ilustraciones.js';
 import { PROCESOS, TIPOS_FICHA, PILAR, proceso } from './procesos.js';
 import { esc, hoyISO, fmtCorta, fmtNum, toast, abrirModal, cerrarModal, conCarga, idbGet, idbSet, icon } from './ui.js';
 import { htmlApuntesDe } from './biblioteca.js';
+import { FICHAS as GUIAS } from './estudio.js';
+import { ARTE } from './arte.js';
 import { ctx, app, irA, nav, volver, seg, leerForm, confirmar, vNoEncontrado as noEncontrado } from './comun.js';
 
 const RAIZ = CONFIG.CARPETA_RAIZ;
@@ -82,8 +84,12 @@ export function vHxProceso(k) {
   const fichas = fichasDe(k); const niv = nivelesProceso(k);
   let cuerpo = '';
   if (tab === 'teoria') {
-    cuerpo = `<section class="tarjeta"><span class="tipo c-morado" style="font-size:13px">Qué trabajamos</span>${(t.marco || []).map((x) => `<p class="texto-largo" style="font-size:15px">${esc(x)}</p>`).join('')}</section>
-      <h2 class="etiqueta-grupo">Señales que conviene detectar en sesión</h2>
+    const g = GUIAS.find((x) => x.k === k && x.practicas);
+    const cuando = g?.enSesion?.find(([a]) => a === 'Cuándo trabajarlo')?.[1];
+    cuerpo = `${g ? `<a class="es-banda es-banda-mini pilar-${PILAR[k]}" href="#/biblioteca/estudio/${g.id}">${ARTE[g.k]?.('hx-' + g.id) || ''}<span class="es-banda-txt"><span class="es-banda-tipo">Guía de estudio</span><span class="es-banda-tit">Leer la guía completa →</span><span class="es-banda-meta">Teoría, ${g.practicas.length} ejercicios, metáfora y errores</span></span></a>`
+        : `<section class="tarjeta"><span class="tipo c-morado" style="font-size:13px">Qué trabajamos</span>${(t.marco || []).map((x) => `<p class="texto-largo" style="font-size:15px">${esc(x)}</p>`).join('')}</section>`}
+      <h2 class="etiqueta-grupo">Cuándo trabajarlo</h2>
+      ${cuando ? `<p class="texto-largo" style="font-size:15px;margin:0">${esc(cuando)}</p>` : ''}
       <div class="seccion">${(t.senales || []).map((s) => `<div class="senal pilar-borde pilar-${PILAR[k]}"><span class="senal-frase">${esc(s.frase)}</span><span class="mini suave">${esc(s.etiqueta)}</span></div>`).join('')}</div>
       ${t.pregunta ? `<div class="aviso-caja">${icon('bocadillo', 18)}<span>${esc(t.pregunta)}</span></div>` : ''}
       <section class="tarjeta"><label for="n-${k}" class="tipo c-morado" style="font-size:13px">Mis notas de Hayes</label>
@@ -103,7 +109,7 @@ export function vHxProceso(k) {
       <p class="texto-largo" style="color:var(--gris);font-size:15px">${esc(t.intro || '')}</p></div>
     <div class="ilus-caja pilar-${PILAR[k]}">${ILUSTRACION[k] || ''}</div>
     <div class="fila-entre tarjeta" style="padding:12px 14px;flex-direction:row"><span class="pequeno" style="font-weight:700">Tu nivel en ${esc(p.nombre.toLowerCase())}</span><span style="display:flex;gap:10px">${NIVELES.map(([nk, nt]) => `<span class="mini ${niv[nk] ? 'c-verde' : 'suave'}" style="font-weight:700">${niv[nk] ? '✓ ' : ''}${nt}</span>`).join('')}</span></div>
-    <div class="segmentado" role="tablist">${tb('teoria', 'Teoría')}${tb('fichas', `Fichas (${fichas.length})`)}</div>
+    <div class="segmentado" role="tablist">${tb('teoria', 'En sesión')}${tb('fichas', `Fichas (${fichas.length})`)}</div>
     ${cuerpo}</div>`,
     mount(r) { autoguardarNotas(r, null, (kk, v) => { HX().notas[kk] = v; }); },
   };

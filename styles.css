@@ -733,3 +733,6 @@ a.gp-con { text-decoration: none; color: inherit; }
 .gp-metafora .gp-entrada { font-style: normal; }
 .gp-metafora .gp-entrada .es-lista { margin: 0; }
 .gp-metafora .gp-entrada .es-lista li { font-size: 14.5px; }
+.es-banda-mini { aspect-ratio: auto; min-height: 128px; max-height: none; display: block; }
+.es-banda-mini .es-banda-tit { font-size: 21px; }
+.gp-practicar { justify-content: center; }
