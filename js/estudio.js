@@ -359,6 +359,224 @@ export const FICHAS = [
     ],
   },
   {
+    "id": "defusion",
+    "k": "defusion",
+    "tipo": "Proceso",
+    "titulo": "Defusión",
+    "cap": "Capítulo 9",
+    "pags": "290–318",
+    "min": 12,
+    "lema": "Mirar los pensamientos, no desde ellos.",
+    "intro": [
+      "La mente no se calla nunca: compara, evalúa, predice y planifica. Es una herramienta magnífica para resolver problemas del mundo de fuera, pero no sabe cuándo parar, y acaba tratando la propia vida como un problema que hay que resolver. Cuando estamos <b>fusionados</b>, miramos el mundo <i>a través</i> de un pensamiento: «soy un fracaso» deja de ser algo que pienso y pasa a ser cómo son las cosas. Y entonces la conducta la decide el pensamiento, sin nada más que opinar.",
+      "La <b>defusión</b> consiste en dar un paso atrás y ver el pensamiento como lo que es, un pensamiento ocurriendo ahora, y no como lo que dice ser. No elimina el contenido ni intenta cambiarlo o discutirlo: le quita poder automático sobre lo que hacemos, para que otras cosas (los valores, la experiencia directa) también cuenten. La ACT distingue entre <b>tener</b> un pensamiento, <b>mantenerlo</b> sin juzgarlo y <b>creérselo al pie de la letra</b>. El objetivo es poder tener y mantener sin tragárselo.",
+      "Por qué importa: la fusión casi siempre lleva a la evitación, porque la mente dice que lo que sentimos es peligroso y hay que eliminarlo. Y un matiz importante: la fusión no es el enemigo. Leer una novela hecho un ovillo es fusión, y es estupenda. La defusión es una habilidad para usar cuando el pensamiento se convierte en una barrera, no un fin en sí misma."
+    ],
+    "enSesion": [
+      [
+        "Cuándo trabajarlo",
+        "Habla de sus pensamientos como si fueran hechos («es que soy así», «siempre me pasa lo mismo»). Da razones y más razones para no hacer algo. Muchos «sí, pero…». Discute con su mente y pierde siempre. La misma historia sobre su pasado aparece una y otra vez como motivo de por qué nada puede cambiar."
+      ],
+      [
+        "Señales de avance",
+        "Se para en mitad de la sesión y dice «ahora me estoy fabricando razones» o «me acabo de dar cuenta de que estoy pensando que no valgo». Temas que parecían intocables se vuelven menos dramáticos. La sesión se siente más ligera, más abierta y con más humor."
+      ]
+    ],
+    "practicas": [
+      {
+        "nombre": "Soldados desfilando",
+        "duracion": "8–10 min",
+        "formato": "Grupal o individual",
+        "para": "Notar la diferencia entre mirar un pensamiento y mirar desde él: darse cuenta del momento exacto en que un pensamiento nos atrapa, y volver.",
+        "entrada": "«Vamos a hacer un ejercicio para ver lo rápido que los pensamientos nos sacan de aquí cuando nos los creemos. No se trata de hacerlo bien: lo interesante es justo cuando falla.»",
+        "pasos": [
+          "<b>Elegir la imagen.</b> Soldados que desfilan delante de ti con un cartel cada uno, y tú los miras desde el palco. Si no gusta, hojas que bajan por un río o vagones de un tren.",
+          "<b>Centrar.</b> Uno o dos minutos con la respiración.",
+          "<b>Dejar que desfile.</b> Cada pensamiento que aparezca se escribe en un cartel (o se pone como imagen) y sigue su camino. Sin pararlo ni empujarlo.",
+          "<b>Notar cuándo se para.</b> En algún momento el desfile se detendrá, o te descubrirás dentro de él. Eso es lo importante: retroceder unos segundos y ver qué pensamiento te enganchó.",
+          "<b>Volver al palco.</b> Poner ese pensamiento en un cartel y dejar que siga. «Esto no funciona» o «lo estoy haciendo mal» también van en un cartel.",
+          "<b>Dejar tiempo.</b> Dos o tres minutos con pocas palabras. Si alguien habla, sugerirle con suavidad que eso también es un pensamiento que puede desfilar.",
+          "<b>Volver</b> a la sala poco a poco."
+        ],
+        "guion": [
+          "Ponte cómodo y cierra los ojos, o deja la mirada en un punto del suelo. Durante un momento, solo nota la respiración. <i>(pausa)</i>",
+          "Imagina que estás en un palco, mirando un desfile. Por delante de ti pasan soldados, uno detrás de otro, y cada uno lleva un cartel. <i>(pausa)</i> Cada pensamiento que te venga a la mente, escríbelo en un cartel, y deja que el soldado siga su camino. Si te vienen imágenes en lugar de palabras, pon la imagen en el cartel. <i>(pausa)</i>",
+          "Tu único trabajo es mirar. No hace falta parar el desfile ni darle prisa. Solo mirar cómo pasa. <i>(pausa)</i>",
+          "En algún momento vas a notar que el desfile se ha parado, o que estás tú dentro de él en lugar de en el palco. Es normal; le pasa a todo el mundo. Cuando ocurra, mira qué pensamiento había justo antes… ponlo en un cartel… y vuelve al palco. <i>(pausa)</i>",
+          "Si aparece «esto no me sale» o «qué tontería», eso también es un pensamiento. Escríbelo en un cartel y déjalo pasar. <i>(pausa)</i>",
+          "<i>(Dejar dos o tres minutos en silencio. De vez en cuando, en voz baja:)</i> Deja que siga pasando… y date cuenta de cuándo se para. <i>(pausa)</i>",
+          "Ahora deja que pasen los últimos soldados. <i>(pausa)</i> Nota la silla, los sonidos de la sala. Y cuando quieras, abre los ojos."
+        ],
+        "despues": [
+          "¿Hubo algún momento en que el desfile se paró?",
+          "¿Qué pensamiento había justo antes?",
+          "¿Cómo era estar en el palco, y cómo era estar dentro del desfile?"
+        ],
+        "consejos": [
+          "Practicar primero con pensamientos cualquiera, no con lo que más duele: la defusión es una habilidad general.",
+          "Nadie consigue que el desfile marche todo el rato. Lo valioso es notar cómo se siente quedarse atrapado y cómo se siente volver.",
+          "En la puesta en común, preguntar más que explicar: «¿y te diste cuenta tú de ese pensamiento, o te pensó él a ti?».",
+          "Para casa: unos minutos al día «observando la mente», como un naturalista que apunta los pájaros que ve."
+        ],
+        "dificultades": [
+          [
+            "«No me venía ningún pensamiento»",
+            "«¿Y no apareció \"no me viene ningún pensamiento\"?» Ese también va en un cartel."
+          ],
+          [
+            "Se queda enganchado en algo doloroso",
+            "Volver a la respiración y a la sala. Después, valorar si hace falta antes trabajar aceptación."
+          ],
+          [
+            "Abre los ojos o empieza a hablar",
+            "Con calma, invitarle a cerrarlos y a poner lo que quiere decir en un cartel: «luego lo hablamos»."
+          ]
+        ]
+      },
+      {
+        "nombre": "Llévate a tu mente de paseo",
+        "duracion": "5–10 min",
+        "formato": "En parejas",
+        "para": "Sentir en el cuerpo que se puede seguir caminando con la mente criticando al lado, sin pararse a discutir con ella.",
+        "entrada": "«Vamos a dar un paseo. Uno de los dos va a ser la persona y el otro, su mente. Es un poco raro, y suele ser muy revelador.»",
+        "pasos": [
+          "<b>Repartir papeles.</b> Una persona camina; la otra hace de «mente» y va justo detrás, hablándole al oído.",
+          "<b>Preparar a la «mente».</b> Antes, quien camina le cuenta dos o tres cosas que su mente le dice a menudo («no vas a poder», «van a pensar que eres raro»). La mente las usará, sin pasarse.",
+          "<b>Caminar.</b> La persona elige el ritmo y la dirección, sin destino. La mente comenta todo el rato: critica, duda, avisa, compara.",
+          "<b>Una consigna.</b> Si quien camina se para o contesta a la mente, quien guía (o la propia «mente») dice: «¡pasa de tu mente!», y se sigue caminando.",
+          "<b>Cambiar los papeles</b> después de tres o cuatro minutos."
+        ],
+        "ejemplo": [
+          [
+            "T",
+            "(como mente) Vas demasiado despacio. Todo el mundo te está mirando."
+          ],
+          [
+            "C",
+            "(sigue caminando, se ríe un poco)"
+          ],
+          [
+            "T",
+            "(como mente) ¿Y por qué vas por aquí? Por allí es mejor. Siempre eliges mal."
+          ],
+          [
+            "C",
+            "(se para) Bueno, es que…"
+          ],
+          [
+            "T",
+            "¡Pasa de tu mente!"
+          ],
+          [
+            "C",
+            "(vuelve a caminar)"
+          ],
+          [
+            "T",
+            "(como mente) Esto es una tontería. No te va a servir de nada."
+          ],
+          [
+            "C",
+            "(sigue caminando)"
+          ]
+        ],
+        "despues": [
+          "¿Cuándo te paraste o le contestaste a la mente?",
+          "¿Qué notaste al seguir caminando mientras hablaba?",
+          "¿Se parece a algo de tu día a día?"
+        ],
+        "consejos": [
+          "El humor ayuda mucho, pero nunca burlándose de los pensamientos de la otra persona: el humor va contra la trampa, no contra quien cae en ella.",
+          "Si el contenido es muy duro, la mente puede decir frases más suaves. Lo que se entrena es la habilidad, no el aguante."
+        ],
+        "dificultades": [
+          [
+            "Se agobia con lo que dice la «mente»",
+            "Bajar la intensidad y, si hace falta, invitar a hacer sitio a ese pensamiento sin intentar cambiarlo."
+          ],
+          [
+            "Discute con la «mente» todo el rato",
+            "Es justo lo que hacemos con la nuestra. Notarlo juntos y volver a caminar."
+          ]
+        ]
+      }
+    ],
+    "metafora": {
+      "nombre": "Los pasajeros del autobús",
+      "cuando": "Cuando la persona deja que sus pensamientos y emociones decidan por dónde va su vida. Según el libro, en ella cabe todo el modelo de flexibilidad.",
+      "contar": [
+        "Despacio y en segunda persona. Usar los pasajeros de la persona: «el que dice que no vales», «la ansiedad del lunes».",
+        "Detenerse en el trato secreto («os quedáis atrás y yo hago lo que digáis»): es la parte en la que todo el mundo se reconoce.",
+        "Versión en grupo, muy potente: alguien hace de conductor con un volante imaginario y otros hacen de pasajeros detrás. Primero discute con ellos; después, pone la mano en el hombro de cada uno, le deja subir y conduce hacia su destino mientras ellos hablan."
+      ],
+      "texto": [
+        "Imagina que conduces un autobús. Es tu autobús, y tú eliges hacia dónde va. A lo largo del camino han ido subiendo pasajeros: pensamientos, emociones, recuerdos, sensaciones. Algunos son agradables. Otros dan miedo: van vestidos de negro, con pinta de duros, y te gritan por dónde tienes que ir. «Gira a la izquierda.» «Por ahí no.» Y te amenazan: si no les haces caso, se vendrán a la parte de delante y tendrás que mirarlos de cerca.",
+        "Así que hiciste un trato con ellos: «vosotros os quedáis al fondo, agachados para que no os vea, y yo hago lo que digáis». Funciona, más o menos. Pero cada vez decides menos. Al final ni siquiera hace falta que hablen: antes de cada desvío ya sabes por dónde no vas a ir.",
+        "Algún día te hartas, paras el autobús y vas atrás a echarlos. Pero son fuertes y no se bajan. Y mientras discutes con ellos, el autobús está parado: no vas a ninguna parte.",
+        "Ahora fíjate en algo: todo el poder que tienen es amenazarte con acercarse. Pueden gritar, pueden ponerse a tu lado, pueden dar mucho miedo. Pero nunca han cogido el volante. El volante es tuyo. Puedes llevarlos a todos contigo y conducir hacia donde te importa, mientras ellos dicen lo que quieran."
+      ],
+      "llevar": [
+        "¿Quiénes son tus pasajeros más ruidosos?",
+        "¿Qué tratos has hecho con ellos? ¿Qué desvíos ya no tomas?",
+        "¿Hacia dónde conducirías si llevaras el volante tú?"
+      ],
+      "cierre": [
+        "<b>Para usarla después.</b> «¿Qué pasajero está hablando ahora?» o «¿quién lleva el volante?».",
+        "<b>Variante breve: phishing.</b> La mente a veces actúa como esos correos falsos que te asustan para que actúes deprisa: urgentes, en blanco y negro, en primera persona. Ante ellos, lo mismo que con un correo sospechoso: parar, dar un paso atrás, no responder en caliente.",
+        "<b>Variante breve: la taza.</b> «Esta taza es de cerámica» seguiría siendo verdad aunque desapareciéramos todos. «Esta taza es bonita» no: lo pone quien la mira. Lo mismo pasa con «soy malo»: es una evaluación, no una descripción.",
+        "<b>Un cambio de lenguaje para toda la terapia.</b> Usar «y» en lugar de «pero» («quiero ir y estoy nervioso»), y clasificar: «estoy teniendo el pensamiento de que no valgo»."
+      ]
+    },
+    "errores": [
+      [
+        "Convencer con lógica",
+        "Explicar por qué no debería creerse sus pensamientos alimenta el mismo sistema verbal que lo atrapa. Mejor ejercicios y metáforas que argumentos."
+      ],
+      [
+        "Atiborrar de metáforas",
+        "Cinco metáforas en una sesión no ayudan más que una. Elegir la que encaja con las formas de fusión de esta persona, o inventar una con su historia."
+      ],
+      [
+        "Humor que suena a burla",
+        "El humor es un gran aliado si la persona no se siente ridiculizada. Ante la duda, practicar con un pensamiento menos doloroso."
+      ],
+      [
+        "Defusionar por defusionar",
+        "Solo merece la pena con pensamientos que funcionan como barrera. Y no depende de si son negativos: «soy el mejor» también puede atrapar."
+      ],
+      [
+        "Discutir si el pensamiento es verdad",
+        "La pregunta no es si es cierto, sino si sirve: «admitamos que tienes razón. ¿Y ahora qué?»."
+      ]
+    ],
+    "cita": [
+      "Tu mente no es tu amiga pero tú no puedes funcionar sin ella.",
+      294
+    ],
+    "conecta": [
+      [
+        "aceptacion",
+        "Aceptación",
+        "A menudo la defusión desemboca en aceptación: hacer sitio al pensamiento molesto sin intentar cambiarlo."
+      ],
+      [
+        "presente",
+        "Momento presente",
+        "Si la persona se va o se queda en blanco con algo doloroso, volver primero a la sala: «¿puedes estar aquí conmigo un momento?»."
+      ],
+      [
+        "yo",
+        "Yo como contexto",
+        "Mirar los pensamientos desde el palco es mirarlos desde el observador."
+      ],
+      [
+        "valores",
+        "Valores",
+        "Los valores son la «puerta de servicio» de la defusión: dan un motivo para soltar el pensamiento y seguir conduciendo."
+      ]
+    ]
+  },
+  {
     id: 'aceptacion', k: 'aceptacion', tipo: 'Proceso', titulo: 'Aceptación', cap: 'Capítulo 10', pags: '320–346', min: 12,
     lema: 'Soltar la cuerda.',
     intro: [
@@ -634,8 +852,7 @@ export function htmlEstudio() {
       </span>
     </a>`;
   return `<p class="pequeno suave" style="margin:0;line-height:1.5">Cómo llevar cada proceso a una sesión: qué es, ejercicios paso a paso, una metáfora contada entera y los errores más frecuentes. Basadas en el manual de Hayes, Strosahl y Wilson.</p>
-    <div class="es-bandas">${guias.map(tarjeta).join('')}</div>
-    <p class="mini suave" style="text-align:center;line-height:1.5">Pronto: Defusión.</p>`;
+    <div class="es-bandas">${guias.map(tarjeta).join('')}</div>`;
 }
 
 // ---------- Detalle ----------

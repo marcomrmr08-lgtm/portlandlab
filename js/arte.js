@@ -60,6 +60,23 @@ export const ARTE = {
     <circle cx="295" cy="112" r="3" fill="#fff"/>`),
 
   // Aceptación: un loto abierto que recibe la luz y la lluvia
+  // Defusión: farolillos de papel que se elevan sobre el agua al anochecer; cada uno, un pensamiento que se deja ir
+  defusion: (id) => lienzo(id, [[0, '#0D1B2A'], [0.55, '#1F5257'], [0.82, '#C98F6B'], [1, '#E9B98E']], () => {
+    const f = [[318, 58, 1.25, 1], [262, 96, 0.95, 0.95], [352, 118, 0.8, 0.9], [226, 40, 0.6, 0.7], [290, 150, 0.7, 0.85], [370, 62, 0.55, 0.7], [196, 128, 0.5, 0.6], [338, 180, 0.6, 0.8], [244, 168, 0.42, 0.55], [382, 152, 0.4, 0.5], [210, 82, 0.35, 0.45]];
+    const farol = ([x, y, e, o]) => `<g transform="translate(${x} ${y}) scale(${e})" opacity="${o}">
+      <circle r="26" fill="url(#${id}-gs)"/>
+      <path d="M-8 -11 Q0 -14 8 -11 L10 9 Q0 13 -10 9 Z" fill="#FFD9A8"/>
+      <path d="M-8 -11 Q0 -14 8 -11 L10 9 Q0 13 -10 9 Z" fill="url(#${id}-h)"/>
+      <ellipse cx="0" cy="9" rx="6" ry="2" fill="#FFF4DC"/></g>`;
+    return `${estrellas(30, 23, 0, 400, 0, 120, 0.75)}
+    <circle cx="300" cy="215" r="150" fill="url(#${id}-gs)" opacity=".35"/>
+    <rect y="206" width="400" height="44" fill="#16393D" opacity=".85"/>
+    <path d="M0 206 Q100 202 200 206 T400 206" stroke="#FFE3C4" stroke-opacity=".35" fill="none"/>
+    ${[[318, 216, 14], [262, 222, 10], [290, 230, 8], [352, 226, 9], [338, 238, 7]].map(([x, y, w]) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="1.6" rx=".8" fill="#FFD9A8" opacity=".55"/>`).join('')}
+    ${[[40, 222, 60], [120, 234, 40], [190, 242, 50]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="1.2" rx=".6" fill="#fff" opacity=".18"/>`).join('')}
+    <g transform="translate(286 204)"><path d="M-22 0 Q0 7 22 0 L16 -3 Q0 1 -16 -3 Z" fill="#0B2124"/></g>
+    ${f.map(farol).join('')}`;
+  }),
   aceptacion: (id) => lienzo(id, [[0, '#0B2622'], [0.6, '#2A6E63'], [1, '#BFE0D4']], () => `
     ${estrellas(18, 5, 0, 400, 0, 80, 0.6)}
     <polygon points="276,0 324,0 352,190 248,190" fill="url(#${id}-h)" opacity=".55"/>
