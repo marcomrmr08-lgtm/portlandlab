@@ -19,8 +19,8 @@ export const TEMAS = [...PROCESOS.map((p) => p.nombre), 'Desesperanza creativa',
 const EMOJIS = ['🧠', '💬', '📋', '🔍', '🧩', '💡', '🎯', '🌱', '🌊', '🧘', '❤️', '⚖️', '🔄', '📚'];
 
 // Cabecera común: Apuntes | Lecturas
-const cabecera = (activo) => `<div class="item-texto"><h1 class="titulo">Biblioteca</h1><span class="suave pequeno">Fichas de estudio, tus apuntes y tus lecturas, siempre a mano</span></div>
-  <div class="segmentado" role="tablist"><a href="#/biblioteca" class="seg-btn ${activo === 'estudio' ? 'activo' : ''}" role="tab" aria-selected="${activo === 'estudio'}">Estudio</a><a href="#/biblioteca/apuntes" class="seg-btn ${activo === 'apuntes' ? 'activo' : ''}" role="tab" aria-selected="${activo === 'apuntes'}">Apuntes</a><a href="#/biblioteca/lecturas" class="seg-btn ${activo === 'lecturas' ? 'activo' : ''}" role="tab" aria-selected="${activo === 'lecturas'}">Lecturas</a></div>`;
+const cabecera = (activo) => `<div class="item-texto"><h1 class="titulo">Biblioteca</h1><span class="suave pequeno">Tus apuntes en PDF y tus lecturas, siempre a mano</span></div>
+  <div class="segmentado" role="tablist"><a href="#/biblioteca" class="seg-btn ${activo === 'apuntes' ? 'activo' : ''}" role="tab" aria-selected="${activo === 'apuntes'}">Apuntes</a><a href="#/biblioteca/lecturas" class="seg-btn ${activo === 'lecturas' ? 'activo' : ''}" role="tab" aria-selected="${activo === 'lecturas'}">Lecturas</a></div>`;
 
 let tema = ''; let q = '';
 export function vApuntes() {

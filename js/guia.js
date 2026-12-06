@@ -7,7 +7,7 @@ const PASOS = [
   { ruta: '#/hexaflex', donde: '.hexa', ico: 'hexa', titulo: 'Hexaflex',
     texto: 'El corazón de Flexeo. Toca cualquier proceso para ver su definición, preguntas clave y ejercicios. Es lo primero que verás al abrir la app.' },
   { ruta: '#/biblioteca', donde: '.segmentado', ico: 'guia', titulo: 'Biblioteca',
-    texto: 'Tres estanterías: <b>Estudio</b>, con fichas de cada proceso; <b>Apuntes</b>, para subir tus PDF, y <b>Lecturas</b>, para seguir tus libros y guardar citas.' },
+    texto: 'Dos estanterías: <b>Apuntes</b>, para subir tus PDF y ordenarlos por temas, y <b>Lecturas</b>, para seguir tus libros y guardar citas.' },
   { ruta: '#/diario', donde: '#f-rapido', ico: 'diario', titulo: 'Diario',
     texto: 'Escribe aquí una nota, idea o reflexión y pulsa Guardar. Diez segundos y queda apuntada.' },
   { ruta: '#/roleplay', donde: '[data-act="est-nueva"]', ico: 'pareja', titulo: 'Role play',

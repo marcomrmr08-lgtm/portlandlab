@@ -12,7 +12,7 @@ import { iniciarGuia } from './guia.js';
 import { esc, fmtCorta, toast, conCarga, idbGet, idbSet, descargar, icon, cerrarModal, abrirModal } from './ui.js';
 import { ctx, app, irA, nav, volver, confirmar, NAV, vNoEncontrado } from './comun.js';
 
-const VERSION = '1.8.0';
+const VERSION = '1.8.1';
 await S.cargar();
 
 // ======================= Sincronización de tus datos con Drive =======================
@@ -201,8 +201,9 @@ const rutas = [
   [/^#\/hexaflex\/ficha\/(.+)$/, (id) => H.vHxFicha(decodeURIComponent(id))],
   [/^#\/hexaflex\/editar\/(.+)$/, (id, p) => H.vHxEditar(decodeURIComponent(id), p)],
   [/^#\/hexaflex\/banco$/, () => H.vHxBanco()],
-  [/^#\/biblioteca$/, () => B.vEstudio()],
+  [/^#\/biblioteca$/, () => B.vApuntes()],
   [/^#\/biblioteca\/apuntes$/, () => B.vApuntes()],
+  [/^#\/biblioteca\/estudio$/, () => B.vEstudio()],
   [/^#\/biblioteca\/estudio\/([^/]+)$/, (id) => vFichaEstudio(decodeURIComponent(id)) || vNoEncontrado('#/biblioteca')],
   [/^#\/biblioteca\/lecturas$/, () => B.vLecturasBiblio()],
   [/^#\/biblioteca\/a\/([^/]+)$/, (id) => B.vApunte(decodeURIComponent(id))],
