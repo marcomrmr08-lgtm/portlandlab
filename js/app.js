@@ -12,7 +12,7 @@ import { iniciarGuia } from './guia.js';
 import { esc, fmtCorta, toast, conCarga, idbGet, idbSet, descargar, icon, cerrarModal, abrirModal } from './ui.js';
 import { ctx, app, irA, nav, volver, confirmar, NAV, vNoEncontrado } from './comun.js';
 
-const VERSION = '1.8.1';
+const VERSION = '1.9.0';
 await S.cargar();
 
 // ======================= Sincronización de tus datos con Drive =======================
@@ -202,7 +202,7 @@ const rutas = [
   [/^#\/hexaflex\/ficha\/(.+)$/, (id) => H.vHxFicha(decodeURIComponent(id))],
   [/^#\/hexaflex\/editar\/(.+)$/, (id, p) => H.vHxEditar(decodeURIComponent(id), p)],
   [/^#\/hexaflex\/banco$/, () => H.vHxBanco()],
-  [/^#\/biblioteca$/, () => B.vApuntes()],
+  [/^#\/biblioteca$/, () => B.vEstudio()],
   [/^#\/biblioteca\/apuntes$/, () => B.vApuntes()],
   [/^#\/biblioteca\/estudio$/, () => B.vEstudio()],
   [/^#\/biblioteca\/estudio\/([^/]+)$/, (id) => vFichaEstudio(decodeURIComponent(id)) || vNoEncontrado('#/biblioteca')],

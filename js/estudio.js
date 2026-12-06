@@ -259,17 +259,16 @@ const ficha = (id) => FICHAS.find((f) => f.id === id);
 
 // ---------- Lista ----------
 export function htmlEstudio() {
+  const guias = FICHAS.filter((f) => f.practicas);
   const tarjeta = (f) => `<a class="es-tarjeta pilar-${pilar(f)}" href="#/biblioteca/estudio/${f.id}">
-      <span class="es-cab">${icono(f.k)}<span class="es-tipo">${esc(f.tipo)}</span></span>
+      <span class="es-cab">${icono(f.k)}<span class="es-tipo">Guía práctica</span></span>
       <span class="es-titulo">${esc(f.titulo)}</span>
       <span class="es-lema">${esc(f.lema)}</span>
-      <span class="es-pie">${esc(f.cap)} · ${f.min} min</span>
+      <span class="es-pie">${f.practicas.length} ejercicios · 1 metáfora · ${f.min} min</span>
     </a>`;
-  const bloque = (t, sub, lista) => `<h2 class="etiqueta-grupo">${t}</h2>${sub ? `<p class="pequeno suave" style="margin:-4px 0 4px">${sub}</p>` : ''}<div class="es-rejilla">${lista.map(tarjeta).join('')}</div>`;
-  return `<section class="tarjeta es-intro"><b>Fichas de estudio</b><span class="pequeno suave">Resúmenes de Flexeo School del manual de Hayes, Strosahl y Wilson: la idea clave, ejercicios y metáforas, citas y preguntas para preparar tu intervención.</span></section>
-    ${bloque('Para empezar', '', FICHAS.filter((f) => f.tipo !== 'Proceso'))}
-    ${bloque('Los procesos', '', FICHAS.filter((f) => f.tipo === 'Proceso'))}
-    <p class="mini suave" style="text-align:center;line-height:1.5">Pronto: Defusión y Desesperanza creativa.</p>`;
+  return `<section class="tarjeta es-intro"><b>Guías de estudio</b><span class="pequeno suave">Cómo llevar cada proceso a una sesión: qué es, ejercicios paso a paso, una metáfora contada entera y los errores más frecuentes. Basadas en el manual de Hayes, Strosahl y Wilson.</span></section>
+    <div class="es-rejilla">${guias.map(tarjeta).join('')}</div>
+    <p class="mini suave" style="text-align:center;line-height:1.5">Pronto, el resto de procesos.</p>`;
 }
 
 // ---------- Detalle ----------
@@ -282,7 +281,7 @@ export function vFichaEstudio(id) {
   const hero = ILUSTRACION[f.k] ? `<div class="ilus-caja pilar-${pilar(f)}">${ILUSTRACION[f.k]}</div>` : `<div class="es-hero pilar-${pilar(f)}">${icono(f.k, 120)}</div>`;
   const i = FICHAS.indexOf(f); const sig = FICHAS[i + 1]; const ant = FICHAS[i - 1];
   return {
-    html: `<div class="pantalla es-ficha pilar-${pilar(f)}">${volver('#/biblioteca/estudio', 'Fichas de estudio')}
+    html: `<div class="pantalla es-ficha pilar-${pilar(f)}">${volver('#/biblioteca', 'Guías de estudio')}
       <div class="item-texto"><span class="es-tipo-txt">${esc(f.tipo)} · ${esc(f.cap)}</span><h1 class="titulo">${esc(f.titulo)}</h1><span class="es-lema-g">${esc(f.lema)}</span></div>
       ${hero}
       <section class="tarjeta es-idea"><span class="es-etq">La idea clave</span><p>${esc(f.idea)}</p></section>
@@ -317,7 +316,7 @@ function vGuia(f) {
     </section>`;
   const m = f.metafora;
   return {
-    html: `<div class="pantalla es-ficha pilar-${p}">${volver('#/biblioteca/estudio', 'Fichas de estudio')}
+    html: `<div class="pantalla es-ficha pilar-${p}">${volver('#/biblioteca', 'Guías de estudio')}
       <div class="item-texto"><span class="es-tipo-txt">Guía práctica · ${esc(f.cap)}</span><h1 class="titulo">${esc(f.titulo)}</h1><span class="es-lema-g">${esc(f.lema)}</span></div>
       ${hero}
       <nav class="gp-indice" aria-label="En esta guía">${[["gp-que", "Qué es"], ["gp-practicas", "Ejercicios"], ["gp-metafora", "Metáfora"], ["gp-errores", "Errores"]].map(([d, t]) => `<button type="button" data-act="gp-ir" data-v="${d}">${t}</button>`).join("")}</nav>
