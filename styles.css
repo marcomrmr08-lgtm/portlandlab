@@ -703,3 +703,4 @@ a.estado-sync { text-decoration: none; }
 a.gp-con { text-decoration: none; color: inherit; }
 
 .gp-texto, .gp-practica, .gp-metafora, h2[id^="gp-"] { scroll-margin-top: 16px; }
+.gp-bloques { display: flex; flex-direction: column; gap: 12px; }

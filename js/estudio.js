@@ -24,90 +24,173 @@ const icono = (k, s = 56) => `<svg viewBox="0 0 100 100" width="${s}" height="${
 
 export const FICHAS = [
   {
-    id: 'dilema', k: 'dilema', tipo: 'Fundamentos', titulo: 'El dilema del sufrimiento humano', cap: 'Capítulo 1', pags: '19–44', min: 5,
-    lema: 'Sufrir no es raro: es humano.',
-    idea: 'El sufrimiento psicológico no es una anomalía que les pasa a unos pocos, sino algo que atraviesa la vida de casi todo el mundo. La ACT parte de una idea incómoda: procesos normales y muy útiles —sobre todo el lenguaje— son los mismos que, aplicados donde no sirven, nos hacen sufrir. Por eso, en lugar de catalogar síndromes, propone mirar los procesos que hay debajo de cualquier diagnóstico.',
-    claves: [
-      ['Normalidad destructiva', 'Frente a la idea de que lo natural es estar bien, la ACT asume que mecanismos sanos pueden generar daño cuando se exageran o se aplican al mundo interior.'],
-      ['El lenguaje, de doble filo', 'Nos deja planificar, anticipar y cooperar… y también revivir el dolor, compararnos con un ideal y temer lo que aún no ha pasado.'],
-      ['Fusión cognitiva', 'Tomarse los pensamientos al pie de la letra, como si fueran la realidad y no algo que la mente produce.'],
-      ['Evitación experiencial', 'Intentar no sentir, no recordar o no pensar lo que duele. Alivia a corto plazo y estrecha la vida a largo plazo.'],
-      ['Dolor y sufrimiento', 'El dolor viene con la vida. El sufrimiento crece cuando la mente trata ese dolor como un problema que hay que eliminar.'],
+    id: 'act', k: 'modelo', tipo: 'Fundamentos', titulo: 'La ACT en 10 minutos', cap: 'Capítulos 1, 2 y 3', pags: '19–129', min: 12,
+    lema: 'Por qué sufrimos y qué hacemos con ello.',
+    bloques: [
+      ['Sufrir es normal', [
+        'La psicología clínica suele partir de que lo natural es estar bien, y que el sufrimiento aparece cuando algo se estropea. La ACT parte de lo contrario: el sufrimiento psicológico está en la vida de casi todo el mundo, y lo explican procesos normales y útiles que, aplicados donde no sirven, se vuelven contra nosotros. Los autores lo llaman <b>normalidad destructiva</b>.',
+        'Por eso la ACT no se organiza por diagnósticos, sino por procesos que aparecen en cualquiera de ellos. La pregunta no es «¿qué trastorno tiene?», sino «¿qué está haciendo esta persona con lo que piensa y siente, y qué le cuesta?».',
+      ]],
+      ['El lenguaje, un arma de doble filo', [
+        'Lo que nos hace tan capaces es también lo que nos hace sufrir: el lenguaje. Cuando aprendemos una relación en un sentido, la mente deduce el resto sin que nadie se lo enseñe. Un niño que sabe que «gato» es ese animal y que le arañó uno puede llorar después con solo oír la palabra. Lo que le pasó con el animal se ha trasladado a la palabra.',
+        'Y como podemos relacionar cualquier cosa con cualquier cosa, el dolor viaja a lugares insospechados: un recuerdo, una comparación con un ideal, un futuro que no ha pasado. Uno de los autores tuvo un ataque de pánico hablando con tres enfermeras una semana después de dar una conferencia a cientos de personas sin problema: para su mente, un grupo pequeño era «peor».',
+        'Dos consecuencias prácticas: lo aprendido no se borra, solo se le añaden relaciones nuevas; y suele ser más fácil cambiar el impacto de un pensamiento que su contenido.',
+      ]],
+      ['Las dos trampas: fusión y evitación', [
+        '<b>Fusión cognitiva</b>: tomarse los pensamientos al pie de la letra, como si fueran la realidad y no algo que la mente produce. Una persona con distimia llega a una fiesta y su mente empieza a comprobar: «¿encajo?, ¿se nota que finjo?». Ese control constante no es la solución al problema: es el problema.',
+        '<b>Evitación experiencial</b>: intentar no sentir, no recordar o no pensar lo que duele. Alivia a corto plazo, pero intentar suprimir algo suele hacerlo más frecuente e intenso, y la vida se va estrechando para no rozarlo.',
+      ]],
+      ['Lo que importa es si funciona', [
+        'La base filosófica de la ACT es pragmática: no discutimos si un pensamiento es verdadero, sino si ayuda a la persona a ir hacia donde quiere. La pregunta de cabecera es «¿al servicio de qué está esto?».',
+        'También importa por qué seguimos una regla: para agradar o no defraudar (<b>plegamiento</b>), porque la experiencia nos dice que funciona (<b>rastreo</b>) o porque conecta con algo que nos importa (<b>incrementación</b>). En terapia, el plegamiento suele ser parte del problema; los valores son el motor sano.',
+      ]],
+      ['La flexibilidad psicológica', [
+        'Es la capacidad de estar en contacto con el presente, sin defenderse de lo que hay dentro, y seguir actuando o cambiar de rumbo según lo que uno valora. El Hexaflex la descompone en seis procesos, cada uno con su polo rígido:',
+      ]],
     ],
-    recursos: [
-      ['El árbol del conocimiento', 'La historia del Génesis como imagen de lo que ganamos y perdemos al poder evaluarlo todo, incluidos nosotros mismos.'],
-      ['El canto de las sirenas', 'Odiseo atado al mástil: la fusión y la evitación prometen algo irresistible y nos llevan contra las rocas.'],
-      ['Una alergia al mundo interior', 'Como el sistema inmune que ataca al propio cuerpo, la mente aplica su modo de resolver problemas contra nuestras emociones.'],
-    ],
-    citas: [['es normal ser “anormal”', 29], ['un objetivo de vida saludable no es tanto sentirse bien como sentir bien', 40]],
-    preguntas: ['¿Qué habilidad útil de tu mente se vuelve en tu contra cuando algo duele?', '¿Recuerdas una vez en que luchar contra un malestar lo hizo más grande?', '¿Cómo transmitirías al grupo que sufrir no significa estar «roto»?'],
-  },
-  {
-    id: 'fundamentos', k: 'fundamentos', tipo: 'Fundamentos', titulo: 'Los fundamentos de la ACT', cap: 'Capítulo 2', pags: '46–82', min: 7,
-    lema: 'Lo que importa es si funciona.',
-    idea: 'La ACT se apoya en dos pilares. El contextualismo funcional: no preguntamos si un pensamiento es verdadero, sino si ayuda a la persona a ir hacia donde quiere. Y la Teoría del Marco Relacional (RFT): el lenguaje nos permite relacionar cualquier cosa con cualquier cosa, y al hacerlo trasladamos funciones de un lado a otro. Por eso una palabra o un recuerdo pueden doler casi como el hecho mismo.',
-    claves: [
-      ['Acto en contexto', 'Toda conducta se entiende por su función. La pregunta de cabecera es «¿al servicio de qué está esto?».'],
-      ['Verdad pragmática', 'En vez de discutir si un pensamiento es cierto, miramos si es útil en este momento y para este objetivo.'],
-      ['Marcos relacionales', 'Aprendemos relaciones en un sentido y la mente deduce el resto. Un niño arañado por un gato puede asustarse luego solo con oír la palabra «gato».'],
-      ['Las redes crecen, no se borran', 'No se desaprende un pensamiento: se le añaden nuevas relaciones. Es más fácil cambiar su impacto que su contenido.'],
-      ['Tres maneras de seguir reglas', 'Por agradar o rebelarse (plegamiento), porque la experiencia dice que funcionan (rastreo) o porque conectan con lo que valoramos (incrementación).'],
-      ['Dos modos de mente', 'El modo de resolver problemas es útil fuera, pero se desborda dentro. Existe otro modo: notar, apreciar y elegir.'],
-    ],
-    recursos: [
-      ['«¿Y eso está al servicio de…?»', 'Pregunta corta para pasar del contenido de lo que dice el cliente a la función que cumple.'],
-      ['Una palabra de mil maneras', 'Decir «naranja» muy despacio, cantada o con voz de dibujos animados: la palabra es la misma y su efecto cambia.'],
-      ['Cinco formas de oír un pensamiento', 'Ante «si salgo de casa me dará pánico»: tratarlo como un acto, notarlo sin discutirlo, buscar contextos en los que no manda, probar a actuar mientras se dice en voz alta, imaginar qué harías si lo dijera alguien a quien quieres.'],
-    ],
-    citas: [['En todas las formas de contextualismo y en ACT, lo que es cierto es lo que funciona.', 52], ['ACT es a-ontológica, no anti-ontológica.', 56]],
-    preguntas: ['¿Qué norma sigues en consulta por quedar bien y cuál porque te funciona?', '¿Cómo puedes cambiar el impacto de un pensamiento sin discutir si es verdad?', '¿Qué pregunta de función usarías con el grupo?'],
-  },
-  {
-    id: 'modelo', k: 'modelo', tipo: 'Modelo', titulo: 'El modelo de flexibilidad psicológica', cap: 'Capítulo 3', pags: '84–129', min: 8,
-    lema: 'Seis procesos, tres maneras de estar en la vida.',
-    idea: 'El Hexaflex reúne seis procesos que, juntos, forman la flexibilidad psicológica. Cada uno tiene un polo rígido que explica buena parte del sufrimiento. Se agrupan en tres estilos que funcionan como las patas de un taburete: abierto (aceptación y defusión), centrado (momento presente y yo como contexto) y comprometido (valores y acción comprometida). Si una pata falla, todo se tambalea.',
     tabla: [
       ['Evitación experiencial', 'Aceptación'], ['Fusión cognitiva', 'Defusión'], ['Atención rígida al pasado o al futuro', 'Momento presente'],
       ['Apego al yo concepto', 'Yo como contexto'], ['Perder el contacto con los valores', 'Valores'], ['Inacción, impulsividad, evitación', 'Acción comprometida'],
     ],
-    claves: [
-      ['Tres estilos de respuesta', 'Abierto para hacer sitio a lo que hay dentro, centrado para estar aquí y desde una perspectiva estable, comprometido para moverse hacia lo que importa.'],
-      ['Tres formas de vivir el yo', 'El yo como historia (concepto), el yo que se da cuenta momento a momento (proceso) y el yo como lugar desde el que se observa (contexto).'],
-      ['La perspectiva se aprende', 'Surge de relaciones como yo–tú, aquí–allí y ahora–entonces. Por eso es social: no hay «yo» sin «tú».'],
-      ['Mindfulness, en ACT', 'Son los cuatro procesos del lado izquierdo del Hexaflex: aceptación, defusión, momento presente y yo como contexto.'],
-      ['Todo está conectado', 'Trabajar un proceso activa los demás. El Hexaflex sirve a la vez para entender el caso, planificar y seguir el avance.'],
+    bloquesFinal: [
+      ['Tres patas de un taburete', [
+        'Los seis procesos se agrupan en tres estilos: <b>abierto</b> (aceptación y defusión), <b>centrado</b> (momento presente y yo como contexto) y <b>comprometido</b> (valores y acción comprometida). Funcionan como las patas de un taburete: si una falla, todo se tambalea. Trabajar uno siempre mueve los demás, y el orden de la terapia no tiene por qué ser el del libro.',
+      ]],
     ],
-    recursos: [
-      ['Jamón, jamón, jamón', 'Repetir una palabra deprisa durante unos 30 segundos hasta que pierde su significado y se queda en sonido.'],
-      ['Si no sabes qué es «juzzwuzz», da una palmada', 'Un ejemplo rápido de cómo las palabras nos empujan a actuar aunque no haga falta.'],
-      ['Preguntas de perspectiva', '«Si tú fueras yo y yo fuera tú, ¿qué sentirías?». Entrenan el cambio de punto de vista.'],
-      ['El taburete de tres patas', 'Para explicar al grupo los tres estilos y ver cuál está más flojo en cada uno.'],
+    practicas: [
+      {
+        nombre: 'Jamón, jamón, jamón', duracion: '3–5 min', formato: 'Grupal',
+        para: 'Ver en directo que una palabra pierde su peso cuando cambiamos el contexto en que la decimos, sin discutir si es verdad.',
+        entrada: '«Vamos a hacer algo un poco absurdo con una palabra. Fíjate en lo que pasa.»',
+        pasos: [
+          '<b>Describir.</b> Elegir una palabra neutra, como «jamón». Entre todos, decir cómo es: su color, su sabor, su olor, su textura.',
+          '<b>Repetir.</b> Decirla en voz alta, todos a la vez y muy deprisa, durante unos 30 segundos.',
+          '<b>Notar.</b> «¿Qué queda de la palabra ahora?». Suele quedar solo un sonido raro.',
+          '<b>Opcional.</b> Cada persona elige en silencio una palabra que le pese, como «inútil» o «fracaso», y repite el ejercicio en voz baja.',
+        ],
+        despues: ['¿Qué le pasó a la palabra?', '¿Cambió algo en cómo te afecta la palabra que elegiste?'],
+        consejos: ['Empezar siempre con una palabra neutra y ofrecer la personal sin forzar.', 'Variantes del mismo principio: decirla muy despacio, cantarla o ponerle voz de dibujos animados.'],
+        dificultades: [['A alguien le da vergüenza o le parece ridículo', 'Recogerlo con humor: «también es un pensamiento». Puede probar en voz baja.']],
+      },
+      {
+        nombre: '¿Al servicio de qué?', duracion: '5–8 min', formato: 'En parejas',
+        para: 'Pasar del contenido a la función: descubrir qué busca alguien con lo que hace, y si eso le acerca a lo que quiere.',
+        entrada: '«Vamos a practicar la pregunta que más usa un terapeuta ACT.»',
+        pasos: [
+          '<b>Elegir.</b> Una persona cuenta algo que hace para sentirse mejor: mirar el móvil, evitar una conversación, darle vueltas a algo.',
+          '<b>Preguntar.</b> La otra pregunta, sin juzgar: «¿Qué buscas con eso?».',
+          '<b>Profundizar.</b> «Y si lo consiguieras, ¿qué harías entonces?». Repetir dos o tres veces.',
+          '<b>Notar.</b> Debajo de «quitarme la ansiedad» suele aparecer algo como «hacer amigos» o «estar con los míos».',
+          '<b>Cerrar.</b> «Lo que haces ahora, ¿te acerca a eso?». Después se cambian los papeles.',
+        ],
+        despues: ['¿Qué apareció debajo de la primera respuesta?', '¿Cómo te sentiste preguntando sin dar consejos?'],
+        consejos: ['La pregunta es curiosa, nunca un reproche.', 'El objetivo no es convencer de nada, sino ver la función.'],
+        dificultades: [['Se responde con razones y más razones', 'Volver a lo concreto: «¿Y qué consigues en la práctica?».']],
+      },
     ],
-    citas: [['estar en contacto con el momento presente, como ser humano consciente, de manera total y sin necesidad de defensa (...) y persistir en una conducta, o cambiarla, en función de los valores elegidos', 126]],
-    preguntas: ['¿Cuál es tu pata más firme y cuál la más floja?', 'En tu intervención, ¿qué otros procesos del Hexaflex van a aparecer?', '¿Cómo explicarías el Hexaflex en un minuto?'],
+    metafora: {
+      nombre: 'El canto de las sirenas', cuando: 'Para explicar la fusión y la evitación sin tecnicismos, o para abrir una sesión de grupo.',
+      texto: [
+        'Odiseo vuelve a casa tras la guerra de Troya y su barco tiene que pasar junto a la isla de las sirenas. Su canto es irresistible porque promete justo lo que cada marinero quiere saber: su futuro. Quien lo escucha se lanza al mar y se estrella contra las rocas.',
+        'Odiseo, avisado, manda a sus hombres taparse los oídos con cera y pide que lo aten al mástil, porque quiere oírlo. Al pasar, suplica que lo suelten. Ellos no lo hacen, y el barco sigue su rumbo.',
+        'Nuestra mente también canta: promesas de certeza, de control, de dejar de sufrir si hacemos caso. La fusión es creerse la canción; la evitación es lanzarse al agua para alcanzar lo que promete. La ACT no consiste en que la canción deje de sonar, sino en poder oírla y mantener el rumbo.',
+      ],
+      cierre: ['<b>Para usarla después.</b> «¿Qué canción te está cantando tu mente ahora?».', '<b>Matiz.</b> Atarse al mástil no es aguantar con los dientes apretados: es elegir el rumbo antes de que suene la canción. Eso son los valores.'],
+    },
+    errores: [
+      ['Tomarse este texto al pie de la letra', 'La propia ACT pide preguntarse de cualquier palabra, también de las suyas: «¿hasta qué punto me sirve?».'],
+      ['Convertir la ACT en un saco de técnicas', 'Las técnicas sirven en la medida en que mueven procesos. Lo importante es la función, no el ejercicio.'],
+      ['Seguir el orden del libro', 'Se puede empezar por cualquier proceso. El arte está en moverse entre ellos según lo que pasa en la sesión.'],
+    ],
+    cita: ['En todas las formas de contextualismo y en ACT, lo que es cierto es lo que funciona.', 52],
+    conecta: [
+      ['presente', 'Momento presente', 'El pilar centrado: dónde está la atención.'], ['yo', 'Yo como contexto', 'El pilar centrado: desde dónde se mira.'],
+      ['aceptacion', 'Aceptación', 'El pilar abierto: hacer sitio a lo que hay dentro.'], ['valores', 'Valores', 'El pilar comprometido: hacia dónde ir.'],
+      ['accion', 'Acción comprometida', 'El pilar comprometido: el paso concreto.'],
+    ],
   },
   {
-    id: 'presente', k: 'presente', tipo: 'Proceso', titulo: 'Momento presente', cap: 'Capítulo 7', pags: '243–262', min: 6,
+    id: 'presente', k: 'presente', tipo: 'Proceso', titulo: 'Momento presente', cap: 'Capítulo 7', pags: '243–262', min: 12,
     lema: 'Lo único que hay es ahora.',
-    idea: 'Se trata de poder llevar la atención al aquí y ahora de forma flexible y voluntaria: ampliarla, estrecharla y volver cuando se escapa. El pasado y el futuro solo existen como historias que suceden en este momento; el problema aparece cuando esas historias se llevan toda la atención y la vida se escurre por debajo.',
-    rigidez: ['Piloto automático, como si la vida pasara de largo.', 'Rumiar lo que salió mal o preocuparse por lo que vendrá.', 'Hablar deprisa y en bucle, con la mirada perdida.'],
-    flexibilidad: ['Notar lo que ocurre dentro y fuera, momento a momento.', 'Ampliar o estrechar el foco según lo que pida la situación.', 'Darse cuenta de que la atención se ha ido y traerla de vuelta con suavidad.'],
-    claves: [
-      ['Dos tipos de dificultad', 'Que falte entrenamiento para atender (más común en niños o en dificultades del desarrollo) o que la atención quede atrapada por la fusión y la evitación.'],
-      ['Ir más despacio', 'Bajar el ritmo de la conversación rompe el automatismo y deja ver lo que la prisa tapa.'],
-      ['No es relajación', 'Puede relajar, pero el objetivo es una atención más flexible, no sentirse mejor.'],
+    intro: [
+      'La atención se nos va constantemente a historias: lo que salió mal, lo que podría salir mal. El pasado y el futuro solo existen como pensamientos que ocurren ahora; el problema no es tenerlos, sino que se lleven toda la atención mientras la vida pasa por debajo, como el mago que distrae con una mano mientras hace el truco con la otra.',
+      'Trabajar el presente es entrenar una atención <b>flexible, voluntaria y centrada</b>: poder ampliarla, estrecharla y traerla de vuelta cuando se va. Hay dos dificultades distintas. A veces falta entrenamiento para atender (más frecuente en niños o en dificultades del desarrollo). Otras veces la capacidad está, pero la atención queda atrapada por la fusión y la evitación: la preocupación promete preparar para el futuro y la rumiación promete no repetir errores, pero ninguna cumple.',
+      'Por qué importa: es el lugar donde ocurre todo lo demás. Solo se puede aceptar, defusionarse o actuar según los valores ahora. Y una advertencia: puede relajar, pero no es relajación. El objetivo es una atención más flexible, no sentirse mejor.',
     ],
-    recursos: [
-      ['Modo «resolver problemas» y modo «atardecer»', 'Uno categoriza y arregla; el otro nota y aprecia. Útil para presentar el trabajo con el presente.'],
-      ['Centrarse al empezar', 'Uno o dos minutos con la respiración, el cuerpo o los cinco sentidos para marcar el paso de la charla al trabajo.'],
-      ['Repetir despacio', 'Devolver al cliente sus propias palabras muy lentamente y preguntarle dónde las nota en el cuerpo.'],
-      ['Las plantas de los pies', 'Llevar la atención a los pies: sencillo y útil incluso con personas a las que les cuesta mucho centrarse.'],
-      ['Diez respiraciones', 'Una alarma en el móvil varias veces al día para parar y notar diez respiraciones completas.'],
-      ['Tareas cotidianas', 'Fregar, planchar o caminar notando lo que se ve, se oye y se siente.'],
+    enSesion: [
+      ['Cuándo trabajarlo', 'Habla deprisa y en automático, salta de tema en tema, evita la mirada o la pierde; todo gira en torno a «¿y si…?» o «¿por qué me pasó?».'],
+      ['Señales de avance', 'Puede parar, ir más despacio o cambiar de dirección cuando conviene, y empieza a proponerlo por sí misma. Aguanta con algo difícil sin irse.'],
     ],
-    cuidado: ['No venderlo como un truco para estar bien.', 'Adaptar el lenguaje: «entrenar la atención» puede encajar mejor que «mindfulness».', 'El terapeuta también se centra. Ante la duda, primero centrarse.'],
-    citas: [['Lo que hay, es el ahora, ahora y ahora.', 244], ['¡Si dudas, ante todo, céntrate!', 262]],
-    preguntas: ['¿Cómo vas a ayudar al grupo a pasar del modo «resolver problemas» al modo «atardecer»?', '¿Qué ancla vas a usar: la respiración, los sonidos, los pies…?', '¿Cómo vas a marcar el ritmo con tu voz y tus pausas?'],
+    practicas: [
+      {
+        nombre: 'Ralentizar y aterrizar en el cuerpo', duracion: '5–8 min', formato: 'Individual (adaptable a grupo)',
+        para: 'Cortar el torbellino cuando la persona habla deprisa de «todo» y llevarla a una experiencia concreta que se pueda mirar.',
+        entrada: '«Vamos tan deprisa que me temo que se nos está escapando algo importante. ¿Te parece si vamos más despacio?»',
+        pasos: [
+          '<b>Bajar tú el ritmo.</b> Voz más lenta y pausas largas. Las pausas funcionan como el espacio en blanco de un cuadro: dirigen la atención.',
+          '<b>Elegir una frase suya</b> que condense el agobio, por ejemplo «son muchas cosas».',
+          '<b>Centrar.</b> Ojos cerrados. Notar la respiración, dejar que el abdomen se expanda y que los hombros caigan.',
+          '<b>Repetir su frase muy despacio</b> y preguntar: «¿Dónde lo notas en el cuerpo?».',
+          '<b>La mano.</b> Que ponga la mano en esa zona y note la respiración y el latido debajo. Si la atención se va, volver a tu voz y a la sensación.',
+          '<b>Aflojar.</b> «Mira si puedes soltar un poco la resistencia, solo un momento, como si respiraras suavidad en esa zona.»',
+          '<b>Un puente a los valores.</b> «¿Qué cambiaría si llevaras un poco de esta calma a eso que te agobia?»',
+          '<b>Volver</b> a la conversación manteniendo este ritmo.',
+        ],
+        despues: ['¿Qué has notado?', '¿Qué es distinto entre antes y ahora?'],
+        consejos: ['No buscar que se relaje: buscar que note.', 'En grupo, se puede usar una frase común, como «no me da la vida».', 'Tú también te centras: el ritmo lo marca tu voz.'],
+        dificultades: [
+          ['«No siento nada»', 'Bien: notar el contacto de la mano, su peso y su temperatura.'],
+          ['Aparece mucha tristeza', 'Quedarse, ir despacio y dejar espacio. No es un fallo del ejercicio.'],
+          ['Se va a la cabeza y empieza a analizar', 'Volver a la voz, a la mano y a la respiración, sin discutir.'],
+        ],
+      },
+      {
+        nombre: 'Estrechar y ampliar la atención', duracion: '5–7 min', formato: 'Grupal',
+        para: 'Entrenar la atención como una habilidad: enfocarla, abrirla y traerla de vuelta, al margen del contenido.',
+        entrada: '«Vamos a entrenar la atención como se entrena un músculo. No importa cuántas veces se vaya: cada vez que vuelves, cuenta.»',
+        pasos: [
+          '<b>Centrar.</b> Tres respiraciones. Ojos cerrados o mirada en un punto del suelo.',
+          '<b>Solo escuchar.</b> Los sonidos de la sala, los lejanos y los cercanos, sin ponerles nombre.',
+          '<b>Estrechar.</b> Elegir un solo sonido y quedarse con él.',
+          '<b>Ampliar.</b> Abrirse a todos los sonidos a la vez.',
+          '<b>Sumar el cuerpo.</b> Notar las plantas de los pies en el suelo a la vez que los sonidos.',
+          '<b>Sumar la mente.</b> Cuando aparezca un pensamiento, notarlo y volver con suavidad a los sonidos y los pies.',
+          '<b>Volver</b> a la sala.',
+        ],
+        despues: ['¿Qué te resultó más fácil, estrechar o ampliar?', '¿Cuántas veces se fue tu atención y cómo volviste?'],
+        consejos: ['Con música funciona muy bien: seguir solo el bajo, luego solo otro instrumento, luego todo.', 'Llevar la atención a las plantas de los pies sirve incluso a personas a las que les cuesta mucho centrarse.', 'Si «mindfulness» genera rechazo, llámalo «entrenar la atención».'],
+        dificultades: [
+          ['«Me distraigo todo el rato»', 'Eso es el ejercicio: notar que te has ido y volver.'],
+          ['Alguien se agobia con los ojos cerrados', 'Ojos abiertos, mirando un punto fijo.'],
+          ['Alguien se duerme', 'Postura más erguida y ojos abiertos.'],
+        ],
+      },
+    ],
+    metafora: {
+      nombre: 'Modo «resolver problemas» y modo «atardecer»', cuando: 'Para presentar el trabajo con el presente y explicar por qué vamos a parar de vez en cuando.',
+      texto: [
+        'Tenemos dos maneras de usar la mente. Una resuelve problemas: es rápida y automática, compara, evalúa y predice. Si te digo «dos más dos», la respuesta sale sola. Es estupenda para cruzar una calle con tráfico o hacer la declaración de la renta. Su pega es que no sabe cuándo parar y se pone a resolver también lo que no es un problema.',
+        'La otra es la que usamos ante un atardecer, un cuadro o una canción: no lo resolvemos, lo miramos y lo apreciamos. Quien vive todo el día en el primer modo se pierde muchos atardeceres.',
+        'Y algo más: cuando paramos, lo agradable y lo triste suelen venir juntos. Si el modo «resolver» intenta quitar la tristeza, a menudo se lleva lo agradable con ella.',
+      ],
+      cierre: [
+        '<b>Para usarla después.</b> «¿Ahora estamos en modo resolver o en modo atardecer?».',
+        '<b>Una rutina.</b> Empezar cada sesión con uno o dos minutos en modo atardecer: respiración, cuerpo o los cinco sentidos.',
+        '<b>Para casa.</b> Una alarma varias veces al día para parar y notar diez respiraciones, o fregar y caminar notando lo que se ve, se oye y se siente. Hacerlo también en días buenos, para que no se convierta en un truco contra el malestar.',
+      ],
+    },
+    errores: [
+      ['Venderlo como relajación', 'Si se usa para controlar el malestar, se convierte en otra forma de evitarlo.'],
+      ['Usar el presente para huir', 'El terapeuta que se refugia en «centrarse» para no entrar en lo emocional. Centrarse es el primer paso, no el destino.'],
+      ['Un lenguaje que choca', 'Con personas que rechazan lo espiritual u oriental, hablar de atención y entrenamiento.'],
+      ['Ejercicios largos al principio', 'Empezar corto y alargar poco a poco, según responda la persona.'],
+    ],
+    cita: ['¡Si dudas, ante todo, céntrate!', 262],
+    conecta: [
+      ['yo', 'Yo como contexto', 'La toma de perspectiva es el espacio; la atención al presente, el movimiento dentro de él.'],
+      ['aceptacion', 'Aceptación', 'Alternar entre la emoción difícil y algo neutro, como la respiración, ayuda a hacerle sitio.'],
+      ['valores', 'Valores', 'Una pregunta de valores motiva a quedarse presente cuando cuesta.'],
+    ],
   },
   {
     id: 'yo', k: 'yo', tipo: 'Proceso', titulo: 'Yo como contexto', cap: 'Capítulo 8', pags: '264–288', min: 12,
@@ -184,73 +267,253 @@ export const FICHAS = [
     ],
   },
   {
-    id: 'aceptacion', k: 'aceptacion', tipo: 'Proceso', titulo: 'Aceptación', cap: 'Capítulo 10', pags: '320–346', min: 7,
+    id: 'aceptacion', k: 'aceptacion', tipo: 'Proceso', titulo: 'Aceptación', cap: 'Capítulo 10', pags: '320–346', min: 12,
     lema: 'Soltar la cuerda.',
-    idea: 'Aceptar es abrirse de forma activa y elegida a lo que se siente, se piensa o se recuerda, sobre todo cuando es difícil, porque eso permite moverse hacia lo que importa. No es resignarse, aguantar ni rendirse. Estar dispuesto es dar el salto; aceptar es lo que haces con la experiencia una vez dentro.',
-    rigidez: ['Evitar situaciones, escapar o intentar controlar lo que se siente.', 'Una vida cada vez más pequeña para no sentir.', 'Evitar sin darse cuenta de que se está evitando.'],
-    flexibilidad: ['Hacer sitio a lo incómodo con curiosidad.', 'Dar pasos pequeños, pero de verdad.', 'Llevar las emociones difíciles consigo mientras se avanza.'],
-    claves: [
-      ['Dolor limpio y dolor sucio', 'El limpio es el malestar natural ante lo que pasa. El sucio es el que añadimos al luchar contra el limpio.'],
-      ['Disposición, todo o nada', 'Se puede elegir lo grande que es el salto (cuánto tiempo, en qué situación), pero no saltar a medias.'],
-      ['No es exposición clásica', 'El objetivo no es que baje la ansiedad, sino ampliar lo que la persona puede hacer con ella presente.'],
+    intro: [
+      'Evitar lo que duele es lo más natural del mundo y alivia enseguida; por eso casi todos somos, en algún grado, «evitadores». Pero tiene costes: perdemos la información que nos dan nuestras emociones, a veces ni siquiera sabemos que estamos evitando, y la vida se va estrechando, porque casi todo lo que importa trae algo de malestar.',
+      'Aceptar es <b>abrirse de forma activa, elegida y sin juicio</b> a lo que hay dentro: emociones, recuerdos, sensaciones. No es resignarse, ni aguantar como en el dentista, ni rendirse, ni regodearse en el dolor. La <b>disposición</b> es la decisión de entrar; la aceptación es lo que haces con la experiencia una vez dentro. Se puede elegir el tamaño del paso (cuánto tiempo, en qué situación), pero no se puede estar dispuesto a medias.',
+      'Por qué importa: hay un <b>dolor limpio</b>, el malestar natural ante lo que nos pasa, y un <b>dolor sucio</b>, el que añadimos al luchar contra el primero. Lo segundo sí depende de nosotros. Y aceptar nunca es un fin en sí mismo: tiene sentido porque permite moverse hacia lo que importa.',
     ],
-    recursos: [
-      ['Tirar de la cuerda con un monstruo', 'Cuanto más tiras, más tira él. La salida no es ganar, sino soltar la cuerda.'],
-      ['El vagabundo en la fiesta', 'Invitaste a todo el barrio. Si vigilas la puerta para que no entre, te pierdes la fiesta.'],
-      ['Saltar', 'Desde un libro o desde una silla, saltar es saltar. Se elige la altura, no la manera.'],
-      ['El mando de la disposición', 'La historia no se puede bajar de volumen; la disposición, sí. Al subirla, baja el dolor sucio.'],
-      ['Darle forma', 'Imaginar la emoción fuera, a un metro, y describir su tamaño, color, forma y peso.'],
-      ['Llevarse las llaves', 'Cada llave es algo que se evita. Cogerlas no impide ir a ningún sitio, y algunas abren puertas.'],
+    enSesion: [
+      ['Cuándo trabajarlo', 'Al tocar un tema el cuerpo se tensa, cambia de conversación, le tiembla la voz o acelera el habla. Frases como «no puedo permitirme recordarlo» o «solo quiero no sentir». Evita situaciones de su vida.'],
+      ['Señales de avance', '«No me gusta, pero voy a hacerlo con esto encima.» Empieza a hacer cosas que ni habíais trabajado. Las sesiones se vuelven más ligeras.'],
     ],
-    cuidado: ['Demasiada explicación: la aceptación se practica, no se razona.', 'No forzar ni convencer; dejar claro que se puede parar.', 'No sobreproteger: la compasión también puede sabotear.'],
-    citas: [['Metafóricamente, aceptación significa dejar de cavar como medio para salir del agujero.', 324], ['Estar “medio dispuesto” es como estar “medio embarazada”', 331]],
-    preguntas: ['¿A qué experiencia vas a invitar al grupo a hacerle sitio?', '¿Ejercicio vivencial o metáfora? ¿Cuánto tiempo?', '¿Cómo dejarás claro que se puede parar en cualquier momento?'],
+    practicas: [
+      {
+        nombre: 'Dolor limpio y dolor sucio', duracion: '10–15 min', formato: 'Individual (en grupo, con un ejemplo propio)',
+        para: 'Distinguir el malestar inevitable del que añade la lucha, y ver qué parte sí está en nuestra mano.',
+        entrada: '«Me gustaría mirar lo que te pasa de otra manera. Si no te encaja, me paras y lo dejamos.»',
+        pasos: [
+          '<b>El dolor limpio.</b> Nombrar juntos las reacciones naturales a lo que le ha pasado: ansiedad, recuerdos, inquietud. Validarlas: le pasarían a cualquiera con esa historia.',
+          '<b>El dolor sucio.</b> Nombrar lo que hace con ese dolor: los juicios sobre él («esto demuestra que no valgo»), los intentos de controlarlo y lo que deja de hacer por él.',
+          '<b>El efecto.</b> «Todo esto, ¿qué efecto tiene sobre tu malestar total?»',
+          '<b>El círculo.</b> Dibujar un círculo que represente todo su sufrimiento y pedirle que marque qué parte es dolor limpio.',
+          '<b>La propuesta.</b> «¿Y si pudiéramos reducir a la mitad la otra parte? La condición es estar dispuesto a tener el dolor limpio tal como es, no como tu mente dice que es.»',
+          '<b>Los dos mandos.</b> Uno se llama «tu historia» y no se puede tocar. El otro se llama «disposición» y sí: cuanto más alto, menos dolor sucio.',
+          '<b>Para casa.</b> Puntuar cada día de 0 a 10 la disposición, el sufrimiento y la vitalidad, y anotar qué hizo que subiera la disposición.',
+        ],
+        despues: ['¿Qué parte crees que puedes mover?', '¿Qué notas al imaginar que dejas de pelear con eso?'],
+        consejos: ['El dolor sucio no es «culpa suya»: es lo que hace cualquier mente.', 'No prometer que el dolor limpio bajará.'],
+        dificultades: [
+          ['«Entonces mi reacción también es un problema»', 'No es un fallo; es humano. La pregunta es si le funciona.'],
+          ['«¿Y cómo dejo de luchar?»', 'No responder con una técnica: «De momento, solo nota que mientras sujetas la cuerda no puedes hacer otra cosa».'],
+        ],
+      },
+      {
+        nombre: 'Darle forma a la emoción', duracion: '5–10 min', formato: 'Individual o grupal guiado',
+        para: 'Relacionarse con una emoción como algo que se puede observar, en lugar de algo contra lo que hay que pelear.',
+        entrada: '«Vamos a probar algo un poco raro con esta [ansiedad, tristeza…].»',
+        pasos: [
+          '<b>Centrar</b> unos segundos y traer la emoción.',
+          '<b>Sacarla.</b> «Imagina que la pones fuera de ti, a un metro, en el suelo. Luego volverá contigo.»',
+          '<b>Preguntas, de una en una.</b> Si tuviera tamaño, ¿cómo de grande sería? ¿Y color? ¿Forma? ¿Velocidad? ¿Peso? ¿Textura? ¿Temperatura? Respuestas breves, sin conversar.',
+          '<b>Volver a mirar.</b> Repetir alguna pregunta del principio: ¿ha cambiado?',
+          '<b>La segunda reacción.</b> «¿Qué te provoca ese objeto?» Suele aparecer rechazo, miedo o rabia. Ponerla al lado y repetir las preguntas.',
+          '<b>Mirar de nuevo la primera.</b> A menudo se ha vuelto más ligera o menos amenazante.',
+          '<b>Recibirla de vuelta</b>, sin tener que hacer nada con ella.',
+        ],
+        despues: ['¿Qué cambió al mirarla así?', '¿Cómo es tenerla de vuelta?'],
+        consejos: ['No sugerir que debería cambiar: con mirarla sin pelear ya cambia la relación.'],
+        dificultades: [
+          ['No cambia nada', 'Está bien. Buscar si hay otra reacción que lo mantenga, o simplemente parar.'],
+          ['No le sale ninguna imagen', 'Cualquier respuesta vale: «si tuviera color…».'],
+        ],
+      },
+    ],
+    metafora: {
+      nombre: 'Tirar de la cuerda con un monstruo', cuando: 'Cuando la persona lleva tiempo luchando contra su ansiedad, su tristeza o sus recuerdos, y la lucha la está agotando.',
+      texto: [
+        'Esta metáfora la inventó una clienta que llevaba veinte años luchando contra el pánico. Se imaginaba tirando de una cuerda con un monstruo enorme, feo y muy fuerte. Entre los dos había un foso que parecía no tener fondo, y estaba convencida de que si perdía caería dentro.',
+        'Así que tiraba y tiraba. Pero cuanto más fuerte tiraba ella, más fuerte tiraba el monstruo, y cada vez estaba más cerca del borde.',
+        'En la terapia se dio cuenta de que su tarea no era ganar la partida. Era soltar la cuerda. El monstruo seguía ahí, pero sus manos quedaban libres para otras cosas. Después abrió un negocio, terminó sus estudios y dejó un matrimonio que no funcionaba, con la ansiedad como una parte más de su vida.',
+      ],
+      cierre: [
+        '<b>Para usarla después.</b> «¿Estás tirando de la cuerda?» o «aquí tienes otra oportunidad de soltarla».',
+        '<b>Si pregunta cómo soltarla.</b> No responder con una técnica: «De momento, solo date cuenta de que mientras sujetas la cuerda no puedes hacer otra cosa».',
+        '<b>Variante: el vagabundo en la fiesta.</b> Invitas a todo el barrio a tu casa y aparece el vecino que menos te gusta. Puedes pasarte la fiesta vigilando la puerta para que no entre, o dejarle pasar aunque no te guste y disfrutar del resto. Útil cuando la persona quiere que «solo entren los invitados agradables».',
+        '<b>Variante: saltar.</b> Saltar desde un libro o desde una silla es igual de saltar. Se elige la altura, no se puede saltar a medias.',
+      ],
+    },
+    errores: [
+      ['Demasiada explicación', 'La aceptación se aprende practicándola. Explicarla una y otra vez no ayuda.'],
+      ['Convencer', 'Si la persona acepta para complacerte, no es aceptación. Paciencia y confianza en sus pasos, por pequeños que sean.'],
+      ['Sobreproteger', 'Querer ahorrarle el contacto con lo doloroso puede ser una compasión que sabotea. Si el terapeuta no ha aceptado ese tema en sí mismo, le costará permitírselo al otro.'],
+      ['Aceptar para que se vaya', '«Si lo acepto, desaparecerá» es control disfrazado. Puede bajar o no; no es el objetivo.'],
+    ],
+    cita: ['Metafóricamente, aceptación significa dejar de cavar como medio para salir del agujero.', 324],
+    conecta: [
+      ['yo', 'Yo como contexto', '«¿Eres lo bastante grande para tener esto dentro?» La perspectiva del observador hace posible abrirse.'],
+      ['presente', 'Momento presente', 'Aceptar requiere estar aquí. Si la persona se va, primero volver al presente.'],
+      ['valores', 'Valores', 'Sin valores, aceptar sería aguantar. Los valores le dan sentido.'],
+      ['accion', 'Acción comprometida', 'La aceptación se practica en la vida real, al actuar con las barreras presentes.'],
+    ],
   },
   {
-    id: 'valores', k: 'valores', tipo: 'Proceso', titulo: 'Valores', cap: 'Capítulo 11', pags: '348–379', min: 8,
+    id: 'valores', k: 'valores', tipo: 'Proceso', titulo: 'Valores', cap: 'Capítulo 11', pags: '348–379', min: 12,
     lema: 'Una brújula, no un destino.',
-    idea: 'Los valores son direcciones elegidas libremente: cualidades de la manera de actuar que nunca se terminan de alcanzar. Se diferencian de los objetivos, que sí se cumplen y se tachan de una lista. Valorar es algo que se hace, no algo que se siente, y se elige con razones pero no por razones.',
-    rigidez: ['Vivir para evitar el malestar y aplazar la vida: «cuando se me pase…».', 'Valores impuestos: «tengo que», por agradar o por no defraudar.', 'Agarrarse a un valor de forma rígida, hasta que asfixia.'],
-    flexibilidad: ['Saber qué importa y en qué dirección se quiere ir.', 'Sostener los valores con suavidad y perseguirlos con empeño.', 'Dar ya un paso pequeño en esa dirección.'],
-    claves: [
-      ['Valor y objetivo', 'Casarse es un objetivo; ser una pareja cariñosa es un valor. Para distinguirlos: «¿al servicio de qué está esto?».'],
-      ['Elegir y decidir', 'Decidir es seleccionar por razones. Elegir es seleccionar aunque haya razones, sin que ellas manden.'],
-      ['Detrás del dolor, un valor', 'Lo que más duele suele señalar lo que más importa.'],
+    intro: [
+      'Cuando la vida gira alrededor de controlar el malestar («primero que se me pase la ansiedad y luego ya viviré»), se pierde el rumbo. Es frecuente preguntar «¿qué harías si no tuvieras que gastar tanta energía en esto?» y escuchar «no lo sé».',
+      'Los valores son <b>direcciones elegidas libremente</b>: cualidades de la manera de actuar que nunca se terminan de alcanzar, como un adverbio («cariñosamente», «honestamente»). Se diferencian de los objetivos: casarse es un objetivo que se cumple; ser una pareja cariñosa es un valor que se vive cada día. <b>Valorar es actuar, no sentir</b>: los sentimientos van y vienen, la dirección se mantiene. Y se eligen con razones, pero no por razones.',
+      'Por qué importa: los valores dan sentido a abrirse a lo difícil y orientan cada paso. Además, cambian el tono de la terapia: de los fallos y déficits a lo que la persona tiene de más valioso.',
     ],
-    recursos: [
-      ['Los calcetines de rombos', 'Nadie siente pasión por ellos, pero cualquiera podría actuar como si le importaran. Valorar es actuar.'],
-      ['Elige una mano', 'Dos puños cerrados: «¡elige uno!». Se puede elegir sin necesitar razones.'],
-      ['¿Qué quieres que represente tu vida?', 'Imaginar lo que te gustaría que dijeran de ti. Hay versiones más ligeras, como una fiesta de despedida.'],
-      ['El epitafio', 'Una frase sobre lo que representó tu vida. Muestra la distancia entre lo que importa y lo que se hace.'],
-      ['La diana', 'Marcar lo cerca o lejos del centro que se está viviendo hoy según un valor.'],
-      ['¿Y si nadie lo supiera?', 'Comprobar si un valor seguiría importando sin aplauso, para detectar el «tengo que».'],
+    enSesion: [
+      ['Cuándo trabajarlo', '«No sé qué quiero.» Objetivos que en realidad son librarse de algo («quitarme la ansiedad»). Muchos «tengo que» y «debería». La sensación de ir con el piloto automático.'],
+      ['Señales de avance', 'Habla de direcciones y propone pasos concretos. Lo que dice suena suyo, no dicho para agradar a nadie.'],
     ],
-    cuidado: ['No moralizar ni usar la elección para culpar.', 'No confundir objetivos con valores.', 'Adaptar los ejercicios que hablan de la muerte si el contexto es delicado.'],
-    citas: [['Un valor debe ser mantenido con delicadeza pero perseguido con empeño.', 371], ['En un mundo lleno de imperfecciones, los valores de una persona son perfectos.', 362]],
-    preguntas: ['¿Cómo vas a ayudar a conectar con lo que importa sin que suene a deber?', '¿Qué versión del ejercicio encaja con el grupo: diana, epitafio, fiesta…?', '¿Cómo vas a bajar del valor a un paso concreto para esta semana?'],
+    practicas: [
+      {
+        nombre: '¿Qué quieres que represente tu vida?', duracion: '15 min', formato: 'Individual (versión ligera en grupo)',
+        para: 'Contactar emocionalmente con lo que importa y ver la distancia con cómo se está viviendo ahora.',
+        entrada: '«Te propongo un ejercicio que puede sorprenderte, o simplemente recordarte algo que ya sabías.»',
+        pasos: [
+          '<b>Centrar.</b> Ojos cerrados, dos o tres minutos para soltar los temas del día.',
+          '<b>La escena.</b> Imaginar una despedida en la que hablan las personas importantes de tu vida. En la versión del libro es el propio funeral; en grupo funciona mejor una fiesta de jubilación o el 80 cumpleaños.',
+          '<b>La pareja.</b> «¿Qué te gustaría que dijera de ti? Sé valiente, no te quedes corto: haz que diga exactamente lo que te gustaría.» Pausa.',
+          '<b>La familia.</b> Lo mismo con hijos, padres o hermanos.',
+          '<b>Los amigos.</b> «¿Qué te gustaría que recordaran de ti como amigo?»',
+          '<b>El trabajo.</b> Compañeros o personas a las que ayudas.',
+          '<b>Volver</b> a la sala con calma.',
+        ],
+        despues: ['¿Qué se te ha venido?', 'Con humor: ¿alguien dijo «se pasó la vida evitando la ansiedad» o «ganó mucho dinero»?', '¿Lo que haces hoy va en esa dirección?'],
+        consejos: ['Muchas de las cosas por las que la persona se castiga no tienen nada que ver con lo que quiere que se recuerde de ella. Basta con hacerlo notar.', 'Variante corta: escribir el propio epitafio en una frase y preguntar si lo que se hace hoy lo está escribiendo.'],
+        dificultades: [
+          ['Se viene abajo: «he desperdiciado mi vida»', 'No se trata de qué es verdad, sino de qué funciona. «¿Qué podrías hacer hoy en esa dirección?»'],
+          ['No le sale nada', 'Explorar sueños de otras etapas de la vida que se fueron apagando.'],
+        ],
+      },
+      {
+        nombre: 'La diana', duracion: '5–10 min', formato: 'Grupal o individual',
+        para: 'Ver, sin juicio, lo cerca que se vive hoy de un valor y elegir un paso pequeño para acercarse.',
+        entrada: '«Vamos a usar una diana para medir otro tipo de puntería: hasta qué punto estás viviendo en la dirección que te importa.»',
+        pasos: [
+          '<b>Dibujar</b> de cinco a siete círculos concéntricos.',
+          '<b>Elegir un valor</b> ya formulado, por ejemplo «ayudar a quien lo necesita».',
+          '<b>Explicar.</b> El centro es vivir plenamente ese valor; cuanto más lejos, menos.',
+          '<b>Marcar</b> dónde se está hoy.',
+          '<b>Validar.</b> Solo se puede empezar desde donde uno está, no desde donde le gustaría estar.',
+          '<b>Recordar que se mueve.</b> La posición cambia continuamente; no es un certificado.',
+          '<b>Elegir un gesto pequeño</b> para acercarse, como girar un poco el timón de un barco grande.',
+        ],
+        despues: ['¿Qué sentiste al poner la marca?', '¿Qué paso pequeño podrías dar esta semana?'],
+        consejos: ['Si aparece «estoy fracasando»: «Dale las gracias a tu mente por ese pensamiento».'],
+        dificultades: [
+          ['Pone todo en el centro', 'Explorar con curiosidad. Quizá ha escogido un objetivo ya cumplido y no un valor.'],
+          ['No consigue nombrar un valor', 'Volver a «¿al servicio de qué está eso que quieres?» hasta llegar a una dirección.'],
+        ],
+      },
+    ],
+    metafora: {
+      nombre: 'Los calcetines de rombos', cuando: 'Cuando la persona cree que necesita sentir algo para poder actuar: motivación, ganas, seguridad.',
+      texto: ['Un ejercicio en forma de diálogo, empezando por algo trivial para que se vea que valorar no es sentir.'],
+      dialogo: [
+        ['T', '¿Te importa mucho que la gente lleve calcetines de rombos?'], ['C', 'No. ¿Debería?'],
+        ['T', 'Intenta sentir, de verdad, la convicción profunda de que los universitarios deberían llevarlos. Con todas tus fuerzas.'], ['C', 'No puedo.'],
+        ['T', 'Vale. Ahora imagina que, aunque no lo sientas, actúas como si fuera lo más importante del mundo. ¿Qué harías?'], ['C', 'Regalar calcetines de rombos a mis compañeros… Hacer campaña…'],
+        ['T', 'Eso sí podrías hacerlo. Y fíjate: nadie sabría lo que sientes, solo verían lo que haces. ¿Estarías haciendo que los calcetines de rombos fueran importantes en tu vida?'], ['C', 'Supongo que sí.'],
+        ['T', 'Entonces, ¿qué se interpone entre tú y actuar según lo que de verdad te importa? Si los sentimientos no mandan ni en algo tan tonto…'],
+      ],
+      cierre: [
+        '<b>Elige una mano.</b> Cierra los puños y di: «¡Rápido, elige una!». «¿Por qué esa?» Casi siempre: «Por nada». Se puede elegir sin necesitar razones. Luego subir poco a poco la importancia de lo que representa cada mano.',
+        '<b>¿Y si nadie lo supiera?</b> Para detectar el «tengo que»: «¿Seguirías valorando esto si nadie se enterara nunca?».',
+      ],
+    },
+    errores: [
+      ['Moralizar', 'Usar la libre elección para culpar («tú sabrás lo que haces») convierte los valores en un juicio. La terapia no impone los valores de la sociedad.'],
+      ['Confundir objetivos con valores', '«Quiero ser feliz» suena a valor, pero es un estado que se tiene o no. Preguntar «¿qué harías si lo tuvieras?».'],
+      ['Valores para agradar', 'La persona puede decir lo que cree que el terapeuta quiere oír. Vigilar el plegamiento.'],
+      ['Convertirlo en un «deberías»', 'Presionar para que viva según sus valores los convierte en otro látigo. Si aparece mucha fusión, trabajarla primero.'],
+    ],
+    cita: ['Un valor debe ser mantenido con delicadeza pero perseguido con empeño.', 371],
+    conecta: [
+      ['accion', 'Acción comprometida', 'El valor es la brújula; el compromiso, el paso que se da hoy.'],
+      ['aceptacion', 'Aceptación', 'Lo que más nos importa es donde más nos pueden herir; para ir hacia ello hace falta hacer sitio a esa vulnerabilidad.'],
+      ['yo', 'Yo como contexto', 'Las historias de «ya es tarde para mí» se trabajan desde el observador.'],
+      ['presente', 'Momento presente', 'Hablar de valores lleva fácilmente al pasado y al futuro. Volver a cómo se viven ahora.'],
+    ],
   },
   {
-    id: 'accion', k: 'accion', tipo: 'Proceso', titulo: 'Acción comprometida', cap: 'Capítulo 12', pags: '381–408', min: 7,
+    id: 'accion', k: 'accion', tipo: 'Proceso', titulo: 'Acción comprometida', cap: 'Capítulo 12', pags: '381–408', min: 12,
     lema: 'El compromiso está en el paso que das.',
-    idea: 'Comprometerse no es prometer algo sobre el futuro: es dar ahora un paso concreto al servicio de un valor e ir construyendo patrones de conducta cada vez más amplios. Cuando uno se desvía, volver a la dirección elegida también es compromiso. Aquí cabe todo lo que funciona en terapia de conducta: exposición, habilidades, tareas para casa.',
-    rigidez: ['No hacer nada o hacerlo a golpes, sin dirección.', 'Esperar a sentirse preparado para empezar.', 'Abandonar al primer tropiezo.'],
-    flexibilidad: ['Pasos pequeños y constantes, mejor que grandes gestas sueltas.', 'Prever las barreras y hacerles sitio.', 'Volver a la dirección elegida después de una recaída.'],
-    claves: [
-      ['Valores, objetivos, acciones y barreras', 'Del valor se pasa a objetivos alcanzables, de ahí a acciones concretas, y se anticipa lo que puede frenarlas.'],
-      ['La disposición, otra vez', 'Elegir actuar sabiendo que van a aparecer emociones difíciles.'],
-      ['Integrar lo conductual', 'Exposición, entrenamiento en habilidades o activación conductual pueden vivirse como actos de compromiso con un valor.'],
+    intro: [
+      'La ACT es, al final, terapia de conducta. Si la persona no cambia lo que hace, el trabajo de aceptación, defusión, presente, yo y valores se queda a medias.',
+      'Comprometerse <b>no es prometer algo sobre el futuro</b>: es dar ahora un paso concreto en una dirección. Quien compra el billete para ir al Himalaya ya está escalando. El valor es la cualidad elegida; el compromiso es la acción concreta y la construcción de <b>patrones cada vez más amplios</b>. Cuando uno se desvía y vuelve a la dirección elegida, eso también es compromiso.',
+      'Por qué importa: al actuar aparecen barreras (pensamientos, emociones, presiones de otros) y todo lo demás vuelve a ponerse en juego. Aquí cabe todo lo que funciona en terapia de conducta: exposición, entrenamiento en habilidades, tareas para casa o activación conductual, vividos como actos de compromiso con un valor.',
     ],
-    recursos: [
-      ['El jardín', 'Si cambias de terreno cada vez que aparecen dudas, nunca verás crecer nada.'],
-      ['Esquiar', 'Llegar abajo es necesario, pero lo que importa es bajar esquiando. El objetivo está al servicio del proceso.'],
-      ['El sendero de la montaña', 'De cerca parece que bajas; desde el valle se ve que el camino sube. Mira la dirección general.'],
-      ['La burbuja en el camino', 'Una barrera se cruza delante. Puedes pararte o llevarla dentro y seguir.'],
-      ['Objetivos, acciones y barreras', 'Una tabla por áreas de la vida para concretar los siguientes pasos.'],
-      ['¿Qué valor ha cambiado?', 'Tras una recaída: si el valor sigue ahí, el siguiente paso es el mismo de antes.'],
+    enSesion: [
+      ['Cuándo trabajarlo', 'Mucho «tengo que», «no puedo», «siempre» y «nunca». Responde «no sé» cuando se le piden pasos concretos. Predice que va a fallar.'],
+      ['Señales de avance', 'Propone pasos pequeños y grandes con soltura. Vuelve a intentarlo después de fallar. Su vida se va ampliando.'],
     ],
-    cuidado: ['El compromiso es del cliente, no del terapeuta.', 'No hacer nada también es una elección legítima.', 'Vigilar el «tengo que»: se viene abajo con las primeras barreras.'],
-    citas: [['el compromiso no se refiere para nada al futuro sino que se trata de emprender una acción específica in situ', 382], ['Si es hacia el oeste hacia donde quieres ir, ¡sube al coche y empieza a conducir!', 405]],
-    preguntas: ['¿Qué paso pequeño y concreto podría proponerse cada persona del grupo?', '¿Qué barreras es probable que aparezcan y cómo les harás sitio?', '¿Cómo vas a acompañar una recaída sin culpa?'],
+    practicas: [
+      {
+        nombre: 'Del valor al paso: objetivos, acciones y barreras', duracion: '15–20 min', formato: 'Individual (en grupo, cada uno con un área)',
+        para: 'Traducir un valor en pasos concretos y anticipar lo que los va a frenar.',
+        entrada: '«Vamos a ver cómo se traduce lo que te importa en algo que puedas hacer esta semana.»',
+        pasos: [
+          '<b>Área y valor.</b> Por ejemplo: familia, «ser una madre presente».',
+          '<b>Un objetivo alcanzable.</b> «Apuntar a mi hijo al equipo de fútbol.»',
+          '<b>Acciones concretas y pequeñas.</b> «Llamar al club el martes. Llevarle al primer entrenamiento.»',
+          '<b>Comprobar.</b> ¿Esta acción acerca al objetivo y sirve al valor? ¿Está a su alcance? ¿Cuándo dará fruto: enseguida o como una semilla?',
+          '<b>Las barreras.</b> «¿Qué pensamientos, emociones o presiones van a aparecer?» En el ejemplo: corazón acelerado, falta de aire, ganas de volver a casa.',
+          '<b>Hacerles sitio.</b> Para cada barrera: «¿Es algo que puedes llevar contigo mientras actúas?».',
+          '<b>Ensayar en imaginación.</b> «Imagina que sientes todo eso y sigues conduciendo para apuntarle. Esto no va de la ansiedad; va de ser la madre que quieres ser.»',
+          '<b>Acordar un paso</b> antes de la siguiente sesión y revisarlo después.',
+        ],
+        despues: ['¿Qué barrera te da más miedo?', '¿Qué te vas a llevar contigo cuando lo hagas?'],
+        consejos: ['Mejor pasos pequeños y constantes que grandes gestas sueltas.', 'Ejemplo del libro: una madre con ansiedad volvió en dos semanas a hacer muchas cosas con sus hijos. La ansiedad no bajó (seguía en 8 o 9 sobre 10), pero dijo sentirse «viva otra vez».'],
+        dificultades: [
+          ['No sabe qué hacer', 'Buscar la acción más pequeña posible que vaya en esa dirección.'],
+          ['Propone algo heroico', 'Reducirlo. Un paso real vale más que uno enorme que no se da.'],
+          ['«Tengo que hacerlo por mis hijos»', 'Comprobar si es un valor o un deber: «Si ya fueras el mejor padre del mundo, ¿seguirías queriendo hacerlo?».'],
+        ],
+      },
+      {
+        nombre: 'Actuar con la barrera presente', duracion: '10–30 min', formato: 'En sesión o fuera (exposición flexible)',
+        para: 'Practicar seguir actuando con el malestar presente. El objetivo no es que baje, sino ampliar lo que la persona puede hacer.',
+        entrada: '«Vamos a ir a un sitio difícil, no para que se te pase la ansiedad, sino para que hagas lo que te importa con ella.»',
+        pasos: [
+          '<b>Elegir una situación</b> temida que esté conectada con un valor, como un centro comercial para alguien con agorafobia.',
+          '<b>Nombrar el valor</b> antes de entrar.',
+          '<b>Entrar y notar</b> las sensaciones, poniéndoles nombre sin pelearse con ellas.',
+          '<b>Tareas de flexibilidad.</b> Notar las plantas de los pies, buscar el peinado más curioso del lugar o, con humor, hacer lo contrario de lo que dice la mente.',
+          '<b>Una tarea de valor.</b> «No salimos hasta que hayas comprado un regalo para alguien a quien quieres.»',
+          '<b>Registrar</b> lo que se hizo y la ansiedad de 0 a 10, sin esperar que baje.',
+          '<b>Revisar</b> preguntando «¿qué hiciste?», no «¿cuánto bajó?».',
+        ],
+        despues: ['¿Qué hiciste que hace tiempo no hacías?', '¿Qué te llevaste contigo?'],
+        consejos: ['El éxito se mide por lo que se hizo, no por lo que se sintió.'],
+        dificultades: [
+          ['La ansiedad no baja', 'No es el objetivo. Validarlo y preguntar qué ha podido hacer con ella.'],
+          ['Quiere irse', 'Puede hacerlo. Antes, notar lo que siente y elegir desde ahí, no desde el impulso.'],
+        ],
+      },
+    ],
+    metafora: {
+      nombre: 'El sendero de la montaña', cuando: 'Cuando la persona comprueba a cada paso si avanza y se desanima en cuanto el camino se tuerce.',
+      texto: [
+        'Imagina que subes una montaña. Los senderos de montaña zigzaguean: a veces giras en sentido contrario, y en algunos tramos incluso bajas por debajo de donde estabas hace un momento.',
+        'Si en ese tramo te preguntara qué tal vas, me dirías que fatal, que nunca llegarás. Si estuvieras en un claro desde el que se ve la cima, me dirías que genial.',
+        'Pero alguien que te mirara con prismáticos desde el valle vería otra cosa: que ese camino lleno de curvas es justo el que sube. Lo que cuenta es la dirección general, no cómo se ve el terreno desde cada recodo.',
+      ],
+      cierre: [
+        '<b>El jardín.</b> Si cada vez que algo tarda en crecer te mudas a otro terreno, nunca verás crecer nada. Elegir un sitio permite seguir regando aunque la mente diga «aquí no va a salir nada».',
+        '<b>Esquiar.</b> Llegar abajo es necesario, pero lo que importa es bajar esquiando. Si te bajan en helicóptero, no has esquiado. El objetivo está al servicio del proceso.',
+        '<b>La burbuja en el camino.</b> Una barrera se cruza delante. Puedes pararte o llevártela dentro y seguir.',
+        '<b>Tras una recaída.</b> Preguntar: «¿Cuál de tus valores ha cambiado?». Si ninguno, el siguiente paso es el mismo de antes: si quieres ir al oeste y te has desviado diez kilómetros, das la vuelta y sigues hacia el oeste.',
+      ],
+    },
+    errores: [
+      ['Un compromiso del terapeuta', 'La persona se compromete para agradarte. Pregunta: «Si mañana tuvieras otro terapeuta, ¿seguirías haciéndolo?».'],
+      ['Presionar cuando no avanza', 'No hacer nada también es una elección legítima. Mejor acompañar el dilema que empujar.'],
+      ['El «tengo que» disfrazado', 'Los compromisos por deber se caen con las primeras barreras. Volver al valor.'],
+      ['Ignorar lo que remueve', 'Comprometerse con algo importante despierta mucho malestar. A veces conviene pausar la acción y volver a la aceptación y la defusión.'],
+    ],
+    cita: ['Si es hacia el oeste hacia donde quieres ir, ¡sube al coche y empieza a conducir!', 405],
+    conecta: [
+      ['valores', 'Valores', 'Sin valores claros, el compromiso no tiene hacia dónde ir. Y cada paso afina los valores.'],
+      ['aceptacion', 'Aceptación', 'Comprometerse con algo importante es vivir «con el corazón fuera del cuerpo». Sin disposición a sentir, no hay compromiso.'],
+      ['presente', 'Momento presente', 'El compromiso sucede ahora. La preocupación por el futuro y la rumiación del pasado lo sabotean.'],
+      ['yo', 'Yo como contexto', '«Soy de los que no terminan nada» es una historia del yo, no un destino.'],
+    ],
   },
 ];
 
@@ -261,14 +524,15 @@ const ficha = (id) => FICHAS.find((f) => f.id === id);
 export function htmlEstudio() {
   const guias = FICHAS.filter((f) => f.practicas);
   const tarjeta = (f) => `<a class="es-tarjeta pilar-${pilar(f)}" href="#/biblioteca/estudio/${f.id}">
-      <span class="es-cab">${icono(f.k)}<span class="es-tipo">Guía práctica</span></span>
+      <span class="es-cab">${icono(f.k)}<span class="es-tipo">${f.tipo === 'Fundamentos' ? 'Fundamentos' : 'Guía'}</span></span>
       <span class="es-titulo">${esc(f.titulo)}</span>
       <span class="es-lema">${esc(f.lema)}</span>
       <span class="es-pie">${f.practicas.length} ejercicios · 1 metáfora · ${f.min} min</span>
     </a>`;
   return `<section class="tarjeta es-intro"><b>Guías de estudio</b><span class="pequeno suave">Cómo llevar cada proceso a una sesión: qué es, ejercicios paso a paso, una metáfora contada entera y los errores más frecuentes. Basadas en el manual de Hayes, Strosahl y Wilson.</span></section>
-    <div class="es-rejilla">${guias.map(tarjeta).join('')}</div>
-    <p class="mini suave" style="text-align:center;line-height:1.5">Pronto, el resto de procesos.</p>`;
+    <h2 class="etiqueta-grupo">Para empezar</h2><div class="es-rejilla">${guias.filter((f) => f.tipo === 'Fundamentos').map(tarjeta).join('')}</div>
+    <h2 class="etiqueta-grupo">Los procesos</h2><div class="es-rejilla">${guias.filter((f) => f.tipo !== 'Fundamentos').map(tarjeta).join('')}</div>
+    <p class="mini suave" style="text-align:center;line-height:1.5">Pronto: Defusión y Desesperanza creativa.</p>`;
 }
 
 // ---------- Detalle ----------
@@ -302,7 +566,8 @@ export function vFichaEstudio(id) {
 const NOMBRE_PROC = { presente: 'Momento presente', yo: 'Yo como contexto', aceptacion: 'Aceptación', defusion: 'Defusión', valores: 'Valores', accion: 'Acción comprometida' };
 function vGuia(f) {
   const p = pilar(f);
-  const hero = ILUSTRACION[f.k] ? `<div class="ilus-caja pilar-${p}">${ILUSTRACION[f.k]}</div>` : '';
+  const bloques = (bs) => bs.map(([t, ps]) => `<section class="tarjeta gp-texto"><span class="es-etq">${esc(t)}</span>${ps.map((x) => `<p>${x}</p>`).join('')}</section>`).join('');
+  const hero = ILUSTRACION[f.k] ? `<div class="ilus-caja pilar-${p}">${ILUSTRACION[f.k]}</div>` : `<div class="es-hero pilar-${p}">${icono(f.k, 120)}</div>`;
   const practica = (x, n) => `<section class="tarjeta gp-practica">
       <div class="gp-pcab"><span class="gp-num">${n}</span><div><h3>${esc(x.nombre)}</h3><span class="gp-meta">${esc(x.duracion)} · ${esc(x.formato)}</span></div></div>
       <p class="gp-para"><b>Para qué:</b> ${esc(x.para)}</p>
@@ -317,11 +582,12 @@ function vGuia(f) {
   const m = f.metafora;
   return {
     html: `<div class="pantalla es-ficha pilar-${p}">${volver('#/biblioteca', 'Guías de estudio')}
-      <div class="item-texto"><span class="es-tipo-txt">Guía práctica · ${esc(f.cap)}</span><h1 class="titulo">${esc(f.titulo)}</h1><span class="es-lema-g">${esc(f.lema)}</span></div>
+      <div class="item-texto"><span class="es-tipo-txt">${f.tipo === 'Fundamentos' ? 'Fundamentos' : 'Guía práctica'} · ${esc(f.cap)}</span><h1 class="titulo">${esc(f.titulo)}</h1><span class="es-lema-g">${esc(f.lema)}</span></div>
       ${hero}
       <nav class="gp-indice" aria-label="En esta guía">${[["gp-que", "Qué es"], ["gp-practicas", "Ejercicios"], ["gp-metafora", "Metáfora"], ["gp-errores", "Errores"]].map(([d, t]) => `<button type="button" data-act="gp-ir" data-v="${d}">${t}</button>`).join("")}</nav>
-      <section class="tarjeta gp-texto" id="gp-que"><span class="es-etq">Qué es y por qué importa</span>${f.intro.map((t) => `<p>${t}</p>`).join('')}</section>
-      <section class="tarjeta">${f.enSesion.map(([a, b]) => `<div class="es-par"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</section>
+      ${f.bloques ? `<div id="gp-que" class="gp-bloques">${bloques(f.bloques)}${f.tabla ? `<section class="tarjeta"><span class="es-etq">De la rigidez a la flexibilidad</span><div class="es-tabla">${f.tabla.map(([a, b]) => `<span class="es-r">${esc(a)}</span><span class="es-flecha" aria-hidden="true">→</span><span class="es-f">${esc(b)}</span>`).join('')}</div></section>` : ''}${bloques(f.bloquesFinal || [])}</div>`
+        : `<section class="tarjeta gp-texto" id="gp-que"><span class="es-etq">Qué es y por qué importa</span>${f.intro.map((t) => `<p>${t}</p>`).join('')}</section>`}
+      ${f.enSesion ? `<section class="tarjeta">${f.enSesion.map(([a, b]) => `<div class="es-par"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</section>` : ''}
       <h2 class="etiqueta-grupo" id="gp-practicas">Dos ejercicios para llevar a la sesión</h2>
       ${f.practicas.map((x, i) => practica(x, i + 1)).join('')}
       <h2 class="etiqueta-grupo" id="gp-metafora">Una metáfora, contada entera</h2>
