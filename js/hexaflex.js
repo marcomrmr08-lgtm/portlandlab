@@ -10,7 +10,6 @@ import { PROCESOS, TIPOS_FICHA, PILAR, proceso } from './procesos.js';
 import { esc, hoyISO, fmtCorta, fmtNum, toast, abrirModal, cerrarModal, conCarga, idbGet, idbSet, icon } from './ui.js';
 import { htmlApuntesDe } from './biblioteca.js';
 import { FICHAS as GUIAS } from './estudio.js';
-import { ARTE } from './arte.js';
 import { ctx, app, irA, nav, volver, seg, leerForm, confirmar, vNoEncontrado as noEncontrado } from './comun.js';
 
 const RAIZ = CONFIG.CARPETA_RAIZ;
@@ -86,7 +85,7 @@ export function vHxProceso(k) {
   if (tab === 'teoria') {
     const g = GUIAS.find((x) => x.k === k && x.practicas);
     const cuando = g?.enSesion?.find(([a]) => a === 'Cuándo trabajarlo')?.[1];
-    cuerpo = `${g ? `<a class="es-banda es-banda-mini pilar-${PILAR[k]}" href="#/biblioteca/estudio/${g.id}">${ARTE[g.k]?.('hx-' + g.id) || ''}<span class="es-banda-txt"><span class="es-banda-tipo">Guía de estudio</span><span class="es-banda-tit">Leer la guía completa →</span><span class="es-banda-meta">Teoría, ${g.practicas.length} ejercicios, metáfora y errores</span></span></a>`
+    cuerpo = `${g ? `<a class="tarjeta hx-guia" href="#/biblioteca/estudio/${g.id}"><span style="display:flex;flex-direction:column;gap:2px"><span class="tipo c-morado" style="font-size:13px">Guía de estudio</span><b>Leer la guía completa</b><span class="mini suave">Teoría, ${g.practicas.length} ejercicios, metáfora y errores frecuentes</span></span><span class="hx-guia-flecha" aria-hidden="true">→</span></a>`
         : `<section class="tarjeta"><span class="tipo c-morado" style="font-size:13px">Qué trabajamos</span>${(t.marco || []).map((x) => `<p class="texto-largo" style="font-size:15px">${esc(x)}</p>`).join('')}</section>`}
       <h2 class="etiqueta-grupo">Cuándo trabajarlo</h2>
       ${cuando ? `<p class="texto-largo" style="font-size:15px;margin:0">${esc(cuando)}</p>` : ''}

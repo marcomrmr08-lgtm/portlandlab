@@ -736,3 +736,5 @@ a.gp-con { text-decoration: none; color: inherit; }
 .es-banda-mini { aspect-ratio: auto; min-height: 128px; max-height: none; display: block; }
 .es-banda-mini .es-banda-tit { font-size: 21px; }
 .gp-practicar { justify-content: center; }
+.hx-guia { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: inherit; }
+.hx-guia-flecha { font-size: 22px; font-weight: 700; color: var(--morado); }
