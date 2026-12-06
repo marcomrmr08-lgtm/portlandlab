@@ -7,7 +7,7 @@ import { vLectura, accionesLecturas } from './lecturas.js';
 import * as DI from './diario.js';
 import * as H from './hexaflex.js';
 import * as B from './biblioteca.js';
-import { vFichaEstudio } from './estudio.js';
+import { vFichaEstudio, accionesEstudio } from './estudio.js';
 import { iniciarGuia } from './guia.js';
 import { esc, fmtCorta, toast, conCarga, idbGet, idbSet, descargar, icon, cerrarModal, abrirModal } from './ui.js';
 import { ctx, app, irA, nav, volver, confirmar, NAV, vNoEncontrado } from './comun.js';
@@ -174,6 +174,7 @@ const acciones = {
   ...accionesLecturas,
   ...P.accionesRoleplay,
   ...B.accionesBiblioteca,
+  ...accionesEstudio,
   conectar: (b) => conCarga(b, async () => { await conectarYSincronizar(); toast('Conectado.'); render(); }),
   'sync-reintentar': () => subir(),
   restaurar: () => modalRestaurar(),

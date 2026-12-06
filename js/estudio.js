@@ -110,27 +110,78 @@ export const FICHAS = [
     preguntas: ['¿Cómo vas a ayudar al grupo a pasar del modo «resolver problemas» al modo «atardecer»?', '¿Qué ancla vas a usar: la respiración, los sonidos, los pies…?', '¿Cómo vas a marcar el ritmo con tu voz y tus pausas?'],
   },
   {
-    id: 'yo', k: 'yo', tipo: 'Proceso', titulo: 'Yo como contexto', cap: 'Capítulo 8', pags: '264–288', min: 7,
+    id: 'yo', k: 'yo', tipo: 'Proceso', titulo: 'Yo como contexto', cap: 'Capítulo 8', pags: '264–288', min: 12,
     lema: 'Eres el tablero, no las piezas.',
-    idea: 'Además de las historias que nos contamos sobre quiénes somos, hay un «yo» que simplemente observa: la perspectiva desde la que se ve todo lo demás. No es una cosa ni un contenido, sino un lugar desde el que mirar. Contactar con él da un espacio seguro: los pensamientos, emociones y recuerdos pueden aparecer sin que pongan en peligro quiénes somos.',
-    rigidez: ['Defender la propia historia, aunque sea dolorosa: «yo soy así».', 'Confundirse con una etiqueta, positiva o negativa.', 'Sentirse vacío o perderse cuando falta la mirada de otro.'],
-    flexibilidad: ['Describir lo que se siente sin juzgarlo ni justificarlo.', 'Cambiar de perspectiva: otro tiempo, otro lugar, otra persona.', 'Poder reírse de uno mismo con cariño.'],
-    claves: [
-      ['Tres maneras de ser «yo»', 'El yo concepto (la historia), el yo como proceso (el darse cuenta continuo) y el yo como contexto (el observador).'],
-      ['Una perspectiva estable', 'El que observa hoy es el mismo que observaba de niño, aunque todo lo demás haya cambiado.'],
-      ['Vivirlo, no explicarlo', 'Se aprende con ejercicios y metáforas, no con argumentos.'],
+    intro: [
+      'Solemos vivir pegados a una historia sobre quiénes somos: «soy ansioso», «soy de los que no se rinden», «yo soy así». Esa historia, sea buena o mala, se defiende como si fuera la propia vida, y todo lo que no encaja en ella se esquiva o se reinterpreta. El problema no es que la historia sea negativa, sino que nos identificamos con ella.',
+      'La ACT distingue tres maneras de vivir el «yo». El <b>yo concepto</b> es esa historia. El <b>yo como proceso</b> es el darse cuenta, momento a momento, de lo que pienso y siento. Y el <b>yo como contexto</b> es el lugar desde el que se observa todo lo anterior: no es un contenido más, sino la perspectiva que lo contiene. El que mira hoy es el mismo que miraba con siete años, aunque el cuerpo, los roles y las ideas hayan cambiado.',
+      'Por qué importa: desde esa perspectiva, los pensamientos y emociones difíciles pueden aparecer sin amenazar quiénes somos. Es el «espacio seguro» que hace posible la aceptación y la defusión. No se aprende explicándolo, sino viviéndolo en ejercicios y metáforas.',
     ],
-    recursos: [
-      ['El tablero de ajedrez', 'Las piezas blancas y negras luchan; el tablero las sostiene todas sin estar en guerra. Se puede hacer con objetos sobre un tablero real.'],
-      ['El ejercicio del observador', 'Recordar el verano pasado, la adolescencia y la infancia, y notar quién estaba ahí mirando; después, el cuerpo, los roles, las emociones y los pensamientos.'],
-      ['Completo, entero, perfecto', 'Decir estas palabras despacio y notar cómo la mente responde con lo contrario.'],
-      ['El argumento vital', 'Escribir la historia de la propia vida y reescribirla con los mismos hechos y otro final.'],
-      ['El yo sabio del futuro', 'Imaginarse años más adelante y escribirse un consejo para hoy.'],
-      ['El cielo y las nubes', 'Las nubes pasan; el cielo las contiene sin cambiar.'],
+    enSesion: [
+      ['Cuándo trabajarlo', 'La persona dice «yo soy así» y defiende su historia aunque le haga daño; se incomoda cuando la conversación sale de su relato habitual; depende mucho de la mirada de otros o se siente vacía cuando está sola.'],
+      ['Señales de avance', 'Empieza a hablar de sus pensamientos «desde fuera» («me doy cuenta de que mi mente me dice…»), y sobre todo cuando lo hace de forma espontánea. Otra muy buena señal: poder reírse de sí misma con cariño.'],
     ],
-    cuidado: ['No convertirlo en una charla filosófica.', 'A algunas personas les asusta y lo viven como un vacío: ir despacio y apoyarse en el presente.', 'Usar la espiritualidad, no predicarla.'],
-    citas: [['el “yo” no es una cosa; es la perspectiva desde la que se observa la actividad verbal', 269], ['tú las contienes a ellas, no son ellas las que te contienen a ti', 277]],
-    preguntas: ['¿Cómo vas a ayudar a mirar los pensamientos desde fuera sin que se convierta en una charla?', '¿Qué metáfora encaja mejor con este grupo?', '¿Cómo cerrarás el ejercicio sin interpretar lo que han vivido?'],
+    practicas: [
+      {
+        nombre: 'El ejercicio del observador', duracion: '10–12 min', formato: 'Grupal o individual',
+        para: 'Que la persona contacte, como experiencia y no como idea, con el «yo» que observa y que ha estado presente toda su vida.',
+        entrada: '«Vamos a hacer un ejercicio para notar algo que siempre está ahí y casi nunca miramos. No se puede hacer mal: cualquier cosa que aparezca vale.»',
+        pasos: [
+          '<b>Centrar.</b> Ojos cerrados o la mirada en un punto del suelo. Un minuto notando la respiración.',
+          '<b>El cuerpo, ahora.</b> «Nota tu postura en la silla, los puntos donde tu cuerpo toca el asiento. Nota cualquier emoción que haya y los pensamientos que pasan.» Y después: «Date cuenta de que hay alguien que está notando todo esto. A esa parte la llamaremos el yo observador.»',
+          '<b>Un recuerdo del verano pasado.</b> «Trae un recuerdo cualquiera y levanta un dedo cuando lo tengas. Mira alrededor: qué veías, qué oías, qué sentías. Y nota que había alguien detrás de tus ojos viendo todo eso. Tú estabas allí entonces y estás aquí ahora.»',
+          '<b>La adolescencia y la infancia.</b> Repetir con un recuerdo de adolescente y otro de los 6 o 7 años: notar la escena y notar a quien miraba. «No te pido que lo creas; solo que compruebes si, en algún sentido, eres el mismo que miraba entonces.»',
+          '<b>Lo que cambia y lo que no.</b> Recorrer cuatro ámbitos. El cuerpo: ha crecido, enfermado y sanado. Los roles: hijo, amigo, profesional. Las emociones: van y vienen. Los pensamientos: cambian sin parar y a veces nos arrastran. Tras cada uno: «Tienes un cuerpo, roles, emociones y pensamientos… y tú has estado ahí a través de todo.»',
+          '<b>Volver.</b> Imaginar la sala, notar los sonidos y abrir los ojos cuando cada uno quiera.',
+        ],
+        despues: ['¿Qué has notado?', '¿Hubo algún momento en que sintieras a ese que observa?', '¿Qué fue más fácil y qué más difícil?'],
+        consejos: ['Preguntar por la experiencia, no interpretarla ni sacar la moraleja.', 'En grupo, pedir recuerdos neutros o agradables: no es momento de abrir heridas.'],
+        dificultades: [
+          ['«No he notado nada»', 'Está bien. Puedes preguntar con curiosidad: «¿y quién se dio cuenta de que no notaba nada?».'],
+          ['A alguien le inquieta o lo vive como un vacío', 'No forzar. Volver a algo concreto, como los pies en el suelo o la respiración, y trabajar el presente antes de insistir.'],
+          ['Se vuelve una charla filosófica', 'No discutir. «Fíjate en ese pensamiento… ¿y quién lo está notando?».'],
+        ],
+      },
+      {
+        nombre: 'Completo, entero, perfecto', duracion: '5 min', formato: 'Grupal',
+        para: 'Mostrar por experiencia que no hay paz en el terreno del contenido: cada etiqueta positiva sobre uno mismo trae su contraria.',
+        entrada: '«Voy a decir unas palabras. Tú solo observa qué aparece en tu mente mientras las escuchas.»',
+        pasos: [
+          '<b>Centrar.</b> Dos o tres respiraciones profundas. Notar el pequeño momento de pausa entre inspirar y espirar.',
+          '<b>Las palabras.</b> Decir muy despacio, con pausas: «Estoy… entero… completo… perfecto».',
+          '<b>Opcional.</b> Probar con palabras negativas y observar que la mente también protesta contra ellas.',
+          '<b>Abrir los ojos</b> y comentar.',
+        ],
+        despues: ['¿Qué palabra pesó más?', '¿Qué te respondió la mente?', '¿Te diste cuenta de que te aplicaste las palabras a ti?'],
+        consejos: ['Casi todo el mundo responde por dentro con «sí, pero no soy perfecto». Ese es el punto: cada polo atrae al opuesto.', 'Al final, señala algo que casi nadie nota: nunca pedí que se aplicaran las palabras a sí mismos. La mente lo hizo sola.', 'Si encaja, cuenta que «per-fecto» viene de «bien hecho»: quizá la perfección tiene más que ver con estar presente que con valer.'],
+        dificultades: [['Alguien se siente mal al oírlo', 'Validarlo como dato: «eso que ha aparecido es justo lo que queríamos ver».']],
+      },
+    ],
+    metafora: {
+      nombre: 'El tablero de ajedrez', cuando: 'Cuando la persona vive su malestar como una guerra contra sí misma: pensamientos «buenos» contra «malos», confianza contra ansiedad.',
+      texto: [
+        'Imagina un tablero que se extiende sin fin en todas direcciones, lleno de piezas blancas y negras. Las piezas son tus pensamientos, emociones y recuerdos, y forman bandos: la ansiedad, la tristeza y los recuerdos duros por un lado; la confianza y los pensamientos animosos por otro.',
+        'Lo que hacemos casi siempre es subirnos al caballo blanco y salir a ganar la guerra. Pero hay un problema: si tienes que ganar esta batalla, una parte de ti es tu enemigo. Y como estás al mismo nivel que las piezas, pueden parecer tan grandes como tú o más. Cuanto más luchas, más espacio ocupan en tu vida. Y la guerra no termina nunca.',
+      ],
+      dialogo: [['T', 'Si en esta imagen no fueras ninguna pieza, ¿quién podrías ser?'], ['C', '¿El jugador?'], ['T', 'Puede ser lo que has intentado ser. Pero el jugador tiene mucho que perder según cómo vaya la partida. ¿Y si tampoco fueras el jugador?'], ['C', '… ¿El tablero?'], ['T', 'Mira qué pasa al verlo así. El tablero está en contacto con todas las piezas, las sostiene sin esfuerzo y no tiene que ganar nada. Las piezas te necesitan a ti; no eres tú quien está dentro de ellas.']],
+      cierre: [
+        '<b>Versión física.</b> Un tablero o una hoja en el suelo con objetos encima, agradables y desagradables. Que la persona note que sostenerlos no le cuesta nada al tablero.',
+        '<b>Para usarla después.</b> En cualquier momento de la sesión: «¿Ahora estás a nivel de pieza o de tablero?».',
+        '<b>Puente a la acción.</b> El tablero puede moverse en la dirección que elija con todas las piezas encima.',
+        '<b>Si pregunta «¿y cómo me pongo en el tablero?».</b> Mejor no responder con una técnica: «Lo iremos viendo. De momento, solo nota lo difícil que es no pelear con los pensamientos cuando crees que son tú».',
+      ],
+    },
+    errores: [
+      ['Convencer con argumentos', 'Explicar por qué no debería creerse sus pensamientos alimenta el mismo sistema verbal que lo atrapa. Mejor ejercicios que razones.'],
+      ['Convertirlo en un logro', '«Yo ya estoy en el tablero» puede ser una nueva historia del yo, ahora con orgullo. Volver a la experiencia del momento.'],
+      ['Predicar la espiritualidad', 'Usar las imágenes con las que conecta la persona, como el cielo y las nubes o la oración, sin defender ninguna creencia.'],
+    ],
+    cita: ['tú las contienes a ellas, no son ellas las que te contienen a ti', 277],
+    conecta: [
+      ['presente', 'Momento presente', 'La toma de perspectiva es el espacio; la atención al presente es el movimiento dentro de él. Van de la mano.'],
+      ['aceptacion', 'Aceptación y defusión', 'Desde el observador es más fácil hacer sitio. Por ejemplo, ver «soy una mala persona» escrito en un papel lejano y notar que quien lo lee no es el papel.'],
+      ['valores', 'Valores', 'Soltar la historia del yo suele dejar ver lo que de verdad importa, como dar y recibir cariño.'],
+    ],
   },
   {
     id: 'aceptacion', k: 'aceptacion', tipo: 'Proceso', titulo: 'Aceptación', cap: 'Capítulo 10', pags: '320–346', min: 7,
@@ -225,12 +276,13 @@ export function htmlEstudio() {
 export function vFichaEstudio(id) {
   const f = ficha(id);
   if (!f) return null;
+  if (f.practicas) return vGuia(f);
   const lista = (xs) => `<ul class="es-lista">${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const pares = (xs) => xs.map(([t, d]) => `<div class="es-par"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
   const hero = ILUSTRACION[f.k] ? `<div class="ilus-caja pilar-${pilar(f)}">${ILUSTRACION[f.k]}</div>` : `<div class="es-hero pilar-${pilar(f)}">${icono(f.k, 120)}</div>`;
   const i = FICHAS.indexOf(f); const sig = FICHAS[i + 1]; const ant = FICHAS[i - 1];
   return {
-    html: `<div class="pantalla es-ficha pilar-${pilar(f)}">${volver('#/biblioteca', 'Fichas de estudio')}
+    html: `<div class="pantalla es-ficha pilar-${pilar(f)}">${volver('#/biblioteca/estudio', 'Fichas de estudio')}
       <div class="item-texto"><span class="es-tipo-txt">${esc(f.tipo)} · ${esc(f.cap)}</span><h1 class="titulo">${esc(f.titulo)}</h1><span class="es-lema-g">${esc(f.lema)}</span></div>
       ${hero}
       <section class="tarjeta es-idea"><span class="es-etq">La idea clave</span><p>${esc(f.idea)}</p></section>
@@ -246,3 +298,50 @@ export function vFichaEstudio(id) {
     </div>${nav('biblioteca')}`,
   };
 }
+
+// ---------- Guía práctica (formato nuevo) ----------
+const NOMBRE_PROC = { presente: 'Momento presente', yo: 'Yo como contexto', aceptacion: 'Aceptación', defusion: 'Defusión', valores: 'Valores', accion: 'Acción comprometida' };
+function vGuia(f) {
+  const p = pilar(f);
+  const hero = ILUSTRACION[f.k] ? `<div class="ilus-caja pilar-${p}">${ILUSTRACION[f.k]}</div>` : '';
+  const practica = (x, n) => `<section class="tarjeta gp-practica">
+      <div class="gp-pcab"><span class="gp-num">${n}</span><div><h3>${esc(x.nombre)}</h3><span class="gp-meta">${esc(x.duracion)} · ${esc(x.formato)}</span></div></div>
+      <p class="gp-para"><b>Para qué:</b> ${esc(x.para)}</p>
+      <div class="gp-entrada"><span>Cómo presentarlo</span>${esc(x.entrada)}</div>
+      <span class="es-etq">Paso a paso</span>
+      <ol class="gp-pasos">${x.pasos.map((t) => `<li>${t}</li>`).join('')}</ol>
+      <span class="es-etq">Después, para comentar</span>
+      <ul class="es-lista">${x.despues.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${x.consejos?.length ? `<span class="es-etq">Detalles que marcan la diferencia</span><ul class="es-lista">${x.consejos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      ${x.dificultades?.length ? `<span class="es-etq">Si pasa esto…</span>${x.dificultades.map(([a, b]) => `<div class="gp-si"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}` : ''}
+    </section>`;
+  const m = f.metafora;
+  return {
+    html: `<div class="pantalla es-ficha pilar-${p}">${volver('#/biblioteca/estudio', 'Fichas de estudio')}
+      <div class="item-texto"><span class="es-tipo-txt">Guía práctica · ${esc(f.cap)}</span><h1 class="titulo">${esc(f.titulo)}</h1><span class="es-lema-g">${esc(f.lema)}</span></div>
+      ${hero}
+      <nav class="gp-indice" aria-label="En esta guía">${[["gp-que", "Qué es"], ["gp-practicas", "Ejercicios"], ["gp-metafora", "Metáfora"], ["gp-errores", "Errores"]].map(([d, t]) => `<button type="button" data-act="gp-ir" data-v="${d}">${t}</button>`).join("")}</nav>
+      <section class="tarjeta gp-texto" id="gp-que"><span class="es-etq">Qué es y por qué importa</span>${f.intro.map((t) => `<p>${t}</p>`).join('')}</section>
+      <section class="tarjeta">${f.enSesion.map(([a, b]) => `<div class="es-par"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</section>
+      <h2 class="etiqueta-grupo" id="gp-practicas">Dos ejercicios para llevar a la sesión</h2>
+      ${f.practicas.map((x, i) => practica(x, i + 1)).join('')}
+      <h2 class="etiqueta-grupo" id="gp-metafora">Una metáfora, contada entera</h2>
+      <section class="tarjeta gp-metafora">
+        <h3>${esc(m.nombre)}</h3><p class="gp-para"><b>Cuándo:</b> ${esc(m.cuando)}</p>
+        <div class="gp-relato">${m.texto.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
+        ${m.dialogo ? `<div class="gp-dialogo">${m.dialogo.map(([q, t]) => `<p class="${q === 'T' ? 'gp-t' : 'gp-c'}"><b>${q === 'T' ? 'Terapeuta' : 'Cliente'}</b>${esc(t)}</p>`).join('')}</div>` : ''}
+        <ul class="es-lista gp-cierre">${m.cierre.map((t) => `<li>${t}</li>`).join('')}</ul>
+      </section>
+      <blockquote class="es-cita">«${esc(f.cita[0])}»<span>p. ${f.cita[1]}</span></blockquote>
+      <h2 class="etiqueta-grupo" id="gp-errores">Errores frecuentes</h2>
+      <section class="tarjeta">${f.errores.map(([a, b]) => `<div class="es-par"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</section>
+      <h2 class="etiqueta-grupo">Cómo conecta con el resto</h2>
+      <section class="tarjeta">${f.conecta.map(([k, n, t]) => `<a class="es-par gp-con" href="#/biblioteca/estudio/${k}"><b class="pilar-txt-${PILAR[k]}">${esc(n)}</b><span>${esc(t)}</span></a>`).join('')}</section>
+      <p class="mini suave es-ref">${REF} ${esc(f.cap)}, pp. ${esc(f.pags)}.<br>Guía redactada por Flexeo School a partir del capítulo: las ideas son de los autores y el texto es propio, salvo la cita, que es literal. Para profundizar, ve al libro.</p>
+    </div>${nav('biblioteca')}`,
+  };
+}
+
+export const accionesEstudio = {
+  'gp-ir': (b) => document.getElementById(b.dataset.v)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+};
