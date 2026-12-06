@@ -5,6 +5,7 @@ import { esc } from './ui.js';
 import { volver, nav } from './comun.js';
 import { ILUSTRACION } from './ilustraciones.js';
 import { PILAR } from './procesos.js';
+import { ARTE } from './arte.js';
 
 const REF = 'Hayes, S. C., Strosahl, K. D. y Wilson, K. G. (2011). <i>Terapia de Aceptación y Compromiso: proceso y práctica del cambio consciente (mindfulness)</i>. Desclée de Brouwer.';
 
@@ -107,6 +108,84 @@ export const FICHAS = [
       ['presente', 'Momento presente', 'El pilar centrado: dónde está la atención.'], ['yo', 'Yo como contexto', 'El pilar centrado: desde dónde se mira.'],
       ['aceptacion', 'Aceptación', 'El pilar abierto: hacer sitio a lo que hay dentro.'], ['valores', 'Valores', 'El pilar comprometido: hacia dónde ir.'],
       ['accion', 'Acción comprometida', 'El pilar comprometido: el paso concreto.'],
+    ],
+  },
+  {
+    id: 'desesperanza', k: 'desesperanza', tipo: 'Punto de partida', titulo: 'Desesperanza creativa', cap: 'Capítulo 6', pags: '', min: 10,
+    lema: 'Soltar la pala.',
+    intro: [
+      'Mucha gente llega a terapia después de años intentando librarse de su malestar con estrategias muy razonables: evitar, distraerse, pensar en positivo, buscar seguridad, beber para no sentir. Detrás suele haber una misma agenda: «primero tengo que quitarme esto de encima, y luego ya viviré». Y muchas veces llegan pidiendo, sin decirlo, una técnica nueva para lo mismo.',
+      'La desesperanza creativa consiste en mirar juntos, con honestidad y sin culpa, qué se ha intentado, qué ha conseguido a corto y a largo plazo y qué ha costado. La conclusión no la pone el terapeuta: la pone la experiencia de la persona. La desesperanza es hacia la <b>estrategia de control</b>, nunca hacia la persona. Y es «creativa» porque, al soltar lo que no funciona, se abre espacio para algo distinto.',
+      'Por qué importa: es el punto de partida de muchos procesos ACT. Si la persona no ha visto que la lucha no le lleva a donde quiere, la aceptación se convierte en otra técnica para que el malestar desaparezca. A veces basta con un contacto breve con esta idea; no siempre hace falta trabajarla a fondo.',
+    ],
+    enSesion: [
+      ['Cuándo trabajarlo', 'Pide una técnica nueva para controlar lo que siente. Lleva mucho tiempo peleando con lo mismo. Frases como «si me quitas la ansiedad, podré…» o «tiene que haber una forma de que no me pase».'],
+      ['Señales de avance', 'Dice cosas como «he estado cavando» o «llevo años tirando de la cuerda». Deja de pedir trucos y aparece la curiosidad por algo diferente.'],
+    ],
+    practicas: [
+      {
+        nombre: 'El inventario de lo que he intentado', duracion: '15–20 min', formato: 'Individual (en grupo, con una hoja cada uno)',
+        para: 'Que la persona vea, desde su propia experiencia, que el problema no es haberlo hecho mal, sino que esa manera de intentarlo no funciona.',
+        entrada: '«Antes de buscar nada nuevo, me gustaría entender bien todo lo que ya has intentado. Seguro que ha sido mucho.»',
+        pasos: [
+          '<b>El problema.</b> «¿Con qué llevas tiempo peleando?» Nombrarlo con sus palabras.',
+          '<b>La lista.</b> Apuntar todo lo que ha probado: evitar situaciones, distraerse, razonar, pensar en positivo, pedir consuelo, beber, otras terapias… Validar cada cosa: tiene sentido haberlo intentado.',
+          '<b>A corto plazo.</b> Para cada estrategia: «¿Te alivió en el momento?». Casi siempre, sí.',
+          '<b>A largo plazo.</b> «¿Y con el tiempo, el problema se ha hecho más pequeño?».',
+          '<b>El coste.</b> «¿Qué te ha costado?» Tiempo, relaciones, cosas que ha dejado de hacer, sitios a los que ya no va.',
+          '<b>La pregunta clave.</b> «Según tu experiencia, no según tu mente: ¿ha funcionado?»',
+          '<b>Quedarse ahí.</b> No rescatar con una solución. Un silencio y validar: «Tiene sentido que estés agotado».',
+          '<b>Abrir.</b> «¿Y si el problema no fuera que no lo has intentado lo bastante bien, sino que esta forma de intentarlo no lleva a donde quieres?»',
+        ],
+        despues: ['¿Qué notas al ver la lista entera?', '¿Qué te sorprende?', '¿Qué te dice tu experiencia?'],
+        consejos: ['Nunca culpar: «eres una persona lista y has hecho lo que haría cualquiera».', 'Manda la experiencia, no el argumento. Si hay que convencer, no está funcionando.', 'No ofrecer todavía la alternativa: el vacío también es parte del ejercicio.'],
+        dificultades: [
+          ['«Entonces, ¿no hay nada que hacer?»', '«Todavía no lo sé. Lo que sí sabemos es que lo de siempre no te ha llevado a donde querías.»'],
+          ['Se enfada o se viene abajo', 'Validar. Es duro ver esto después de tanto esfuerzo.'],
+          ['«Esto a veces sí me funciona»', 'Bien. ¿Y a largo plazo? ¿Y qué te cuesta?'],
+        ],
+      },
+      {
+        nombre: 'La trampa china para dedos', duracion: '3 min', formato: 'Grupal',
+        para: 'Sentir en el cuerpo que, a veces, tirar para salir es justo lo que atrapa.',
+        entrada: '«Os traigo un juguete. Meted un dedo de cada mano y tratad de salir.»',
+        pasos: [
+          '<b>Repartir</b> los tubos trenzados (se venden como juguete; también se puede describir si no hay).',
+          '<b>Meter</b> los dos índices, uno por cada extremo.',
+          '<b>Intentar salir.</b> Al tirar, el tubo se estrecha y aprieta más.',
+          '<b>Descubrir.</b> Dejar que prueben. Si nadie lo encuentra, sugerir empujar los dedos hacia dentro: el tubo se ensancha y deja espacio para moverse.',
+          '<b>Comentar.</b>',
+        ],
+        despues: ['¿Qué pasaba cuanto más tirabais?', '¿Dónde hacéis eso con lo que sentís?'],
+        consejos: ['Dejar que lo descubran: la gracia está en notarlo, no en que se lo expliques.'],
+        dificultades: [['Alguien se frustra', 'Recogerlo: esa frustración es justo la que aparece con el malestar.']],
+      },
+    ],
+    metafora: {
+      nombre: 'La persona en el hoyo', cuando: 'Cuando la persona lleva tiempo esforzándose sin resultado y pide una forma mejor de hacer lo mismo.',
+      texto: [
+        'Imagina que te dejan en un campo con los ojos vendados y una bolsa de herramientas, y te dicen que tu tarea es recorrerlo. Nadie te avisa de que está lleno de hoyos. Al poco, caes en uno.',
+        'Abres la bolsa y la única herramienta es una pala. Así que haces lo que haría cualquiera: cavar para salir. Pero cavar hace el hoyo más grande. Pruebas a cavar más deprisa, con otra técnica, con más ganas. El hoyo sigue creciendo.',
+        'Y quizá vienes aquí esperando que te dé una pala mejor, una de oro. Pero ninguna pala sirve para salir de un hoyo. Lo primero quizá sea dejar de cavar. No porque no te hayas esforzado, sino porque cavar no sirve para esto. Y tú no tienes la culpa de haber caído: ibas con los ojos vendados.',
+      ],
+      cierre: [
+        '<b>Para usarla después.</b> «¿Estás cavando?»',
+        '<b>Si pregunta qué hacer en lugar de cavar.</b> No responder todavía: «No lo sé aún. Pero mientras tengas la pala en las manos, no puedes coger otra cosa».',
+        '<b>Una idea para acompañarla.</b> Con lo que llevamos dentro pasa algo raro: si no estás dispuesto a tenerlo, lo tendrás. Cuanto más se lucha, más espacio ocupa.',
+      ],
+    },
+    errores: [
+      ['Convencer con argumentos', 'Si la conclusión la pone el terapeuta, se convierte en otra regla. Tiene que salir de la experiencia de la persona.'],
+      ['Culpar', 'La desesperanza es hacia la estrategia, no hacia la persona. Lo razonable no tiene la culpa de no funcionar con el mundo interior.'],
+      ['Alargarlo más de la cuenta', 'Muchas veces basta con que la persona contacte con que lo de siempre no funciona. No hace falta llevarla al límite.'],
+      ['Rescatar enseguida', 'Ofrecer la solución en el momento del vacío corta lo que el ejercicio abre.'],
+      ['Hacerlo sin cuidado en plena crisis', 'Con alguien muy vulnerable, ir despacio y sostener mucho más.'],
+    ],
+    cita: ['la capacidad de reconocer que una estrategia muy consolidada está destinada a fracasar es, ciertamente, un avance en aceptación', 326, 'capítulo 10, Aceptación'],
+    conecta: [
+      ['aceptacion', 'Aceptación', 'Soltar la pala deja las manos libres para hacer sitio a lo que hay.'],
+      ['valores', 'Valores', '«¿Para qué querías salir del hoyo?» Debajo de la lucha suele haber algo valioso.'],
+      ['act', 'La ACT en 10 minutos', 'La evitación experiencial, explicada desde el principio.'],
     ],
   },
   {
@@ -517,22 +596,24 @@ export const FICHAS = [
   },
 ];
 
-const pilar = (f) => PILAR[f.k] || 'flexeo';
+const pilar = (f) => PILAR[f.k] || (f.k === 'desesperanza' ? 'dusk' : 'flexeo');
 const ficha = (id) => FICHAS.find((f) => f.id === id);
 
 // ---------- Lista ----------
 export function htmlEstudio() {
   const guias = FICHAS.filter((f) => f.practicas);
-  const tarjeta = (f) => `<a class="es-tarjeta pilar-${pilar(f)}" href="#/biblioteca/estudio/${f.id}">
-      <span class="es-cab">${icono(f.k)}<span class="es-tipo">${f.tipo === 'Fundamentos' ? 'Fundamentos' : 'Guía'}</span></span>
-      <span class="es-titulo">${esc(f.titulo)}</span>
-      <span class="es-lema">${esc(f.lema)}</span>
-      <span class="es-pie">${f.practicas.length} ejercicios · 1 metáfora · ${f.min} min</span>
+  const tarjeta = (f, i) => `<a class="es-banda pilar-${pilar(f)}" href="#/biblioteca/estudio/${f.id}">
+      ${(ARTE[f.k] || ARTE.modelo)('l-' + f.id)}
+      <span class="es-banda-txt">
+        <span class="es-banda-tipo">${esc(f.tipo === 'Proceso' ? 'Guía práctica' : f.tipo)}</span>
+        <span class="es-banda-tit">${esc(f.titulo)}</span>
+        <span class="es-banda-lema">${esc(f.lema)}</span>
+        <span class="es-banda-meta">${f.practicas.length} ejercicios · 1 metáfora · ${f.min} min</span>
+      </span>
     </a>`;
-  return `<section class="tarjeta es-intro"><b>Guías de estudio</b><span class="pequeno suave">Cómo llevar cada proceso a una sesión: qué es, ejercicios paso a paso, una metáfora contada entera y los errores más frecuentes. Basadas en el manual de Hayes, Strosahl y Wilson.</span></section>
-    <h2 class="etiqueta-grupo">Para empezar</h2><div class="es-rejilla">${guias.filter((f) => f.tipo === 'Fundamentos').map(tarjeta).join('')}</div>
-    <h2 class="etiqueta-grupo">Los procesos</h2><div class="es-rejilla">${guias.filter((f) => f.tipo !== 'Fundamentos').map(tarjeta).join('')}</div>
-    <p class="mini suave" style="text-align:center;line-height:1.5">Pronto: Defusión y Desesperanza creativa.</p>`;
+  return `<p class="pequeno suave" style="margin:0;line-height:1.5">Cómo llevar cada proceso a una sesión: qué es, ejercicios paso a paso, una metáfora contada entera y los errores más frecuentes. Basadas en el manual de Hayes, Strosahl y Wilson.</p>
+    <div class="es-bandas">${guias.map(tarjeta).join('')}</div>
+    <p class="mini suave" style="text-align:center;line-height:1.5">Pronto: Defusión.</p>`;
 }
 
 // ---------- Detalle ----------
@@ -567,7 +648,7 @@ const NOMBRE_PROC = { presente: 'Momento presente', yo: 'Yo como contexto', acep
 function vGuia(f) {
   const p = pilar(f);
   const bloques = (bs) => bs.map(([t, ps]) => `<section class="tarjeta gp-texto"><span class="es-etq">${esc(t)}</span>${ps.map((x) => `<p>${x}</p>`).join('')}</section>`).join('');
-  const hero = ILUSTRACION[f.k] ? `<div class="ilus-caja pilar-${p}">${ILUSTRACION[f.k]}</div>` : `<div class="es-hero pilar-${p}">${icono(f.k, 120)}</div>`;
+  const hero = `<div class="es-banda es-banda-hero">${(ARTE[f.k] || ARTE.modelo)('h-' + f.id)}</div>`;
   const practica = (x, n) => `<section class="tarjeta gp-practica">
       <div class="gp-pcab"><span class="gp-num">${n}</span><div><h3>${esc(x.nombre)}</h3><span class="gp-meta">${esc(x.duracion)} · ${esc(x.formato)}</span></div></div>
       <p class="gp-para"><b>Para qué:</b> ${esc(x.para)}</p>
@@ -582,7 +663,7 @@ function vGuia(f) {
   const m = f.metafora;
   return {
     html: `<div class="pantalla es-ficha pilar-${p}">${volver('#/biblioteca', 'Guías de estudio')}
-      <div class="item-texto"><span class="es-tipo-txt">${f.tipo === 'Fundamentos' ? 'Fundamentos' : 'Guía práctica'} · ${esc(f.cap)}</span><h1 class="titulo">${esc(f.titulo)}</h1><span class="es-lema-g">${esc(f.lema)}</span></div>
+      <div class="item-texto"><span class="es-tipo-txt">${f.tipo === 'Proceso' ? 'Guía práctica' : esc(f.tipo)} · ${esc(f.cap)}</span><h1 class="titulo">${esc(f.titulo)}</h1><span class="es-lema-g">${esc(f.lema)}</span></div>
       ${hero}
       <nav class="gp-indice" aria-label="En esta guía">${[["gp-que", "Qué es"], ["gp-practicas", "Ejercicios"], ["gp-metafora", "Metáfora"], ["gp-errores", "Errores"]].map(([d, t]) => `<button type="button" data-act="gp-ir" data-v="${d}">${t}</button>`).join("")}</nav>
       ${f.bloques ? `<div id="gp-que" class="gp-bloques">${bloques(f.bloques)}${f.tabla ? `<section class="tarjeta"><span class="es-etq">De la rigidez a la flexibilidad</span><div class="es-tabla">${f.tabla.map(([a, b]) => `<span class="es-r">${esc(a)}</span><span class="es-flecha" aria-hidden="true">→</span><span class="es-f">${esc(b)}</span>`).join('')}</div></section>` : ''}${bloques(f.bloquesFinal || [])}</div>`
@@ -597,12 +678,12 @@ function vGuia(f) {
         ${m.dialogo ? `<div class="gp-dialogo">${m.dialogo.map(([q, t]) => `<p class="${q === 'T' ? 'gp-t' : 'gp-c'}"><b>${q === 'T' ? 'Terapeuta' : 'Cliente'}</b>${esc(t)}</p>`).join('')}</div>` : ''}
         <ul class="es-lista gp-cierre">${m.cierre.map((t) => `<li>${t}</li>`).join('')}</ul>
       </section>
-      <blockquote class="es-cita">«${esc(f.cita[0])}»<span>p. ${f.cita[1]}</span></blockquote>
+      <blockquote class="es-cita">«${esc(f.cita[0])}»<span>p. ${f.cita[1]}${f.cita[2] ? ` · ${esc(f.cita[2])}` : ''}</span></blockquote>
       <h2 class="etiqueta-grupo" id="gp-errores">Errores frecuentes</h2>
       <section class="tarjeta">${f.errores.map(([a, b]) => `<div class="es-par"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</section>
       <h2 class="etiqueta-grupo">Cómo conecta con el resto</h2>
       <section class="tarjeta">${f.conecta.map(([k, n, t]) => `<a class="es-par gp-con" href="#/biblioteca/estudio/${k}"><b class="pilar-txt-${PILAR[k]}">${esc(n)}</b><span>${esc(t)}</span></a>`).join('')}</section>
-      <p class="mini suave es-ref">${REF} ${esc(f.cap)}, pp. ${esc(f.pags)}.<br>Guía redactada por Flexeo School a partir del capítulo: las ideas son de los autores y el texto es propio, salvo la cita, que es literal. Para profundizar, ve al libro.</p>
+      <p class="mini suave es-ref">${REF} ${esc(f.cap)}${f.pags ? `, pp. ${esc(f.pags)}` : ''}.<br>Guía redactada por Flexeo School a partir del capítulo: las ideas son de los autores y el texto es propio, salvo la cita, que es literal. Para profundizar, ve al libro.</p>
     </div>${nav('biblioteca')}`,
   };
 }
