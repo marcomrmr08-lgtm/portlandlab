@@ -14,7 +14,7 @@ const SECTORES = [
   { k: 'desesperanza', nombre: 'Desesperanza creativa', color: '#6B3F78' },
 ];
 const CLAVE = 'pl-ruleta';
-const leer = () => { try { return { norep: true, salidos: [], nombres: {}, ...JSON.parse(localStorage.getItem(CLAVE) || '{}') }; } catch { return { norep: true, salidos: [], nombres: {} }; } };
+const leer = () => { try { return { norep: true, salidos: [], nombres: {}, fuera: [], ...JSON.parse(localStorage.getItem(CLAVE) || '{}') }; } catch { return { norep: true, salidos: [], nombres: {}, fuera: [] }; } };
 const guardar = (st) => { try { localStorage.setItem(CLAVE, JSON.stringify(st)); } catch {} };
 
 // Entrar en la ruleta: pide pantalla completa al navegador (si lo permite) y abre la vista
@@ -35,7 +35,7 @@ export function vRuleta() {
       <header class="ruleta-cab">
         <a href="${desde}" class="volver" aria-label="Salir de la ruleta">${icon('atras', 26)}</a>
         <div class="ruleta-tit"><b>¿Qué proceso nos toca?</b><span id="ru-estado"></span></div>
-        <button type="button" class="ruleta-ico" id="ru-editar" aria-label="Nombres de la sesión" title="Nombres de la sesión">${icon('editar', 22)}</button>
+        <button type="button" class="ruleta-ico" id="ru-editar" aria-label="Procesos y nombres de hoy" title="Procesos y nombres de hoy">${icon('editar', 22)}</button>
         <button type="button" class="ruleta-ico" id="ru-full" aria-label="Pantalla completa" title="Pantalla completa">${icon('pantalla', 22)}</button>
       </header>
       <div class="ruleta-centro">
@@ -50,9 +50,9 @@ export function vRuleta() {
       </div>
       <div class="ruleta-nombres" id="ru-panel" hidden role="dialog" aria-modal="true" aria-labelledby="ru-panel-tit">
         <form class="ruleta-nombres-caja" id="ru-form">
-          <h2 id="ru-panel-tit">Nombres de esta sesión</h2>
-          <p class="pequeno suave">Escribe quién va con cada proceso. Se queda guardado en este dispositivo hasta que lo cambies. Basta con el nombre de pila.</p>
-          ${SECTORES.map((s) => `<label class="ruleta-campo"><span style="--c:${s.color}">${esc(s.nombre)}</span><input type="text" name="${s.k}" maxlength="30" autocomplete="off" placeholder="Nombre"></label>`).join('')}
+          <h2 id="ru-panel-tit">Sesión de hoy</h2>
+          <p class="pequeno suave">Marca los procesos que entran en la ruleta y escribe quién ensaya cada uno. El nombre solo aparece cuando sale su proceso. Se guarda en este dispositivo hasta que lo cambies.</p>
+          ${SECTORES.map((s) => `<div class="ruleta-campo"><label class="ruleta-proc" style="--c:${s.color}"><input type="checkbox" name="on-${s.k}"><span>${esc(s.nombre)}</span></label><input type="text" name="${s.k}" maxlength="30" autocomplete="off" placeholder="Nombre" aria-label="Nombre para ${esc(s.nombre)}"></div>`).join('')}
           <div class="ruleta-nombres-bot"><button type="button" class="btn" id="ru-vaciar">Borrar nombres</button><button type="submit" class="btn primario">Guardar</button></div>
         </form>
       </div>
@@ -75,7 +75,8 @@ function montar(raiz) {
   const cv = $('#ru-canvas'); const g = cv.getContext('2d');
   const st = leer();
   let rot = -Math.PI / 2; let girando = false; let ac = null; let ultimo = -1;
-  const quedan = () => (st.norep ? SECTORES.filter((s) => !st.salidos.includes(s.k)) : SECTORES);
+  const activos = () => SECTORES.filter((s) => !st.fuera.includes(s.k));
+  const quedan = () => (st.norep ? activos().filter((s) => !st.salidos.includes(s.k)) : activos());
 
   function dibujar() {
     const W = cv.width; const R = W / 2; const lista = quedan(); const n = lista.length;
@@ -100,14 +101,7 @@ function montar(raiz) {
       g.font = `800 ${fs}px "Plus Jakarta Sans", sans-serif`;
       const ancho = Math.max(...lineas.map((t) => g.measureText(t).width)); const max = R * 0.66;
       if (ancho > max) { fs *= max / ancho; g.font = `800 ${fs}px "Plus Jakarta Sans", sans-serif`; }
-      const quien = (st.nombres[s.k] || '').trim();
-      const sube = quien ? fs * 0.55 : 0;
-      lineas.forEach((t, j) => g.fillText(t, R * 0.9, (j - (lineas.length - 1) / 2) * fs * 1.1 - sube));
-      if (quien) {
-        let fq = fs * 0.9; g.font = `600 italic ${fq}px "Plus Jakarta Sans", sans-serif`;
-        const aq = g.measureText(quien).width; if (aq > max) { fq *= max / aq; g.font = `600 italic ${fq}px "Plus Jakarta Sans", sans-serif`; }
-        g.globalAlpha = 0.92; g.fillText(quien, R * 0.9, ((lineas.length - 1) / 2) * fs * 1.1 + fs * 0.6 + fq * 0.5); g.globalAlpha = 1;
-      }
+      lineas.forEach((t, j) => g.fillText(t, R * 0.9, (j - (lineas.length - 1) / 2) * fs * 1.1));
       g.restore();
     });
     g.beginPath(); g.arc(0, 0, R * 0.98, 0, 7); g.lineWidth = W * 0.014; g.strokeStyle = '#3A2117'; g.stroke();
@@ -126,7 +120,7 @@ function montar(raiz) {
     $('#ru-girar').disabled = girando || !n;
     $('#ru-girar').textContent = n ? 'Girar la ruleta' : 'Han salido todos';
     $('#ru-reset').hidden = !st.salidos.length;
-    $('#ru-estado').textContent = st.norep && st.salidos.length ? `Han salido ${st.salidos.length} de ${SECTORES.length}` : 'Flexeo en vivo';
+    $('#ru-estado').textContent = st.norep && st.salidos.length ? `Han salido ${st.salidos.length} de ${activos().length}` : 'Flexeo en vivo';
     dibujar();
   }
 
@@ -194,10 +188,13 @@ function montar(raiz) {
   function cerrar() { $('#ru-arte').hidden = true; $('#ru-svg').innerHTML = ''; pintar(); }
 
   const panel = $('#ru-panel'); const form = $('#ru-form');
-  const abrirPanel = () => { if (girando) return; SECTORES.forEach((s) => { form.elements[s.k].value = st.nombres[s.k] || ''; }); panel.hidden = false; form.elements[SECTORES[0].k].focus(); };
+  const abrirPanel = () => { if (girando) return; SECTORES.forEach((s) => { form.elements[s.k].value = st.nombres[s.k] || ''; form.elements['on-' + s.k].checked = !st.fuera.includes(s.k); form.elements[s.k].disabled = st.fuera.includes(s.k); }); panel.hidden = false; form.elements[SECTORES[0].k].focus(); };
   const cerrarPanel = () => { panel.hidden = true; };
   $('#ru-editar').addEventListener('click', abrirPanel);
-  form.addEventListener('submit', (e) => { e.preventDefault(); st.nombres = {}; SECTORES.forEach((s) => { const v = form.elements[s.k].value.trim(); if (v) st.nombres[s.k] = v; }); guardar(st); cerrarPanel(); pintar(); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); st.nombres = {}; st.fuera = []; SECTORES.forEach((s) => { const v = form.elements[s.k].value.trim(); if (v) st.nombres[s.k] = v; if (!form.elements['on-' + s.k].checked) st.fuera.push(s.k); });
+    if (st.fuera.length === SECTORES.length) { form.elements['on-' + SECTORES[0].k].focus(); return; }
+    st.salidos = st.salidos.filter((k) => !st.fuera.includes(k)); guardar(st); cerrarPanel(); pintar(); });
+  form.addEventListener('change', (e) => { if (e.target.name?.startsWith('on-')) form.elements[e.target.name.slice(3)].disabled = !e.target.checked; });
   $('#ru-vaciar').addEventListener('click', () => { SECTORES.forEach((s) => { form.elements[s.k].value = ''; }); form.elements[SECTORES[0].k].focus(); });
   panel.addEventListener('click', (e) => { if (e.target === panel) cerrarPanel(); });
   $('#ru-girar').addEventListener('click', girar);
