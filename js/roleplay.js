@@ -4,6 +4,7 @@
 // Es personal: se guarda con el resto de tus datos (este dispositivo y tu Drive).
 import * as S from './store.js';
 import { TEORIA } from './hexaflexBase.js';
+import { botonRuleta } from './ruleta.js';
 import { PROCESOS, PILAR, proceso } from './procesos.js';
 import { esc, hoyISO, fmtFecha, fmtCorta, toast, abrirModal, cerrarModal, icon } from './ui.js';
 import { ctx, app, irA, nav, volver, seg, leerForm, confirmar, vNoEncontrado as noEncontrado } from './comun.js';
@@ -44,6 +45,7 @@ export function vRoleplay() {
   return {
     html: `<div class="pantalla">
     <div class="item-texto"><h1 class="titulo">Role play</h1><span class="suave pequeno">Prepara, ensaya y revisa tus intervenciones</span></div>
+    ${botonRuleta('btn grande')}
     ${lista.length ? `<div class="seccion">${lista.map(tarjeta).join('')}</div>` : `
     <section class="tarjeta">
       <b style="font-size:17px">Tu primera estrategia</b>

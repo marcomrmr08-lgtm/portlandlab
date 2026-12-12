@@ -738,3 +738,39 @@ a.gp-con { text-decoration: none; color: inherit; }
 .gp-practicar { justify-content: center; }
 .hx-guia { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: inherit; }
 .hx-guia-flecha { font-size: 22px; font-weight: 700; color: var(--morado); }
+
+/* ---------- Ruleta de procesos (pantalla completa) ---------- */
+.ruleta { position: fixed; inset: 0; background: var(--fondo); color: var(--tinta); display: flex; flex-direction: column; padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow: hidden; }
+.ruleta-cab { display: flex; align-items: center; gap: 8px; min-height: 56px; }
+.ruleta-tit { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.ruleta-tit b { font-size: clamp(18px, 2.6vw, 26px); font-weight: 800; letter-spacing: -.01em; }
+.ruleta-tit span { font-size: 13px; color: var(--suave); font-weight: 600; }
+.ruleta-ico { width: 44px; height: 44px; border: 0; background: none; color: var(--tinta); display: grid; place-items: center; cursor: pointer; border-radius: 10px; }
+.ruleta-centro { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px 0; container-type: size; }
+.ruleta-rueda { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; }
+.ruleta-rueda canvas { width: 100%; height: 100%; display: block; border-radius: 50%; cursor: pointer; touch-action: manipulation; box-shadow: 0 14px 40px rgba(58, 33, 23, .22); }
+.ruleta-aguja { position: absolute; left: 50%; top: -8px; transform: translateX(-50%); width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid var(--verde); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); pointer-events: none; }
+.ruleta-pie { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 4px; }
+.ruleta-girar { min-height: 58px; font-size: clamp(18px, 2.4vw, 22px); padding: 0 48px; border-radius: 999px; width: min(100%, 420px); }
+.ruleta-opc { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.ruleta-chk { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; min-height: 44px; cursor: pointer; }
+.ruleta-chk input { width: 20px; height: 20px; accent-color: var(--verde); }
+.ruleta-txt { border: 0; background: none; color: var(--verde); font-weight: 700; font-size: 15px; min-height: 44px; cursor: pointer; }
+.ruleta-arte { position: fixed; inset: 0; z-index: 50; background: #120A05; color: #fff; animation: ruleta-entra .5s ease-out; }
+.ruleta-arte[hidden] { display: none; }
+.ruleta-arte-fondo, .ruleta-arte-fondo .arte { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ruleta-arte::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 6, 4, .78) 0%, rgba(10, 6, 4, .35) 38%, rgba(10, 6, 4, 0) 62%); pointer-events: none; }
+.ruleta-arte-txt { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 24px max(24px, env(safe-area-inset-left)) max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; max-width: 1100px; }
+.ruleta-arte-txt span { align-self: flex-start; font-size: clamp(12px, 1.6vw, 15px); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; background: var(--c, rgba(255, 255, 255, .2)); padding: 6px 12px; border-radius: 999px; }
+.ruleta-arte-txt h2 { font-size: clamp(44px, 10vw, 120px); font-weight: 800; line-height: 1; letter-spacing: -.03em; text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .45); animation: ruleta-sube .7s .15s ease-out both; }
+.ruleta-arte-bot { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.ruleta-arte-bot .btn { min-height: 52px; padding: 0 28px; border-radius: 999px; font-size: 17px; }
+.ruleta-arte-bot .ruleta-guia { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .4); color: #fff; backdrop-filter: blur(4px); }
+@keyframes ruleta-entra { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@keyframes ruleta-sube { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ruleta-arte, .ruleta-arte-txt h2 { animation: none; } }
+/* En vertical, la ilustración queda arriba y el nombre debajo, para que no tape la escena */
+@media (max-aspect-ratio: 1/1) {
+  .ruleta-arte-fondo { bottom: 190px; height: auto; -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+  .ruleta-arte::after { background: linear-gradient(0deg, rgba(10, 6, 4, .5) 0%, rgba(10, 6, 4, 0) 30%); }
+}

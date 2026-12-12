@@ -10,6 +10,7 @@ import { PROCESOS, TIPOS_FICHA, PILAR, proceso } from './procesos.js';
 import { esc, hoyISO, fmtCorta, fmtNum, toast, abrirModal, cerrarModal, conCarga, idbGet, idbSet, icon } from './ui.js';
 import { htmlApuntesDe } from './biblioteca.js';
 import { FICHAS as GUIAS } from './estudio.js';
+import { botonRuleta } from './ruleta.js';
 import { ctx, app, irA, nav, volver, seg, leerForm, confirmar, vNoEncontrado as noEncontrado } from './comun.js';
 
 const RAIZ = CONFIG.CARPETA_RAIZ;
@@ -52,6 +53,7 @@ export function vHexaflex() {
       <a href="#/hexaflex/modelo" class="hexa-centro"><span>Flexibilidad psicológica</span></a>
       ${pos.map((p) => `<a href="#/hexaflex/p/${p.k}" class="hexa-nodo pilar-${PILAR[p.k]}" style="left:${p.x}%;top:${p.y}%"><span>${esc(proceso(p.k).nombre)}</span>${puntosNivel(nivelesProceso(p.k), 'en-nodo')}</a>`).join('')}
     </div>
+    ${botonRuleta('btn primario grande')}
     <div class="tarjeta" style="gap:8px"><div class="fila-entre"><span style="font-weight:700">Tu práctica</span><span class="pequeno suave" style="font-weight:700">${total} de 18 niveles</span></div>
       <div class="barra" aria-hidden="true"><div style="width:${(total / 18) * 100}%"></div></div>
       <span class="mini suave" style="line-height:1.4">Cada proceso tiene tres niveles: <b>escrito</b> (tu versión de una ficha), <b>audio</b> (grabarte recitándola) y <b>role play</b> (practicarla con un compañero).</span></div>

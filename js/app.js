@@ -9,10 +9,11 @@ import * as H from './hexaflex.js';
 import * as B from './biblioteca.js';
 import { vFichaEstudio, accionesEstudio } from './estudio.js';
 import { iniciarGuia } from './guia.js';
+import { vRuleta, accionesRuleta } from './ruleta.js';
 import { esc, fmtCorta, toast, conCarga, idbGet, idbSet, descargar, icon, cerrarModal, abrirModal } from './ui.js';
 import { ctx, app, irA, nav, volver, confirmar, NAV, vNoEncontrado } from './comun.js';
 
-const VERSION = '1.14.0';
+const VERSION = '1.15.0';
 await S.cargar();
 
 // ======================= Sincronización de tus datos con Drive =======================
@@ -175,6 +176,7 @@ const acciones = {
   ...P.accionesRoleplay,
   ...B.accionesBiblioteca,
   ...accionesEstudio,
+  ...accionesRuleta,
   conectar: (b) => conCarga(b, async () => { await conectarYSincronizar(); toast('Conectado.'); render(); }),
   'sync-reintentar': () => subir(),
   restaurar: () => modalRestaurar(),
@@ -220,6 +222,7 @@ const rutas = [
   [/^#\/roleplay\/e\/([^/]+)\/practicar$/, (id) => P.vPracticar(decodeURIComponent(id))],
   [/^#\/portland(.*)$/, (resto) => redirigir(`#/roleplay${resto}`)],
   [/^#\/ajustes$/, () => vAjustes()],
+  [/^#\/ruleta$/, () => vRuleta()],
 ];
 
 // ---------- Formato de escritorio (desde 960 px de ancho): menú lateral ----------
@@ -241,7 +244,7 @@ function render() {
     const m = ruta.match(re);
     if (!m) continue;
     const v = fn(...m.slice(1), params);
-    const completa = /\/practicar$/.test(ruta); // el modo práctica ocupa toda la pantalla
+    const completa = /\/practicar$/.test(ruta) || ruta === '#/ruleta'; // el modo práctica y la ruleta ocupan toda la pantalla
     if (!ESCRITORIO.matches || completa) {
       app().classList.remove('es-escritorio');
       app().innerHTML = (completa ? '' : barraEstado() || '<span class="estado-vacio"></span>') + v.html;
