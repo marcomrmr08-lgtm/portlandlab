@@ -14,7 +14,7 @@ const SECTORES = [
   { k: 'desesperanza', nombre: 'Desesperanza creativa', color: '#6B3F78' },
 ];
 const CLAVE = 'pl-ruleta';
-const leer = () => { try { return { norep: true, salidos: [], ...JSON.parse(localStorage.getItem(CLAVE) || '{}') }; } catch { return { norep: true, salidos: [] }; } };
+const leer = () => { try { return { norep: true, salidos: [], nombres: {}, ...JSON.parse(localStorage.getItem(CLAVE) || '{}') }; } catch { return { norep: true, salidos: [], nombres: {} }; } };
 const guardar = (st) => { try { localStorage.setItem(CLAVE, JSON.stringify(st)); } catch {} };
 
 // Entrar en la ruleta: pide pantalla completa al navegador (si lo permite) y abre la vista
@@ -35,6 +35,7 @@ export function vRuleta() {
       <header class="ruleta-cab">
         <a href="${desde}" class="volver" aria-label="Salir de la ruleta">${icon('atras', 26)}</a>
         <div class="ruleta-tit"><b>¿Qué proceso nos toca?</b><span id="ru-estado"></span></div>
+        <button type="button" class="ruleta-ico" id="ru-editar" aria-label="Nombres de la sesión" title="Nombres de la sesión">${icon('editar', 22)}</button>
         <button type="button" class="ruleta-ico" id="ru-full" aria-label="Pantalla completa" title="Pantalla completa">${icon('pantalla', 22)}</button>
       </header>
       <div class="ruleta-centro">
@@ -47,11 +48,20 @@ export function vRuleta() {
           <button type="button" class="ruleta-txt" id="ru-reset">Volver a empezar</button>
         </div>
       </div>
+      <div class="ruleta-nombres" id="ru-panel" hidden role="dialog" aria-modal="true" aria-labelledby="ru-panel-tit">
+        <form class="ruleta-nombres-caja" id="ru-form">
+          <h2 id="ru-panel-tit">Nombres de esta sesión</h2>
+          <p class="pequeno suave">Escribe quién va con cada proceso. Se queda guardado en este dispositivo hasta que lo cambies. Basta con el nombre de pila.</p>
+          ${SECTORES.map((s) => `<label class="ruleta-campo"><span style="--c:${s.color}">${esc(s.nombre)}</span><input type="text" name="${s.k}" maxlength="30" autocomplete="off" placeholder="Nombre"></label>`).join('')}
+          <div class="ruleta-nombres-bot"><button type="button" class="btn" id="ru-vaciar">Borrar nombres</button><button type="submit" class="btn primario">Guardar</button></div>
+        </form>
+      </div>
       <div class="ruleta-arte" id="ru-arte" hidden role="dialog" aria-modal="true" aria-labelledby="ru-nombre">
         <div class="ruleta-arte-fondo" id="ru-svg"></div>
         <div class="ruleta-arte-txt">
           <span id="ru-turno"></span>
           <h2 id="ru-nombre"></h2>
+          <p class="ruleta-persona" id="ru-persona" hidden></p>
           <div class="ruleta-arte-bot"><button type="button" class="btn primario" id="ru-seguir">Seguir</button><a class="btn ruleta-guia" id="ru-guia" href="#">Ver la guía</a></div>
         </div>
       </div>
@@ -90,7 +100,14 @@ function montar(raiz) {
       g.font = `800 ${fs}px "Plus Jakarta Sans", sans-serif`;
       const ancho = Math.max(...lineas.map((t) => g.measureText(t).width)); const max = R * 0.66;
       if (ancho > max) { fs *= max / ancho; g.font = `800 ${fs}px "Plus Jakarta Sans", sans-serif`; }
-      lineas.forEach((t, j) => g.fillText(t, R * 0.9, (j - (lineas.length - 1) / 2) * fs * 1.1));
+      const quien = (st.nombres[s.k] || '').trim();
+      const sube = quien ? fs * 0.55 : 0;
+      lineas.forEach((t, j) => g.fillText(t, R * 0.9, (j - (lineas.length - 1) / 2) * fs * 1.1 - sube));
+      if (quien) {
+        let fq = fs * 0.9; g.font = `600 italic ${fq}px "Plus Jakarta Sans", sans-serif`;
+        const aq = g.measureText(quien).width; if (aq > max) { fq *= max / aq; g.font = `600 italic ${fq}px "Plus Jakarta Sans", sans-serif`; }
+        g.globalAlpha = 0.92; g.fillText(quien, R * 0.9, ((lineas.length - 1) / 2) * fs * 1.1 + fs * 0.6 + fq * 0.5); g.globalAlpha = 1;
+      }
       g.restore();
     });
     g.beginPath(); g.arc(0, 0, R * 0.98, 0, 7); g.lineWidth = W * 0.014; g.strokeStyle = '#3A2117'; g.stroke();
@@ -126,7 +143,7 @@ function montar(raiz) {
 
   function girar() {
     const lista = quedan(); const n = lista.length;
-    if (girando || !n || !$('#ru-arte').hidden) return;
+    if (girando || !n || !$('#ru-arte').hidden || !$('#ru-panel').hidden) return;
     if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch {} }
     try { ac?.resume(); } catch {}
     girando = true; pintar();
@@ -165,6 +182,8 @@ function montar(raiz) {
     $('#ru-svg').innerHTML = (ARTE[s.k] || ARTE.modelo)('ru-' + s.k);
     encuadrar();
     $('#ru-nombre').textContent = s.nombre;
+    const quien = (st.nombres[s.k] || '').trim();
+    $('#ru-persona').textContent = quien ? `Le toca a ${quien}` : ''; $('#ru-persona').hidden = !quien;
     const n = quedan().length;
     $('#ru-turno').textContent = st.norep ? `Turno ${st.salidos.length}${n ? ` · quedan ${n}` : ' · ¡último!'}` : 'Nos toca';
     $('#ru-guia').href = `#/biblioteca/estudio/${encodeURIComponent(s.k)}`;
@@ -174,6 +193,13 @@ function montar(raiz) {
   }
   function cerrar() { $('#ru-arte').hidden = true; $('#ru-svg').innerHTML = ''; pintar(); }
 
+  const panel = $('#ru-panel'); const form = $('#ru-form');
+  const abrirPanel = () => { if (girando) return; SECTORES.forEach((s) => { form.elements[s.k].value = st.nombres[s.k] || ''; }); panel.hidden = false; form.elements[SECTORES[0].k].focus(); };
+  const cerrarPanel = () => { panel.hidden = true; };
+  $('#ru-editar').addEventListener('click', abrirPanel);
+  form.addEventListener('submit', (e) => { e.preventDefault(); st.nombres = {}; SECTORES.forEach((s) => { const v = form.elements[s.k].value.trim(); if (v) st.nombres[s.k] = v; }); guardar(st); cerrarPanel(); pintar(); });
+  $('#ru-vaciar').addEventListener('click', () => { SECTORES.forEach((s) => { form.elements[s.k].value = ''; }); form.elements[SECTORES[0].k].focus(); });
+  panel.addEventListener('click', (e) => { if (e.target === panel) cerrarPanel(); });
   $('#ru-girar').addEventListener('click', girar);
   cv.addEventListener('click', girar);
   $('#ru-seguir').addEventListener('click', cerrar);
@@ -184,6 +210,7 @@ function montar(raiz) {
   });
   const teclas = (e) => {
     if (!cv.isConnected) { document.removeEventListener('keydown', teclas); return; }
+    if (!panel.hidden) { if (e.key === 'Escape') cerrarPanel(); return; }
     if (!$('#ru-arte').hidden) { if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); cerrar(); } return; }
     if ((e.key === ' ' || e.key === 'Enter') && !['BUTTON', 'INPUT', 'A'].includes(e.target.tagName)) { e.preventDefault(); girar(); }
   };
