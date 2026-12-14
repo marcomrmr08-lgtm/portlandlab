@@ -10,10 +10,11 @@ import * as B from './biblioteca.js';
 import { vFichaEstudio, accionesEstudio } from './estudio.js';
 import { iniciarGuia } from './guia.js';
 import { vRuleta, accionesRuleta } from './ruleta.js';
+import * as EV from './sesiones.js';
 import { esc, fmtCorta, toast, conCarga, idbGet, idbSet, descargar, icon, cerrarModal, abrirModal } from './ui.js';
 import { ctx, app, irA, nav, volver, confirmar, NAV, vNoEncontrado } from './comun.js';
 
-const VERSION = '1.15.2';
+const VERSION = '1.16.0';
 await S.cargar();
 
 // ======================= Sincronización de tus datos con Drive =======================
@@ -96,6 +97,7 @@ function vAjustes() {
     html: `<div class="pantalla">${volver('#/hexaflex', 'Ajustes')}
     <h2 class="etiqueta-grupo">Cuenta de Google</h2>
     <section class="tarjeta">${cuenta}</section>
+    ${EV.htmlAjustes()}
     <h2 class="etiqueta-grupo">Datos</h2>
     <section class="tarjeta">
       ${S.hayFallo() ? `<div class="aviso-caja">${icon('candado', 18)}<span><b>El último cambio no se pudo guardar en este dispositivo.</b> Puede que el almacenamiento esté lleno. Descarga una copia ahora y libera espacio en el móvil.</span></div>` : ''}
@@ -112,6 +114,7 @@ function vAjustes() {
     </section>
     <p class="mini suave" style="text-align:center;line-height:1.5">Flexeo ${VERSION} · versión de prueba para uso personal<br>© 2026 Marco Martínez. Todos los derechos reservados.</p>
     </div>${nav('ajustes')}`,
+    mount: EV.montarAjustes,
   };
 }
 
@@ -142,10 +145,10 @@ async function modalRestaurar() {
 }
 
 // ---------- Aviso de bienvenida: privacidad y condiciones de la prueba ----------
-const AVISO = '2026-11';
+const AVISO = '2026-12';
 function guiaPrimeraVez() {
-  if (LS.get('pl-guia') === '1') return;
-  iniciarGuia({ alAcabar: () => LS.set('pl-guia', '1') });
+  if (LS.get('pl-guia') === '1') { EV.comprobarValoracion(); return; }
+  iniciarGuia({ alAcabar: () => { LS.set('pl-guia', '1'); setTimeout(EV.comprobarValoracion, 400); } }); // tras la animación de salida de la guía
 }
 function avisoBienvenida() {
   if (LS.get('pl-aviso') === AVISO) { guiaPrimeraVez(); return; }
@@ -154,7 +157,7 @@ function avisoBienvenida() {
     <p class="suave" style="line-height:1.5">Es una <b>versión de prueba privada</b> para practicar y preparar tu trabajo con ACT. Antes de empezar:</p>
     <ul class="lista-aviso">
       <li><b>Sin datos de pacientes.</b> No escribas nombres, iniciales, fechas ni detalles que permitan identificar a nadie. Flexeo no es una historia clínica.</li>
-      <li><b>Tus datos son tuyos.</b> Se guardan en este dispositivo y, si conectas Google, en tu propio Drive. Nadie más los ve, tampoco el autor de la app.</li>
+      <li><b>Tus datos son tuyos.</b> Se guardan en este dispositivo y, si conectas Google, en tu propio Drive. Nadie más los ve, tampoco el autor de la app. Solo le llegan a Marco las valoraciones de las sesiones de Flexeo en vivo que tú decidas enviar.</li>
       <li><b>Es una prueba.</b> Puede tener fallos: descarga de vez en cuando una copia desde Ajustes.</li>
       <li><b>Uso personal.</b> No copies ni compartas la app ni sus contenidos sin permiso.</li>
     </ul>
@@ -177,6 +180,7 @@ const acciones = {
   ...B.accionesBiblioteca,
   ...accionesEstudio,
   ...accionesRuleta,
+  ...EV.accionesSesiones,
   conectar: (b) => conCarga(b, async () => { await conectarYSincronizar(); toast('Conectado.'); render(); }),
   'sync-reintentar': () => subir(),
   restaurar: () => modalRestaurar(),
@@ -268,8 +272,11 @@ window.addEventListener('hashchange', () => { cerrarModal(); render(); window.sc
   try { yaAbierta = sessionStorage.getItem('pl-abierta') === '1'; sessionStorage.setItem('pl-abierta', '1'); } catch {}
   if (!yaAbierta && location.hash !== '#/hexaflex') history.replaceState(null, '', '#/hexaflex');
 })();
+EV.leerEnlace();
 render();
 avisoBienvenida();
+// Flexeo en vivo: descarga tus sesiones y, si acaba de terminar una, pide la valoración
+EV.actualizar().then(() => { if (/^#\/?(hexaflex)?$/.test(location.hash.split('?')[0]) && !document.querySelector('.tour')) render(); if (LS.get('pl-aviso') === AVISO && LS.get('pl-guia') === '1') EV.comprobarValoracion(); });
 guardarCopia('Al abrir la app', 6 * 3600e3);
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {

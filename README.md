@@ -9,6 +9,8 @@ Se abre en el **Hexaflex**. Módulos:
 - **Diario**: notas, ideas y reflexiones rápidas, con un cuadro para escribir al momento y un editor completo (fecha, título, lectura y procesos relacionados).
 - **Role play**: preparador personal de intervenciones en cuatro pasos (diseñar, guion, ensayar con modo práctica y temporizador, revisar), con paso al Diario y a las fichas del Hexaflex.
 
+- **Flexeo en vivo**: con el enlace personal (`?p=código`), tarjeta en el Hexaflex con la próxima sesión y el proceso asignado, y ventana de valoración (5 estrellas y comentarios) al terminar cada sesión. Los datos están en una hoja de Google de Marco con un script de Apps Script; su dirección va en `ENVIVO_URL` de `js/config.js` (vacía = desactivado).
+
 App web instalable (PWA), sin servidor propio. Dirección: https://marcomrmr08-lgtm.github.io/portlandlab/
 
 ## Dónde se guardan los datos

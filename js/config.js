@@ -13,4 +13,7 @@ export const CONFIG = {
   ARCHIVO_DATOS: 'portland-lab-datos.json',
   CARPETA_RAIZ: 'Flexeo',
   URL_APP: 'https://marcomrmr08-lgtm.github.io/portlandlab/',
+  // Flexeo en vivo: dirección del script de Google de la hoja de sesiones (Implementar → Aplicación web).
+  // Mientras esté vacía, no aparece nada de Flexeo en vivo en la app.
+  ENVIVO_URL: '',
 };
