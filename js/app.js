@@ -14,7 +14,7 @@ import * as EV from './sesiones.js';
 import { esc, fmtCorta, toast, conCarga, idbGet, idbSet, descargar, icon, cerrarModal, abrirModal } from './ui.js';
 import { ctx, app, irA, nav, volver, confirmar, NAV, vNoEncontrado } from './comun.js';
 
-const VERSION = '1.16.0';
+const VERSION = '1.16.1';
 await S.cargar();
 
 // ======================= Sincronización de tus datos con Drive =======================

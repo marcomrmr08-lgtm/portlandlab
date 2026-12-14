@@ -802,3 +802,4 @@ a.gp-con { text-decoration: none; color: inherit; }
 .estrellas label.on { color: #E39A2E; }
 .estrellas label:active { transform: scale(.92); }
 .estrellas input:focus-visible + label { outline: 2px solid var(--verde); outline-offset: 1px; }
+.envivo-aviso { background: var(--verde-cl); border-color: var(--verde-cl); gap: 8px; }

@@ -4,7 +4,7 @@
 // Cada persona entra con su enlace personal (…/?p=código). Lo único que sale del dispositivo es la valoración que envías.
 import { CONFIG } from './config.js';
 import { esc, toast, abrirModal, cerrarModal, conCarga, icon } from './ui.js';
-import { ctx } from './comun.js';
+import { ctx, copiar } from './comun.js';
 
 const URL = CONFIG.ENVIVO_URL;
 export const activo = () => Boolean(URL);
@@ -14,7 +14,7 @@ const LS = {
   get(k, def) { try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch { return def; } },
   set(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
-const K = { codigo: 'pl-envivo-codigo', datos: 'pl-envivo', hechas: 'pl-envivo-valoradas', cola: 'pl-envivo-cola', ahoraNo: 'pl-envivo-ahora-no' };
+const K = { avisoWeb: 'pl-envivo-aviso-web', codigo: 'pl-envivo-codigo', datos: 'pl-envivo', hechas: 'pl-envivo-valoradas', cola: 'pl-envivo-cola', ahoraNo: 'pl-envivo-ahora-no' };
 
 // Nombre del proceso en la hoja → guía de la Biblioteca
 const GUIA = { 'aceptación': 'aceptacion', 'defusión': 'defusion', 'momento presente': 'presente', 'yo como contexto': 'yo', 'valores': 'valores', 'acción comprometida': 'accion', 'desesperanza creativa': 'desesperanza' };
@@ -61,9 +61,26 @@ export async function actualizar() {
 const fDia = (ms) => { const s = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).format(ms); return s.charAt(0).toUpperCase() + s.slice(1); };
 const fHora = (ms) => new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit' }).format(ms);
 
+// En el iPhone, la app instalada en la pantalla de inicio no ve lo que se abre en Safari:
+// si el enlace personal se abre en el navegador, se explica cómo llevarlo a la app.
+const enIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+export const enlacePersonal = () => `${CONFIG.URL_APP}?p=${encodeURIComponent(codigo())}`;
+function htmlAvisoWeb() {
+  if (!enIphone() || instalada() || LS.get(K.avisoWeb, false)) return '';
+  return `<section class="tarjeta envivo-aviso">
+    <b>¿Tienes Flexeo en la pantalla de inicio?</b>
+    <p class="pequeno" style="margin:0;line-height:1.5">En el iPhone, la app de la pantalla de inicio no ve este enlace. Cópialo, abre Flexeo desde la pantalla de inicio y pégalo en <b>Ajustes → Flexeo en vivo</b>.</p>
+    <div class="botones"><button class="btn primario" data-act="envivo-copiar">${icon('copiar', 16)}Copiar mi enlace</button><button class="btn" data-act="envivo-aviso-ok">Entendido</button></div>
+  </section>`;
+}
+
 // ---------- Tarjeta del Hexaflex: tu próxima sesión ----------
 export function htmlProxima() {
   if (!activo() || !codigo()) return '';
+  return htmlAvisoWeb() + htmlSesion();
+}
+function htmlSesion() {
   const ahora = Date.now();
   const s = sesiones().find((x) => x.fin > ahora);
   if (!s) return '';
@@ -168,5 +185,7 @@ export function montarAjustes(raiz) {
   });
 }
 export const accionesSesiones = {
+  'envivo-copiar': () => copiar(enlacePersonal(), 'Enlace copiado. Ahora pégalo en Ajustes dentro de la app.'),
+  'envivo-aviso-ok': () => { LS.set(K.avisoWeb, true); ctx.render(); },
   'envivo-cambiar': () => { LS.set(K.codigo, null); LS.set(K.datos, null); ctx.render(); },
 };
