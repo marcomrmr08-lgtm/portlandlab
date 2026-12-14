@@ -15,5 +15,5 @@ export const CONFIG = {
   URL_APP: 'https://marcomrmr08-lgtm.github.io/portlandlab/',
   // Flexeo en vivo: dirección del script de Google de la hoja de sesiones (Implementar → Aplicación web).
   // Mientras esté vacía, no aparece nada de Flexeo en vivo en la app.
-  ENVIVO_URL: '',
+  ENVIVO_URL: 'https://script.google.com/macros/s/AKfycbzeJsnpng_MgRB8eOQKLe1QNH4cB2qjGRcwGVpy5oByTZMMpa9Y8ZAnHZs7jJVHFLExfQ/exec',
 };
