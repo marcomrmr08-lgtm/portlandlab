@@ -100,7 +100,7 @@ function htmlSesion() {
 // ---------- Valoración al terminar la sesión ----------
 function pendiente() {
   const ahora = Date.now(); const hechas = LS.get(K.hechas, []);
-  return sesiones().filter((s) => s.fin <= ahora && ahora - s.fin < DIAS_PARA_VALORAR * 864e5 && !hechas.includes(s.id)).sort((a, b) => b.fin - a.fin)[0] || null;
+  return sesiones().filter((s) => s.fin <= ahora && ahora - s.fin < DIAS_PARA_VALORAR * 864e5 && !s.valorada && !hechas.includes(s.id)).sort((a, b) => b.fin - a.fin)[0] || null;
 }
 const marcarHecha = (id) => LS.set(K.hechas, [...new Set([...LS.get(K.hechas, []), id])].slice(-50));
 

@@ -14,7 +14,7 @@ import * as EV from './sesiones.js';
 import { esc, fmtCorta, toast, conCarga, idbGet, idbSet, descargar, icon, cerrarModal, abrirModal } from './ui.js';
 import { ctx, app, irA, nav, volver, confirmar, NAV, vNoEncontrado } from './comun.js';
 
-const VERSION = '1.17.0';
+const VERSION = '1.17.1';
 await S.cargar();
 
 // ======================= Sincronización de tus datos con Drive =======================
@@ -147,7 +147,7 @@ async function modalRestaurar() {
 // ---------- Aviso de bienvenida: privacidad y condiciones de la prueba ----------
 const AVISO = '2026-12';
 function guiaPrimeraVez() {
-  if (LS.get('pl-guia') === '1') { EV.comprobarValoracion(); return; }
+  if (LS.get('pl-guia') === '1') { if (!navigator.onLine) EV.comprobarValoracion(); return; } // con conexión, se pregunta después de consultar la hoja
   iniciarGuia({ alAcabar: () => { LS.set('pl-guia', '1'); setTimeout(EV.comprobarValoracion, 400); } }); // tras la animación de salida de la guía
 }
 function avisoBienvenida() {
