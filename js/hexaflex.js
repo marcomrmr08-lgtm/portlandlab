@@ -11,7 +11,7 @@ import { esc, hoyISO, fmtCorta, fmtNum, toast, abrirModal, cerrarModal, conCarga
 import { htmlApuntesDe } from './biblioteca.js';
 import { FICHAS as GUIAS } from './estudio.js';
 import { botonRuleta } from './ruleta.js';
-import { htmlProxima } from './sesiones.js';
+import { htmlProxima, botonEjercicio } from './sesiones.js';
 import { ctx, app, irA, nav, volver, seg, leerForm, confirmar, vNoEncontrado as noEncontrado } from './comun.js';
 
 const RAIZ = CONFIG.CARPETA_RAIZ;
@@ -61,6 +61,7 @@ export function vHexaflex() {
       <span class="mini suave" style="line-height:1.4">Cada proceso tiene tres niveles: <b>escrito</b> (tu versión de una ficha), <b>audio</b> (grabarte recitándola) y <b>role play</b> (practicarla con un compañero).</span></div>
     <div class="seccion">${MODELO.pilares.map((pl) => `<div class="pilar-fila pilar-${pl.k}"><b>${pl.nombre}</b><span class="pequeno suave">${esc(pl.texto)}</span></div>`).join('')}</div>
     <div class="botones"><a href="#/hexaflex/banco" class="btn">${icon('diario', 18)}Banco (${HX().fichas.length})</a><a href="#/biblioteca/lecturas" class="btn">${icon('guia', 18)}Lecturas (${b.filter((x) => x.estado === 'leido').length}/${b.length})</a></div>
+    ${botonEjercicio()}
     </div>${nav('hexaflex')}`,
   };
 }
@@ -131,6 +132,14 @@ export function vHxBanco() {
 let filtroHx = '';
 
 // ---------- Ficha: practicar en tres niveles ----------
+// Ficha → borrador del formulario «Enviar un ejercicio a Marco»
+function preEjercicio(f) {
+  const lib = libro(f.libroId);
+  const partes = [['Objetivo', f.paraQue], ['Cuándo usarlo', f.cuando], ['Guion', f.guion], ['Mi versión', f.miVersion], ['Precauciones', f.precauciones], ['Errores frecuentes', f.errores], ['Variantes', f.variaciones],
+    ['Fuente', [lib ? `${lib.autor} ${lib.titulo}` : f.fuente, f.pagina ? `p. ${f.pagina}` : ''].filter(Boolean).join(', ')]];
+  return { titulo: f.nombre || '', clase: f.tipo || '', procesos: (f.procesos || []).map((k) => proceso(k)?.nombre).filter(Boolean),
+    texto: partes.filter(([, v]) => v && String(v).trim()).map(([t, v]) => `${t}:\n${String(v).trim()}`).join('\n\n') };
+}
 export function vHxFicha(id) {
   const f = HX().fichas.find((x) => x.id === id); if (!f) return vNoEncontrado();
   const n = nivelesFicha(f); const lib = libro(f.libroId);
@@ -159,6 +168,7 @@ export function vHxFicha(id) {
       ${dato('Fuente', [lib ? `${lib.autor} ${lib.titulo}` : '', f.pagina ? `p. ${f.pagina}` : '', !lib ? f.fuente : ''].filter(Boolean).join(' · '))}
       ${lib ? `<a href="#/lecturas/l/${encodeURIComponent(lib.id)}" class="pequeno" style="font-weight:700;display:flex;gap:6px;align-items:center">${icon('guia', 16)}Ver la lectura y sus citas</a>` : ''}
       <a href="#/hexaflex/editar/${encodeURIComponent(f.id)}" class="btn">Editar ficha</a></section>
+    ${botonEjercicio(JSON.stringify(preEjercicio(f)), 'Enviar esta ficha a Marco')}
     </div>`,
     mount(r) {
       const ta = r.querySelector('#mi-version');

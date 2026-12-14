@@ -4,7 +4,8 @@
 // Cada persona entra con su enlace personal (…/?p=código). Lo único que sale del dispositivo es la valoración que envías.
 import { CONFIG } from './config.js';
 import { esc, toast, abrirModal, cerrarModal, conCarga, icon } from './ui.js';
-import { ctx, copiar } from './comun.js';
+import { ctx, copiar, leerForm } from './comun.js';
+import { TIPOS_FICHA } from './procesos.js';
 
 const URL = CONFIG.ENVIVO_URL;
 export const activo = () => Boolean(URL);
@@ -159,6 +160,47 @@ async function enviarCola() {
 }
 window.addEventListener('online', () => { if (activo()) enviarCola(); });
 
+// ---------- Enviar un ejercicio a Marco (para el banco de ejercicios de Flexeo en vivo) ----------
+const PROCESOS_EV = ['Aceptación', 'Defusión', 'Momento presente', 'Yo como contexto', 'Valores', 'Acción comprometida', 'Desesperanza creativa'];
+const MAX_ARCHIVO = 10 * 1024 * 1024;
+export const puedeEnviar = () => activo() && Boolean(codigo()) && !LS.get(K.datos, null)?.invalido;
+export const botonEjercicio = (datos = '', texto = 'Enviar un ejercicio a Marco') => (puedeEnviar()
+  ? `<button type="button" class="btn" data-act="envivo-ejercicio" ${datos ? `data-ficha="${esc(datos)}"` : ''}>${icon('subir', 18)}${esc(texto)}</button>` : '');
+
+const leerBase64 = (f) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
+
+export function modalEjercicio(pre = {}) {
+  const sel = pre.procesos || [];
+  abrirModal(`<h2>Enviar un ejercicio a Marco</h2>
+    <p class="suave pequeno" style="margin:0;line-height:1.5">Para crear entre todos el banco de ejercicios de Flexeo en vivo. Marco lo recibe con tu nombre y le da el diseño de la app.</p>
+    <form id="f-ejercicio" class="seccion">
+      <div class="campo"><label for="ej-titulo">Título</label><input type="text" id="ej-titulo" name="titulo" required maxlength="140" value="${esc(pre.titulo || '')}" placeholder="p. ej. Las hojas en el río"></div>
+      <div class="campo"><label for="ej-clase">Tipo</label><select id="ej-clase" name="clase">${[...TIPOS_FICHA, 'Otro'].map((t) => `<option ${t === pre.clase ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
+      <div class="campo"><span class="etiqueta">Procesos</span><div class="chips">${PROCESOS_EV.map((t, i) => `<input type="checkbox" id="ej-p${i}" name="procesos" value="${esc(t)}" ${sel.includes(t) ? 'checked' : ''}><label for="ej-p${i}">${esc(t)}</label>`).join('')}</div></div>
+      <div class="campo"><label for="ej-texto">El ejercicio</label><textarea id="ej-texto" name="texto" rows="8" maxlength="20000" placeholder="Para qué sirve, cómo se presenta, paso a paso, qué preguntar después…">${esc(pre.texto || '')}</textarea></div>
+      <div class="campo"><label for="ej-archivo">Adjuntar un archivo <span class="suave" style="font-weight:400">(opcional: foto de tus notas, PDF o audio; hasta 10 MB)</span></label><input type="file" id="ej-archivo" accept="image/*,application/pdf,audio/*,.docx,.txt"></div>
+      <span class="ayuda">Sin ningún dato que permita identificar a pacientes.</span>
+      <div class="botones"><button type="button" class="btn" data-cerrar>Cancelar</button><button class="btn primario" id="ej-enviar">Enviar</button></div>
+    </form>`, (d) => {
+    const f = d.querySelector('#f-ejercicio');
+    f.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const v = leerForm(f); const archivo = d.querySelector('#ej-archivo').files?.[0];
+      if (!String(v.texto || '').trim() && !archivo) { toast('Escribe el ejercicio o adjunta un archivo.', { error: true }); return; }
+      if (archivo && archivo.size > MAX_ARCHIVO) { toast('El archivo pasa de 10 MB. Prueba con una foto más ligera o un PDF.', { error: true }); return; }
+      conCarga(d.querySelector('#ej-enviar'), async () => {
+        const envio = { tipo: 'ejercicio', p: codigo(), titulo: String(v.titulo || '').trim(), clase: v.clase || '', procesos: [].concat(v.procesos || []), texto: String(v.texto || '').trim() };
+        if (archivo) envio.archivo = { nombre: archivo.name, tipo: archivo.type, datos: await leerBase64(archivo) };
+        let d2;
+        try { d2 = await (await fetch(URL, { method: 'POST', body: JSON.stringify(envio) })).json(); }
+        catch { throw new Error('No se ha podido enviar. Revisa la conexión y vuelve a intentarlo.'); }
+        if (!d2.ok) throw new Error(d2.error === 'archivo-grande' ? 'El archivo pasa de 10 MB.' : 'No se ha podido enviar el ejercicio.');
+        cerrarModal(); toast('¡Gracias! Tu ejercicio ya le ha llegado a Marco. 🧡');
+      });
+    });
+  });
+}
+
 // ---------- Ajustes: tu código personal ----------
 export function htmlAjustes() {
   if (!activo()) return '';
@@ -167,7 +209,7 @@ export function htmlAjustes() {
     ? `<div class="fila-entre"><span class="pequeno">Estás como <b>${esc(d.nombre)}</b></span><button class="btn pequeno" data-act="envivo-cambiar">Cambiar</button></div>`
     : `${codigo() && d?.invalido ? '<p class="pequeno" style="color:var(--error);margin:0">Ese código no está en la lista de Flexeo en vivo. Revisa el enlace que te pasó Marco.</p>' : ''}
       <p class="pequeno suave" style="line-height:1.5;margin:0">Pega aquí el enlace personal que te ha pasado Marco para ver tu proceso en cada sesión y valorar las sesiones.</p>
-      <form id="f-envivo" class="fila-entre" style="gap:8px"><label for="ev-codigo" class="oculto">Tu enlace o código</label><input id="ev-codigo" autocomplete="off" placeholder="Enlace o código" value="${esc(codigo())}" style="flex:1"><button class="btn primario pequeno">Guardar</button></form>`;
+      <form id="f-envivo" class="fila-entre" style="gap:8px"><label for="ev-codigo" class="oculto">Tu enlace o código</label><input type="text" id="ev-codigo" autocomplete="off" placeholder="Enlace o código" value="${esc(codigo())}" style="flex:1"><button class="btn primario pequeno">Guardar</button></form>`;
   return `<h2 class="etiqueta-grupo">Flexeo en vivo</h2><section class="tarjeta">${cuerpo}</section>`;
 }
 export function montarAjustes(raiz) {
@@ -185,6 +227,7 @@ export function montarAjustes(raiz) {
   });
 }
 export const accionesSesiones = {
+  'envivo-ejercicio': (b) => modalEjercicio(b.dataset.ficha ? JSON.parse(b.dataset.ficha) : {}),
   'envivo-copiar': () => copiar(enlacePersonal(), 'Enlace copiado. Ahora pégalo en Ajustes dentro de la app.'),
   'envivo-aviso-ok': () => { LS.set(K.avisoWeb, true); ctx.render(); },
   'envivo-cambiar': () => { LS.set(K.codigo, null); LS.set(K.datos, null); ctx.render(); },
